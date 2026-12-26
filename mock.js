@@ -388,3 +388,22 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 });
 window.cdpWebSession=async()=>({ok:true,user:{id:'preview',login:'demo',name:'演示用户'},expires_at:Date.now()+86400000});
+
+// Deep link for reviewing the resource tabs, including after a reload.
+if(location.hash==='#alert-usage'){
+  const q=new URLSearchParams(location.search);
+  if(!q.has('ops_record')){
+    q.set('ops_alert','1');q.set('ops_kind','history');q.set('ops_record','preview-0');
+    history.replaceState(null,'',location.pathname+'?'+q+location.hash);
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    const observer=new MutationObserver(()=>{
+      const panel=document.querySelector('.acd-evidence');
+      if(!panel)return;
+      observer.disconnect();
+      requestAnimationFrame(()=>panel.scrollIntoView({block:'start',behavior:'instant'}));
+    });
+    observer.observe(document.getElementById('ma-panel-detail')||document.body,{childList:true,subtree:true});
+    setTimeout(()=>observer.disconnect(),15000);
+  });
+}
