@@ -82,7 +82,8 @@
       ? acRefreshView() : workspaceRefreshRuntime(false),
     nodemon: () => monRtRefreshAll(false),
     dkops: reason => dkOpsRefresh(reason === 'manual'),
-    swarm: () => swOpsState.region ? swOpsRefreshBtn() : undefined,
+    servers: reason => window.refreshServers?.(reason),
+    swarm: () => window.swarmFleetActive?.() ? window.renderSwarmFleet?.() : swOpsState.region ? swOpsRefreshBtn() : undefined,
     opsmon: () => workspaceRefreshRuntime(false),
     notify: async reason => {
       await configuration('notify',['ops_monitor'],rNotify,reason);

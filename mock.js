@@ -407,3 +407,16 @@ if(location.hash==='#alert-usage'){
     setTimeout(()=>observer.disconnect(),15000);
   });
 }
+
+// Inventory preview
+if(['#servers','#swarm'].includes(location.hash)){
+ const dest=location.hash.slice(1);
+ window.addEventListener('load',()=>{
+   let n=0;
+   function visit(){
+     if(typeof nav==='function' && typeof getActiveUserId==='function' && getActiveUserId() && !document.body.classList.contains('app-booting'))nav(dest);
+     else if(++n<100)setTimeout(visit,100);
+   }
+   setTimeout(visit,450);
+ });
+}

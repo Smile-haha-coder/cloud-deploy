@@ -72,11 +72,18 @@ function workspaceIcon(name,extra=''){
   return `<svg class="ws-icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${WORKSPACE_ICONS[name]||WORKSPACE_ICONS.circle}</svg>`;
 }
 const WORKSPACE_CATEGORIES={
-resources:{label:'资源与交付',pages:['bastion','monitor','deploy','milestones','upload']},
- operations:{label:'监控与运维',pages:['nodeboard','monitoralerts','nodemon','dkops','swarm','scripts']},
-  automation:{label:'预警与自动化',pages:['opsmon','notify','scheduler']},
- system:{label:'系统管理',pages:['logs','users','api-test','external-api','config']}
+ resources:{label:'基础设施',pages:['servers','swarm','monitor','bastion']},
+ operations:{label:'监控与告警',pages:['nodeboard','monitoralerts','opsmon']},
+ automation:{label:'交付与自动化',pages:['deploy','upload','scripts','scheduler']},
+ system:{label:'系统管理',pages:['users','logs','external-api','config']}
 };
+const WORKSPACE_MENU_PARENT={nodemon:'servers',dkops:'servers',milestones:'deploy',xfer:'upload',notify:'monitoralerts','api-test':'external-api'};
+function workspaceMenuPage(page){return WORKSPACE_MENU_PARENT[page]||page}
+function workspaceCanOpenNav(page){
+ if(canAccess(page))return true;
+ const alternatives={deploy:['milestones'],monitoralerts:['notify'],'external-api':['api-test']};
+ return (alternatives[page]||[]).some(id=>canAccess(id));
+}
 const workspaceNav={category:'resources',layout:'category',expanded:{},lastPages:{},bound:false,styleMenuBound:false};
 const WORKSPACE_PAGE_HISTORY_LIMIT=30;
 const workspacePageTabs={tabs:[],history:[],active:'',user:null,bound:false,menu:null};
@@ -379,7 +386,12 @@ function workspaceSelectCategory(category){
 }
 function workspaceGo(page,sub){
   const search=document.getElementById('ws-nav-query');if(search)search.value='';
-  workspaceState.navSearch=false;workspaceCloseMobileNav();nav(page,sub);
+  workspaceState.navSearch=false;workspaceCloseMobileNav();
+  if(!canAccess(page)){
+    const alternatives={deploy:'milestones',monitoralerts:'notify','external-api':'api-test'};
+    const alternative=alternatives[page];if(alternative&&canAccess(alternative)){nav(alternative);return}
+  }
+  nav(page,sub);
 }
 function workspaceRenderTree(active,query){
   const fixed=document.querySelector('.ws-nav-fixed');if(!fixed)return;
@@ -389,7 +401,7 @@ function workspaceRenderTree(active,query){
   tree.hidden=false;
   const focused=document.activeElement?.closest?.('[data-tree-category]')?.dataset.treeCategory;
   const html=Object.entries(WORKSPACE_CATEGORIES).map(([key,category])=>{
-    const pages=category.pages.filter(page=>canAccess(page)&&isLoggedIn()&&
+    const pages=category.pages.filter(page=>workspaceCanOpenNav(page)&&isLoggedIn()&&
       (!query||[workspacePageTabMeta(page).title,workspaceSearchAliases(page)].join(' ').toLowerCase().includes(query)));
     if(!pages.length)return '';
     const expanded=!!query||!!workspaceNav.expanded[key];
@@ -407,16 +419,16 @@ function workspaceNavSync(openActive=true){
   workspaceHideNavTooltip();
   const compact=workspaceNavIsCompact();
   workspaceUpdateNavToggle();
-  const active=document.body.dataset.wsRoute||document.querySelector('.page.active')?.id?.replace('page-','')||'dashboard';
+  const active=workspaceMenuPage(document.body.dataset.wsRoute||document.querySelector('.page.active')?.id?.replace('page-','')||'dashboard');
   const activeCategory=Object.keys(WORKSPACE_CATEGORIES).find(key=>WORKSPACE_CATEGORIES[key].pages.includes(active));
   if(openActive&&activeCategory){workspaceNav.category=activeCategory;workspaceNav.lastPages[activeCategory]=active;workspaceSaveNav()}
-  if(!WORKSPACE_CATEGORIES[workspaceNav.category]?.pages.some(page=>canAccess(page))){
-    workspaceNav.category=Object.keys(WORKSPACE_CATEGORIES).find(key=>WORKSPACE_CATEGORIES[key].pages.some(page=>canAccess(page)))||'resources';
+  if(!WORKSPACE_CATEGORIES[workspaceNav.category]?.pages.some(page=>workspaceCanOpenNav(page))){
+    workspaceNav.category=Object.keys(WORKSPACE_CATEGORIES).find(key=>WORKSPACE_CATEGORIES[key].pages.some(page=>workspaceCanOpenNav(page)))||'resources';
   }
   const query=(document.getElementById('ws-nav-query')?.value||'').trim().toLowerCase();
   let matches=0;
   document.querySelectorAll('.sidebar .ni[data-nav]').forEach(item=>{
-    const page=item.dataset.nav;const allowed=isLoggedIn()&&canAccess(page);
+    const page=item.dataset.nav;const allowed=isLoggedIn()&&workspaceCanOpenNav(page);
     const text=item.textContent+' '+workspaceSearchAliases(page);
     item.hidden=!allowed||!!query&&!text.toLowerCase().includes(query);
     item.classList.toggle('active',page===active);
@@ -428,7 +440,7 @@ function workspaceNavSync(openActive=true){
   });
   document.querySelectorAll('.ws-menu-section[data-category]').forEach(section=>{
     const category=section.dataset.category;
-    const allowed=WORKSPACE_CATEGORIES[category].pages.some(page=>canAccess(page));
+    const allowed=WORKSPACE_CATEGORIES[category].pages.some(page=>workspaceCanOpenNav(page));
     const hasMatch=[...section.querySelectorAll('.ni[data-nav]')].some(item=>!item.hidden);
     section.hidden=!allowed||!hasMatch||(!query&&workspaceNav.layout!=='flat'&&category!==workspaceNav.category);
     const button=document.querySelector(`.ws-domain[data-domain="${category}"]`);
@@ -451,7 +463,18 @@ function workspaceNavSync(openActive=true){
   if(breadcrumb)breadcrumb.innerHTML=`CloudDeploy <span>/</span> ${escH(activeCategory?WORKSPACE_CATEGORIES[activeCategory].label:'工作空间')}`;
 }
 function workspaceSearchAliases(page){
-  return {bastion:'oci ssh session 堡垒机 会话',monitor:'ssh shell terminal 终端',deploy:'release rollback 发布 回滚 版本 一键部署',milestones:'release 发布 版本 里程碑 milestone 附加更新 ddl dml mysql nacos 回滚',upload:'minio s3 bucket 上传 下载 存储 浏览',xfer:'传输 上传 下载',nodemon:'cpu 内存 磁盘 进程',monitoralerts:'监控 告警 报警 docker swarm cpu 邮件 钉钉 webhook 站内信 模板 分组',dkops:'docker 容器 镜像 数据卷 网络',swarm:'集群 服务 堆栈 工作负载',scripts:'script cron 脚本 定时',opsmon:'报警 简讯 余额 费用 ssl 域名 证书 通知 邮件 钉钉',notify:'通知 通知设置 通知模板 发送账号 邮件 钉钉 webhook 站内信 自动化',scheduler:'后端 定时 任务 备份',users:'账号 角色 权限 oci',config:'配置 大区 机器 存储 下载 终端 外观 主题 系统'}[page]||'';
+  return {
+    servers:'servers nodemon dkops docker 机器 大区 Docker 节点详情 节点监控 可见性 SSH 文件夹 容器 CPU 内存 磁盘 进程',
+    bastion:'oci ssh session 堡垒机 会话',monitor:'ssh shell terminal 终端',
+    deploy:'deploy milestones release rollback 发布 回滚 版本 一键部署 里程碑 milestone 附加更新 ddl dml mysql nacos',
+    upload:'upload xfer transfer minio s3 bucket 上传 下载 存储 浏览 文件 传输记录',
+    monitoralerts:'monitoralerts notify 监控 告警 报警 docker swarm cpu 抑制 维护窗口 通知设置 邮件 钉钉 webhook 站内信 模板 分组',
+    'external-api':'external-api api-test api-docs 接口管理 接口测试 Swagger 文档 API 调试',
+    swarm:'集群 服务 堆栈 工作负载',scripts:'script cron 脚本 定时',
+    opsmon:'报警 简讯 余额 费用 ssl 域名 证书 通知 邮件 钉钉',
+    scheduler:'后端 定时 任务 备份',users:'账号 角色 权限 oci',
+    config:'配置 大区 机器 存储 下载 终端 外观 主题 系统'
+  }[page]||'';
 }
 function workspaceFocusSearch(){
   if(window.matchMedia('(max-width:860px)').matches)workspaceOpenMobileNav();
@@ -1129,6 +1152,7 @@ async function workspaceDeleteListedSession(sessionId,machineId){
 }
 
 const WORKSPACE_PAGES={
+ servers:{icon:'server',title:'服务器管理'},
  dashboard:{icon:'home',title:'工作台',description:'从资源连接到应用交付，让日常运维井然有序。'},
  bastion:{icon:'key',title:'堡垒机会话',description:'统一管理各大区的连接会话，优先复用本人已申请的有效会话。'},
  upload:{icon:'folder',title:'文件与存储',description:'管理文件上传、对象存储与传输记录。'},
@@ -1224,14 +1248,39 @@ function workspaceInitPresentation(){
 }
 function workspaceFitPanels(){
   const content=document.querySelector('.content'),page=document.querySelector('.page.active');if(!content||!page)return;
-  const style=getComputedStyle(content);const available=Math.max(320,content.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
+  const style=getComputedStyle(content),related=document.getElementById('workspace-related-nav');
+  const navHeight=related&&!related.hidden?related.offsetHeight+parseFloat(getComputedStyle(related).marginBottom||0):0;
+  const available=Math.max(320,content.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-navHeight);
   page.style.setProperty('--ws-workheight',available+'px');
   if(typeof workspaceFitFixedPage==='function')workspaceFitFixedPage(page);
 }
+function workspaceRenderRelatedNav(pageId){
+  const host=document.querySelector('.content');if(!host)return;
+  let navEl=document.getElementById('workspace-related-nav');
+  const groups=[
+    [['deploy','应用部署'],['milestones','版本里程碑']],
+    [['upload','文件与存储'],['xfer','传输记录']],
+    [['monitoralerts','监控告警'],['notify','通知设置']],
+    [['external-api','接口管理'],['api-test','接口测试'],['api-docs','接口文档']]
+  ];
+  const group=groups.find(items=>items.some(([id])=>id===pageId));
+  const links=group?.filter(([id])=>id==='api-docs'?canAccess('external-api'):id==='xfer'?canAccess('monitor'):canAccess(id))||[];
+  if(links.length<2){if(navEl)navEl.hidden=true;return}
+  if(!navEl){navEl=document.createElement('nav');navEl.id='workspace-related-nav';navEl.className='ws-related-nav';navEl.setAttribute('aria-label','相关功能');host.prepend(navEl)}
+  navEl.hidden=false;
+  navEl.innerHTML=links.map(([id,label])=>'<button type="button" class="ws-related-link'+(id===pageId?' active':'')+'" '+(id===pageId?'aria-current="page" ':'')+'data-related="'+id+'">'+escH(label)+'</button>').join('');
+  navEl.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+    const id=button.dataset.related;
+    if(id==='api-docs'){window.open('/api-docs','_blank','noopener');return}
+    if(id==='xfer'){workspaceOpenTransfers();return}
+    nav(id);
+  });
+}
 function workspaceEnhancePage(pageId){
+  workspaceRenderRelatedNav(pageId);
   const page=document.getElementById('page-'+pageId),meta=WORKSPACE_PAGES[pageId];if(!page||!meta)return;
   document.querySelector('.content')?.setAttribute('data-workspace-page',pageId);
-  const compact=['monitor','nodeboard','monitoralerts','nodemon','dkops','swarm','config'].includes(pageId);
+  const compact=['servers','monitor','nodeboard','monitoralerts','nodemon','dkops','swarm','config'].includes(pageId);
   if(!compact&&!page.querySelector(':scope > .ws-page-intro,:scope > .sh,.ds-hero,.ws-bastion > .ws-page-intro,.ws-script-head')){
     const header=document.createElement('div');header.className='ws-page-intro';
     header.innerHTML=`<div class="ws-page-copy"><div class="ws-eyebrow">${workspaceIcon(meta.icon)}<span>${escH(Object.values(WORKSPACE_CATEGORIES).find(category=>category.pages.includes(pageId))?.label||'工作空间')}</span></div><h2>${escH(meta.title)}</h2></div>`;

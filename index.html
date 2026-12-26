@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="app-booting">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=947cbdc63aa1"></script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=ac2f6100e1e9"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
@@ -4659,6 +4659,13 @@ body.app-fs-active.app-fs-zone-hot .app-fs-zone-hint{opacity:.5}
 </style>
 <link rel="stylesheet" href="lib/xterm.css?v=ba8e69856694">
 <link rel="stylesheet" href="workspace_ui.css?v=914fdedadcfd">
+<style>
+.ws-related-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;border-bottom:1px solid var(--bd2)}
+.ws-related-nav[hidden]{display:none!important}
+.ws-related-link{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--t2);padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
+.ws-related-link:hover,.ws-related-link.active{color:var(--acc)}
+.ws-related-link.active{border-bottom-color:var(--acc);font-weight:600}
+</style>
 <link rel="stylesheet" href="api_test.css?v=e1a44ba50091">
 <link rel="stylesheet" href="workspace_layout.css?v=2ff5118212f7">
 <link rel="stylesheet" href="ops_ui.css?v=a779133cc031">
@@ -5039,6 +5046,9 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
 <link rel="stylesheet" href="grid_layout.css?v=c55c2f9f23d1">
 <link rel="stylesheet" href="grid_ops.css?v=a12aa2d7de72">
 <link rel="stylesheet" href="grid_delivery.css?v=e1c12207ed14">
+<link rel="stylesheet" href="servers.css?v=0e8e2f621ca6">
+<link rel="stylesheet" href="server_edit.css?v=c79edd092069">
+<link rel="stylesheet" href="swarm_fleet.css?v=2ec67b469c6d">
 </head>
 <body>
 
@@ -5160,43 +5170,39 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
       <button class="ni active ws-nav-home" type="button" data-nav="dashboard" onclick="workspaceGo('dashboard')"><span class="ni-ic" data-ws-icon="home"></span><span class="ni-copy"><span class="ni-lb">工作台</span></span></button>
       <div class="ws-domain-label">工作空间</div>
       <div class="ws-domain-list" aria-label="功能分类">
-        <button class="ws-domain" type="button" data-domain="resources" onclick="workspaceSelectCategory('resources')"><span data-ws-icon="cloud"></span><span>资源与交付</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
-        <button class="ws-domain" type="button" data-domain="operations" onclick="workspaceSelectCategory('operations')"><span data-ws-icon="activity"></span><span>监控与运维</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
-        <button class="ws-domain" type="button" data-domain="automation" onclick="workspaceSelectCategory('automation')"><span data-ws-icon="clock"></span><span>预警与自动化</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
+        <button class="ws-domain" type="button" data-domain="resources" onclick="workspaceSelectCategory('resources')"><span data-ws-icon="cloud"></span><span>基础设施</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
+        <button class="ws-domain" type="button" data-domain="operations" onclick="workspaceSelectCategory('operations')"><span data-ws-icon="activity"></span><span>监控与告警</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
+        <button class="ws-domain" type="button" data-domain="automation" onclick="workspaceSelectCategory('automation')"><span data-ws-icon="clock"></span><span>交付与自动化</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
         <button class="ws-domain" type="button" data-domain="system" onclick="workspaceSelectCategory('system')"><span data-ws-icon="settings"></span><span>系统管理</span><span class="ws-domain-arrow" data-ws-icon="chevronRight"></span></button>
       </div>
     </div>
     <div class="ws-context-nav">
-      <section class="ws-menu-section" data-category="resources" aria-label="资源与交付">
-        <div class="ws-menu-heading">资源与交付<span data-ws-icon="layers"></span></div>
-        <button class="ni" type="button" data-nav="bastion" onclick="workspaceGo('bastion')"><span class="ni-ic" data-ws-icon="key"></span><span class="ni-copy"><span class="ni-lb">堡垒机会话</span><span class="ni-desc">会话申请、复用与续期</span></span><span class="nb g" id="bdg-b">0</span></button>
-        <button class="ni" type="button" data-nav="monitor" onclick="workspaceGo('monitor')"><span class="ni-ic" data-ws-icon="terminal"></span><span class="ni-copy"><span class="ni-lb">SSH 终端</span><span class="ni-desc">多实例连接与远程操作</span></span></button>
-        <button class="ni" type="button" data-nav="deploy" onclick="workspaceGo('deploy')"><span class="ni-ic" data-ws-icon="rocket"></span><span class="ni-copy"><span class="ni-lb">应用部署</span><span class="ni-desc">发布、版本检查与回滚</span></span></button>
-        <button class="ni" type="button" data-nav="milestones" onclick="workspaceGo('milestones')"><span class="ni-ic" data-ws-icon="layers"></span><span class="ni-copy"><span class="ni-lb">版本里程碑</span><span class="ni-desc">版本历史、附加更新与回滚检查</span></span></button>
-        <button class="ni" type="button" data-nav="upload" onclick="workspaceGo('upload')"><span class="ni-ic" data-ws-icon="folder"></span><span class="ni-copy"><span class="ni-lb">文件与存储</span><span class="ni-desc">文件上传与对象存储</span></span></button>
+      <section class="ws-menu-section" data-category="resources" aria-label="基础设施">
+        <div class="ws-menu-heading">基础设施<span data-ws-icon="cloud"></span></div>
+        <button class="ni" type="button" data-nav="servers" onclick="workspaceGo('servers')"><span class="ni-ic" data-ws-icon="server"></span><span class="ni-copy"><span class="ni-lb">服务器管理</span><span class="ni-desc">机器、大区与运维</span></span></button>
+        <button class="ni" type="button" data-nav="swarm" onclick="workspaceGo('swarm')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">Swarm 集群</span><span class="ni-desc">集群与工作负载</span></span></button>
+        <button class="ni" type="button" data-nav="monitor" onclick="workspaceGo('monitor')"><span class="ni-ic" data-ws-icon="terminal"></span><span class="ni-copy"><span class="ni-lb">SSH 终端</span><span class="ni-desc">多窗口连接与文件操作</span></span></button>
+        <button class="ni" type="button" data-nav="bastion" onclick="workspaceGo('bastion')"><span class="ni-ic" data-ws-icon="key"></span><span class="ni-copy"><span class="ni-lb">堡垒机会话</span><span class="ni-desc">会话申请与续期</span></span><span class="nb g" id="bdg-b">0</span></button>
       </section>
-      <section class="ws-menu-section" data-category="operations" aria-label="监控与运维" hidden>
-        <div class="ws-menu-heading">监控与运维<span data-ws-icon="activity"></span></div>
-        <button class="ni" type="button" data-nav="nodeboard" onclick="workspaceGo('nodeboard')"><span class="ni-ic" data-ws-icon="activity"></span><span class="ni-copy"><span class="ni-lb">节点大看板</span><span class="ni-desc">自选节点、资源与连接总览</span></span></button>
-        <button class="ni" type="button" data-nav="monitoralerts" onclick="workspaceGo('monitoralerts')"><span class="ni-ic" data-ws-icon="bell"></span><span class="ni-copy"><span class="ni-lb">监控告警</span><span class="ni-desc">分组规则、持续条件与告警记录</span></span></button>
-        <button class="ni" type="button" data-nav="nodemon" onclick="workspaceGo('nodemon')"><span class="ni-ic" data-ws-icon="chart"></span><span class="ni-copy"><span class="ni-lb">节点监控</span><span class="ni-desc">资源用量、磁盘与进程</span></span></button>
-        <button class="ni" type="button" data-nav="dkops" onclick="workspaceGo('dkops')"><span class="ni-ic" data-ws-icon="box"></span><span class="ni-copy"><span class="ni-lb">Docker 运维</span><span class="ni-desc">容器、镜像与数据卷</span></span></button>
-        <button class="ni" type="button" data-nav="swarm" onclick="workspaceGo('swarm')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">Swarm 集群</span><span class="ni-desc">集群、服务与工作负载</span></span></button>
-        <button class="ni" type="button" data-nav="scripts" onclick="workspaceGo('scripts')"><span class="ni-ic" data-ws-icon="fileCode"></span><span class="ni-copy"><span class="ni-lb">脚本与 cron</span><span class="ni-desc">脚本编辑与远端任务</span></span></button>
+      <section class="ws-menu-section" data-category="operations" aria-label="监控与告警" hidden>
+        <div class="ws-menu-heading">监控与告警<span data-ws-icon="activity"></span></div>
+        <button class="ni" type="button" data-nav="nodeboard" onclick="workspaceGo('nodeboard')"><span class="ni-ic" data-ws-icon="activity"></span><span class="ni-copy"><span class="ni-lb">节点大看板</span><span class="ni-desc">节点资源总览</span></span></button>
+        <button class="ni" type="button" data-nav="monitoralerts" onclick="workspaceGo('monitoralerts')"><span class="ni-ic" data-ws-icon="bell"></span><span class="ni-copy"><span class="ni-lb">监控告警</span><span class="ni-desc">告警记录与规则</span></span></button>
+        <button class="ni" type="button" data-nav="opsmon" onclick="workspaceGo('opsmon')"><span class="ni-ic" data-ws-icon="bell"></span><span class="ni-copy"><span class="ni-lb">预警中心</span><span class="ni-desc">余额与证书预警</span></span></button>
       </section>
-      <section class="ws-menu-section" data-category="automation" aria-label="预警与自动化" hidden>
-        <div class="ws-menu-heading">预警与自动化<span data-ws-icon="clock"></span></div>
-        <button class="ni" type="button" data-nav="opsmon" onclick="workspaceGo('opsmon','digest')"><span class="ni-ic" data-ws-icon="bell"></span><span class="ni-copy"><span class="ni-lb">预警中心</span><span class="ni-desc">余额、SSL 与消息通知</span></span></button>
-        <button class="ni" type="button" data-nav="notify" onclick="workspaceGo('notify')"><span class="ni-ic" data-ws-icon="mail"></span><span class="ni-copy"><span class="ni-lb">通知设置</span><span class="ni-desc">账号、模板与发送记录</span></span></button>
+      <section class="ws-menu-section" data-category="automation" aria-label="交付与自动化" hidden>
+        <div class="ws-menu-heading">交付与自动化<span data-ws-icon="clock"></span></div>
+        <button class="ni" type="button" data-nav="deploy" onclick="workspaceGo('deploy')"><span class="ni-ic" data-ws-icon="rocket"></span><span class="ni-copy"><span class="ni-lb">应用部署</span><span class="ni-desc">发布与回滚</span></span></button>
+        <button class="ni" type="button" data-nav="upload" onclick="workspaceGo('upload')"><span class="ni-ic" data-ws-icon="folder"></span><span class="ni-copy"><span class="ni-lb">文件与存储</span><span class="ni-desc">文件与对象存储</span></span></button>
+        <button class="ni" type="button" data-nav="scripts" onclick="workspaceGo('scripts')"><span class="ni-ic" data-ws-icon="fileCode"></span><span class="ni-copy"><span class="ni-lb">脚本与 cron</span><span class="ni-desc">脚本与远端任务</span></span></button>
         <button class="ni" type="button" data-nav="scheduler" onclick="workspaceGo('scheduler')"><span class="ni-ic" data-ws-icon="calendar"></span><span class="ni-copy"><span class="ni-lb">定时任务</span><span class="ni-desc">后端计划与执行记录</span></span></button>
       </section>
       <section class="ws-menu-section" data-category="system" aria-label="系统管理" hidden>
         <div class="ws-menu-heading">系统管理<span data-ws-icon="settings"></span></div>
-        <button class="ni" type="button" data-nav="logs" onclick="workspaceGo('logs')"><span class="ni-ic" data-ws-icon="list"></span><span class="ni-copy"><span class="ni-lb">日志中心</span><span class="ni-desc">操作审计与 Loki 应用日志</span></span></button>
-        <button class="ni" type="button" data-nav="users" onclick="workspaceGo('users')"><span class="ni-ic" data-ws-icon="users"></span><span class="ni-copy"><span class="ni-lb">用户与权限</span><span class="ni-desc">用户、角色与 OCI 绑定</span></span></button>
-        <button class="ni" type="button" data-nav="api-test" onclick="workspaceGo('api-test')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">接口测试</span><span class="ni-desc">Swagger 导入、请求签名与调试</span></span></button>
-        <button class="ni" type="button" data-nav="external-api" onclick="workspaceGo('external-api')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">接口管理</span><span class="ni-desc">外部应用、接口授权与调用日志</span></span></button>
-        <button class="ni" type="button" data-nav="config" onclick="workspaceGo('config')"><span class="ni-ic" data-ws-icon="sliders"></span><span class="ni-copy"><span class="ni-lb">系统设置</span><span class="ni-desc">大区、部署、全局存储与外观</span></span></button>
+        <button class="ni" type="button" data-nav="users" onclick="workspaceGo('users')"><span class="ni-ic" data-ws-icon="users"></span><span class="ni-copy"><span class="ni-lb">用户与权限</span><span class="ni-desc">账号与角色</span></span></button>
+        <button class="ni" type="button" data-nav="logs" onclick="workspaceGo('logs')"><span class="ni-ic" data-ws-icon="list"></span><span class="ni-copy"><span class="ni-lb">日志中心</span><span class="ni-desc">操作与应用日志</span></span></button>
+        <button class="ni" type="button" data-nav="external-api" onclick="workspaceGo('external-api')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">接口管理</span><span class="ni-desc">接口接入与调试</span></span></button>
+        <button class="ni" type="button" data-nav="config" onclick="workspaceGo('config')"><span class="ni-ic" data-ws-icon="sliders"></span><span class="ni-copy"><span class="ni-lb">系统设置</span><span class="ni-desc">系统与外观设置</span></span></button>
       </section>
     </div>
     <div id="ws-nav-empty" class="ws-nav-empty" role="status" hidden><span data-ws-icon="search"></span><strong>未找到匹配功能</strong><span>试试“终端”“证书”或“部署”</span></div>
@@ -5384,6 +5390,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
     </div>
 
     <!-- ====== BASTION ====== -->
+    <div class="page" id="page-servers"></div>
     <div class="page" id="page-bastion">
       <div class="bas-layout mode-file ws-bastion" id="bas-layout">
         <div class="ws-page-intro"><div><div class="ws-eyebrow">ACCESS / SESSIONS</div><h2>堡垒机会话</h2></div>
@@ -7694,10 +7701,10 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
       <div class="cfg-bar">
         <div class="cfg-tabs-wrap">
         <div class="tabs" id="cfg-tabs-el" role="tablist" aria-label="系统设置分类">
-          <div class="tab active" role="tab" tabindex="0" data-cfg-tab="regions" onclick="cfgTab('regions')">🗺️ 大区与机器</div>
-          <div class="tab" role="tab" tabindex="0" data-cfg-tab="deploy" onclick="cfgTab('deploy')">🚀 发布部署</div>
+          
+          <div class="tab active" role="tab" tabindex="0" data-cfg-tab="deploy" onclick="cfgTab('deploy')">🚀 发布部署</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="ulcfg" onclick="cfgTab('ulcfg')">🗄️ 存储配置</div>
-          <div class="tab" role="tab" tabindex="0" data-cfg-tab="terminal" onclick="cfgTab('terminal')">💻 终端</div>
+          <div class="tab" role="tab" tabindex="0" data-cfg-tab="terminal" onclick="cfgTab('terminal')">💻 终端偏好</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="global" onclick="cfgTab('global')">⚙️ 系统</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="machinepool" onclick="cfgTab('machinepool')"><span aria-hidden="true">🖥️</span> 机器池</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="dingtalk" onclick="cfgTab('dingtalk')" hidden>钉钉数据源</div>
@@ -7835,7 +7842,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
       </section>
 
       <!-- REGIONS TAB -->
-      <div class="tc active" id="tc-regions">
+      <div class="tc" id="tc-regions">
         <div class="sh">
           <div><div class="sh-tt">大区与机器</div><div class="sh-sb">一个大区就是一组服务器。堡垒机大区经 OCI 堡垒机登录，SSH 大区直接登录；每台机器可单独配置为 Swarm Manager/Worker、独立 Swarm 或独立 Docker 部署目标。</div></div>
           <button class="btn btn-p btn-sm" onclick="openAddRgn()">+ 添加大区</button>
@@ -8010,7 +8017,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
             <div class="sh-sb">SSH 直连主机 · 常用命令 · 快捷键（与终端页 / 节点监控关联）</div>
           </div>
         </div>
-        <div class="cfg-sec" id="cfg-term-ssh">
+        <div class="cfg-sec" id="cfg-term-ssh" style="display:none">
           <div class="cfg-sec-hd">远程 SSH 连接 <span>终端左侧「远程 SSH」与节点监控共用</span></div>
           <div class="card cfg-collection-card" id="cfg-ssh-hosts-card">
             <div class="card-hd">
@@ -8471,6 +8478,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
         <div class="xs tc3 mt8" id="rm-type-hint">通过 OCI 堡垒机跳转连接机器，需配置堡垒机信息与机器 OCID。</div>
       </div>
 
+      <div id="rm-scope-note" class="xs tc3 mb8" hidden>仅可编辑可见机器，其他机器和大区配置保持不变。</div>
       <div class="region-vis-panel">
         <div class="region-vis-heading"><div><strong>大区可见性</strong><small>其他用户拥有的机器还需其本人授权；同属机器可按大区或机器分别设置。</small></div></div>
         <div id="rm-region-vis-control"></div>
@@ -8568,7 +8576,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
     <div class="md-bd">
       <input type="hidden" id="msf-old">
       <div class="fg"><label class="fl">文件夹名称 *</label><input class="fi" id="msf-name" placeholder="如：生产环境" onkeydown="if(event.key==='Enter')savSshFolderQuick()"></div>
-      <div class="xs tc3 mt8">与配置页「远程 SSH 连接」中的分组文件夹一致，保存后即时写入配置。</div>
+      <div class="xs tc3 mt8"></div>
     </div>
     <div class="md-ft"><button class="btn btn-s" onclick="closeMo('mo-ssh-fold')">取消</button><button class="btn btn-p" id="msf-save" onclick="savSshFolderQuick()">保存</button></div>
   </div>
@@ -14625,7 +14633,7 @@ function navGroupToggle(group, ev){
   document.querySelector(`.ni-group[data-group="${group}"]`)?.classList.toggle('open');
   workspaceSaveNav();workspaceNavSync(false);
 }
-const NAV_FALLBACK_ORDER=['dashboard','bastion','monitor','deploy','milestones','upload','nodeboard','monitoralerts','nodemon','dkops','swarm','scripts','opsmon','notify','scheduler','logs','users','api-test','external-api','config','xfer'];
+const NAV_FALLBACK_ORDER=['dashboard','servers','bastion','monitor','deploy','milestones','upload','nodeboard','monitoralerts','nodemon','dkops','swarm','scripts','opsmon','notify','scheduler','logs','users','api-test','external-api','config','xfer'];
 function firstAccessiblePage(){
   return NAV_FALLBACK_ORDER.find(id=>document.getElementById('page-'+id)&&canAccess(id))||'';
 }
@@ -14716,11 +14724,11 @@ function nav(p,sub,options){
   }
   const tbTt=document.getElementById('tb-tt');
   const tbSb=document.getElementById('tb-sb');
-  if(tbTt)tbTt.textContent=PAGES[requestedPage]?.[0]||PAGES[p]?.[0]||p;
+  if(tbTt)tbTt.textContent=p==='servers'?'服务器管理':(PAGES[requestedPage]?.[0]||PAGES[p]?.[0]||p);
   if(tbSb)tbSb.textContent=PAGES[requestedPage]?.[1]||PAGES[p]?.[1]||'';
   document.querySelector('.main')?.classList.toggle('cfg-page-active',p==='config');
   appFsSyncTitle();
-  try{({dashboard:rDash,bastion:()=>rBastion(true),upload:rUpload,minio:rUpload,deploy:()=>rDeploy(true),milestones:()=>rMilestones(true),scripts:rScripts,xfer:rXferPage,monitor:rMonitor,nodeboard:()=>rNodeBoard(true),monitoralerts:rMonitorAlerts,nodemon:()=>rNodeMon(nodeMonitorTarget),dkops:()=>rDkOps(true),swarm:()=>rSwarm(true),opsmon:rOpsMon,notify:rNotify,logs:rLogs,users:rUsers,'api-test':()=>window.apiTestRender?.(),'external-api':()=>window.externalApiRender?.(),config:rConfig})[p]?.()}catch(e){console.error('page render',p,e)}
+  try{({servers:()=>window.renderServers?.(),dashboard:rDash,bastion:()=>rBastion(true),upload:rUpload,minio:rUpload,deploy:()=>rDeploy(true),milestones:()=>rMilestones(true),scripts:rScripts,xfer:rXferPage,monitor:rMonitor,nodeboard:()=>rNodeBoard(true),monitoralerts:rMonitorAlerts,nodemon:()=>rNodeMon(nodeMonitorTarget),dkops:()=>rDkOps(true),swarm:()=>typeof window.renderSwarmFleet==='function'?window.renderSwarmFleet():rSwarm(true),opsmon:rOpsMon,notify:rNotify,logs:rLogs,users:rUsers,'api-test':()=>window.apiTestRender?.(),'external-api':()=>window.externalApiRender?.(),config:rConfig})[p]?.()}catch(e){console.error('page render',p,e)}
   if(p==='config'&&sub==='theme')cfgTab('theme');
   if(p!=='bastion'&&_basRefreshTimer){clearInterval(_basRefreshTimer);_basRefreshTimer=null;}
   if(p!=='bastion')try{rBasGlobalProg()}catch(_){}
@@ -16333,6 +16341,9 @@ function canAccess(pageId){
   let pid=pageId||'';
   if(pid==='minio')pid='upload';
   if(!pid)return false;
+  // 服务器入口复用现有功能权限，具体页面与操作仍分别校验。
+  if(pid==='servers')return ['nodemon','dkops','swarm','monitor','bastion','config'].some(id=>canAccess(id));
+  if(pid==='xfer')return canAccess('monitor');
   // 外部接口密钥与授权配置仅限管理员维护，和普通菜单角色权限分开控制。
   if(pid==='external-api')return isAdmin();
   const role=getActiveRole();
@@ -16379,6 +16390,7 @@ function roleActionSummary(role){
 const _aclControlOriginal=new WeakMap();
 let _aclMutationObserver=null,_aclApplyQueued=false;
 function aclControlAction(el){
+  if(el?.closest?.('#page-servers')?.id==='page-servers' && (el.dataset?.area!=null || el.dataset?.act==='detail'))return '';
   if(el?.closest?.('#page-api-test')?.id==='page-api-test')return el.dataset?.aclAction||'read';
   const explicit=String(el?.dataset?.aclAction||'').trim().toLowerCase();
   if(ROLE_ACTIONS.some(action=>action.id===explicit))return explicit;
@@ -44082,11 +44094,11 @@ function monPgShowAddMenu(ev){
     }).join('');
   }
   if(!html){
-    html=`<div class="mon-add-item" onclick="monHideAddMenu();nav('config');cfgTab('regions')"><span>前往配置添加实例</span></div>`;
+    html=`<div class="mon-add-item" onclick="monHideAddMenu();window.serverManage?.('regions')"><span>添加服务器</span></div>`;
   }else{
     html+=`<div class="mon-ctx-sep"></div>
-      <div class="mon-add-item" onclick="monHideAddMenu();nav('config');cfgTab('regions')"><span>⚙ 配置大区</span></div>
-      <div class="mon-add-item" onclick="monHideAddMenu();nav('config');cfgTab('terminal')"><span>⚙ SSH 连接配置</span></div>`;
+      <div class="mon-add-item" onclick="monHideAddMenu();window.serverManage?.('regions')"><span>⚙ 配置大区</span></div>
+      <div class="mon-add-item" onclick="monHideAddMenu();window.serverManage?.('ssh')"><span>⚙ SSH 连接配置</span></div>`;
   }
   menu.innerHTML=html;
   menu.classList.add('show');
@@ -44617,19 +44629,12 @@ function monRgnIsOpen(rgn){
 }
 function monNewDirectCfg(e){
   if(e)e.stopPropagation();
-  nav('config');cfgTab('terminal');
-  requestAnimationFrame(()=>{
-    const el=document.getElementById('cfg-ssh-hosts-card');
-    const folders=el?.querySelector('.ssh-fold-mgr');
-    if(folders)folders.open=true;
-    if(el){if(typeof workspaceRevealFixedTarget==='function')workspaceRevealFixedTarget(el);else el.scrollIntoView({behavior:'smooth',block:'start'})}
-    rSshHostRows();
-  });
+  window.serverManage?.('ssh');
 }
 function syncSshWorkingRowsFromCfg(){
   const term=CFG.terminal||{};
-  sshHostRows=(term.ssh_hosts||[]).map(h=>({
-    ...h,id:h.id||uid(),
+  sshHostRows=(term.ssh_hosts||[]).map((h,index)=>({
+    ...h,id:h.id||('ssh_'+index),
     folder:(h.folder||'').trim(),
     auth_mode:h.auth_mode||'key',
     password:h.password||'',
@@ -44653,13 +44658,15 @@ function applySshWorkingRowsToCfg(){
   }));
 }
 async function persistSshTerminalCfg(){
+  const previous=JSON.parse(JSON.stringify(CFG.terminal||{}));
   applySshWorkingRowsToCfg();
   if(HAS_HTTP_BRIDGE){
     const r=await cdpApiCall('save_user_prefs',getActiveUserId(),{terminal:CFG.terminal}).catch(e=>({ok:false,error:String(e)}));
-    if(!r?.ok){toast('err','保存失败',r?.error||'');return false}
+    if(!r?.ok){CFG.terminal=previous;syncSshWorkingRowsFromCfg();toast('err','保存失败',r?.error||'');return false}
   }else _saveCfgLocal();
   rSshHostRows();
   rMonSidebarCats();
+  globalThis.serverEditRefresh?.();
   return true;
 }
 function monQaShowMenu(ev,html){
@@ -44772,6 +44779,7 @@ async function savSshFolderQuick(){
     const folder=document.querySelector('#mon-targets-cats [data-mon-ctx="ssh-fold"][data-mon-id="'+encodeURIComponent(name)+'"]');
     folder?.scrollIntoView({block:'nearest'});
     addLog('SUCCESS','配置',`新增 SSH 文件夹: ${name}`);
+    globalThis.serverEditRefresh?.();
     toast('ok','文件夹已添加',name);
   }catch(error){
     if(user===getActiveUserId())toast('err','文件夹保存失败',String(error));
@@ -45050,7 +45058,7 @@ function monShowAddMenu(ev){
     <div class="mon-add-item" onclick="monHideAddMenu();monAddSshFolderQuick()"><span>+ 添加 SSH 文件夹</span></div>
     <div class="mon-add-item" onclick="monHideAddMenu();monAddSshHostQuick('')"><span>+ 添加 SSH 机器</span></div>
     <div class="mon-add-sep"></div>
-    <div class="mon-add-item" onclick="monHideAddMenu();nav('config');cfgTab('regions')"><span>⚙️ 配置大区机器</span></div>
+    <div class="mon-add-item" onclick="monHideAddMenu();window.serverManage?.('regions')"><span>⚙️ 配置大区机器</span></div>
     <div class="mon-add-item" onclick="monHideAddMenu();monNewDirectCfg()"><span>⚙️ 配置 SSH 连接</span></div></div>`;
   menu.innerHTML=html;
   const anchor=ev?.currentTarget||ev?.target;
@@ -48706,7 +48714,7 @@ function rMonMchList(){
 }
 function monNewBastionCfg(e){
   if(e)e.stopPropagation();
-  nav('config');cfgTab('regions');
+  window.serverManage?.('regions');
 }
 function monMchRowClick(machId){
   const m=getMchById(machId);if(!m)return;
@@ -48974,7 +48982,7 @@ async function monConnectMachRaw(machId, reuseTabId, opts){
 async function monConnectDirectRaw(hostId, reuseTabId, opts){
   const activate=!(opts&&opts.activate===false);
   const h=getSshHostById(hostId);
-  if(!h){toast('warn','未找到连接','请先在配置页添加 SSH 连接');return null}
+  if(!h){toast('warn','未找到连接','请先在服务器管理中添加 SSH 连接');return null}
   const hid=hostId;
   const pickerId=reuseTabId||(activate?monResolvePickerTabId():null);
   const pickerTab=pickerId&&monIsPickerTab(monTabs[pickerId])?monTabs[pickerId]:null;
@@ -50285,6 +50293,15 @@ function tmExec(cmd){setTimeout(()=>{const cl=cmd.toLowerCase().trim();if(cl==='
 // CONFIG PAGE
 // ================================================================
 let rgnMachineRows=[];
+let rgnHiddenMachineRows=[];
+let rgnEditSnapshot='';
+function setRgnScopeLimited(limited){
+  const modal=document.getElementById('mo-rgn');
+  if(!modal)return;
+  modal.querySelectorAll('.md-bd > .frow,.md-bd > .fg,.region-vis-panel,#rm-form-bastion > .fg').forEach(el=>{el.inert=limited});
+  const note=document.getElementById('rm-scope-note');
+  if(note)note.hidden=!limited;
+}
 let rgnVisibilityDraft={visibility:'inherit',owner_user_id:'',visibility_user_ids:[],visibility_group_ids:[]};
 let mchVisPickerDraft=null;
 function normalizedRgnVisibilityDraft(region={}){
@@ -50734,10 +50751,11 @@ function rConfig(){
   applyCfgTabPermissions();
 }
 function cfgTab(t){
+  if(t==='regions'){window.serverManage?.('regions');return}
   if(t==='accounts'||t==='roles'||t==='users'){nav('users');return}
   if(t==='opsmon'){nav('opsmon');return}
   if(!canAccessCfgTab(t)){toast('warn','该设置项未授权','配置分项按已分配菜单显示；请联系管理员调整角色菜单权限');return}
-  if(!document.getElementById('tc-'+t))t='regions';
+  if(!document.getElementById('tc-'+t))t='deploy';
   if(_cfgAutoSaveTimer)void savCfg({quiet:true});
   if(t!=='machinepool'&&document.getElementById('tc-machinepool')?.classList.contains('active'))machinePoolSettingsStop();
   document.querySelectorAll('#cfg-tabs-el .tab').forEach(el=>{
@@ -50877,6 +50895,9 @@ function openAddRgn(preferType){
   if(tzEl)tzEl.value='Asia/Shanghai';
   rgnVisibilityDraft=normalizedRgnVisibilityDraft({visibility:'private',owner_user_id:String(getActiveUserId?.()||'')});
   rgnMachineRows=[];
+  rgnHiddenMachineRows=[];
+  rgnEditSnapshot='';
+  setRgnScopeLimited(false);
   onRgnTypeChange();
   openMo('mo-rgn');
 }
@@ -50899,7 +50920,16 @@ function editRgn(r){
   if(rd.key_file){document.getElementById('rm-klbl').textContent=rd.key_file;document.getElementById('rm-kdz').classList.add('has')}
   else{document.getElementById('rm-klbl').textContent='点击选择或拖拽私钥，保存到当前用户的密钥目录';document.getElementById('rm-kdz').classList.remove('has')}
   rgnVisibilityDraft=normalizedRgnVisibilityDraft(rd);
-  rgnMachineRows=JSON.parse(JSON.stringify(rd.machines||[])).map(m=>{
+  rgnEditSnapshot=JSON.stringify(rd);
+  const sourceMachines=JSON.parse(JSON.stringify(rd.machines||[]));
+  rgnHiddenMachineRows=[];
+  const visibleMachines=sourceMachines.filter((m,index)=>{
+    if(canSeeMachine(m,r))return true;
+    rgnHiddenMachineRows.push({index,machine:m});
+    return false;
+  });
+  setRgnScopeLimited(rgnHiddenMachineRows.length>0);
+  rgnMachineRows=visibleMachines.map(m=>{
     const visibility=normalizeMchVisibility(m.visibility||m.scope);
     const owner_user_id=String(m.owner_user_id||m.owner||'').trim();
     const role=String(m.role||'').trim();
@@ -50934,6 +50964,9 @@ function guessOciRegion(){
 async function savRgn(){
   const before=JSON.stringify(CFG);
   const origCode=document.getElementById('rm-code-orig').value;
+  if(origCode&&rgnEditSnapshot&&JSON.stringify(CFG.regions?.[origCode])!==rgnEditSnapshot){
+    toast('warn','大区配置已变更','请关闭编辑窗口并重新打开');return;
+  }
   const code=document.getElementById('rm-code').value.trim().toUpperCase();
   const name=document.getElementById('rm-name').value.trim();
   const rgnType=getRgnTypeUi();
@@ -50943,7 +50976,10 @@ async function savRgn(){
   if(!origCode&&CFG.regions&&Object.prototype.hasOwnProperty.call(CFG.regions,code)){
     toast('err','大区代码已存在',code);return;
   }
-  const roles=rgnMachineRows.map(m=>String(m.role||'').trim()).filter(Boolean);
+  if(rgnHiddenMachineRows.length&&(code!==origCode||rgnType!==normalizeRgnType(null,getRgnCfg(origCode)))){
+    toast('warn','大区配置不可修改','当前账号仅可编辑可见机器');return;
+  }
+  const roles=[...rgnMachineRows,...rgnHiddenMachineRows.map(x=>x.machine)].map(m=>String(m.role||'').trim()).filter(Boolean);
   if(new Set(roles).size!==roles.length){toast('err','机器角色重复','同一大区内机器角色必须唯一');return}
   const regionVisibility=normalizeRgnVisibility(rgnVisibilityDraft.visibility);
   if(regionVisibility==='user'&&!mchAclIdList(rgnVisibilityDraft.visibility_user_ids).length){toast('warn','大区可见范围未完成','请选择至少一位用户');return}
@@ -50994,6 +51030,7 @@ async function savRgn(){
     const oldRegion=origCode||code;
     for(const previous of prevMachines){
       if(!previous?.role||roles.includes(String(previous.role)))continue;
+      if(!(isAdmin()||canAct('config','delete'))){toast('warn','没有删除机器的权限','');return}
       if(!await confirmMachineReferences({kind:'machine',region:oldRegion,role:previous.role},
         `确认从大区删除机器「${previous.role}」？`))return;
     }
@@ -51071,7 +51108,7 @@ async function savRgn(){
   if(origCode&&origCode!==code&&CFG.region_creds[origCode]){
     CFG.region_creds[code]=CFG.region_creds[origCode];delete CFG.region_creds[origCode];
   }
-  const payload={
+  let payload={
     name,
     type:rgnType,
     timezone,
@@ -51086,6 +51123,10 @@ async function savRgn(){
     ssh_user:rgnType==='bastion'?(document.getElementById('rm-user').value.trim()||'ubuntu'):'',
     machines
   };
+  if(rgnHiddenMachineRows.length){
+    for(const {index,machine} of rgnHiddenMachineRows)machines.splice(Math.min(index,machines.length),0,machine);
+    payload={...CFG.regions[origCode],machines};
+  }
   CFG.regions[code]=payload;
   if(HAS_HTTP_BRIDGE){
     try{
@@ -51093,15 +51134,21 @@ async function savRgn(){
       if(!result?.ok)throw new Error(result?.error||'保存失败');
     }catch(error){CFG=JSON.parse(before);toast('err','保存失败',String(error.message||error));return}
   }else{_saveCfgLocal();}
-  closeMo('mo-rgn');rRgnGroups();syncUlCfgMinioRowsFromCfg();rUlCfgMinioRows();rUlTargets('ul');monCatOpen.bastion=true;monRgnOpen[code]=true;rMonSidebarCats();addLog('SUCCESS','配置',(origCode?'更新':'新增')+'大区: '+code);toast('ok','保存成功',code+' · '+(rgnType==='ssh'?'SSH':'堡垒机'));
+  closeMo('mo-rgn');globalThis.serverEditRefresh?.();rRgnGroups();syncUlCfgMinioRowsFromCfg();rUlCfgMinioRows();rUlTargets('ul');monCatOpen.bastion=true;monRgnOpen[code]=true;rMonSidebarCats();addLog('SUCCESS','配置',(origCode?'更新':'新增')+'大区: '+code);toast('ok','保存成功',code+' · '+(rgnType==='ssh'?'SSH':'堡垒机'));
 }
 async function delRgn(r){
+  if(!(isAdmin()||canAct('config','delete'))){toast('warn','没有删除权限','');return}
+  const region=getRgnCfg(r);
+  if(!region)return;
+  if((region.machines||[]).some(m=>!canSeeMachine(m,r))){
+    toast('warn','无法删除大区','该大区包含当前账号不可见的机器');return;
+  }
   if(!await confirmMachineReferences({kind:'region',region:r},`确认删除大区 ${r}？`))return;
   const before=JSON.stringify(CFG);delete CFG.regions[r];
   if(HAS_HTTP_BRIDGE){try{const result=await persistCfg();if(!result?.ok)throw new Error(result?.error||'删除失败')}
     catch(error){CFG=JSON.parse(before);toast('err','删除失败',String(error.message||error));return}}
   else{_saveCfgLocal()}
-  rRgnGroups();syncUlCfgMinioRowsFromCfg();rUlCfgMinioRows();rUlTargets('ul');rMonSidebarCats();toast('info','已删除',r)
+  globalThis.serverEditRefresh?.();rRgnGroups();syncUlCfgMinioRowsFromCfg();rUlCfgMinioRows();rUlTargets('ul');rMonSidebarCats();toast('info','已删除',r)
 }
 
 // Visibility selectors use a secondary multi-select dialog for users / groups.
@@ -53348,9 +53395,9 @@ function initSessTimer(){
   });
 })();
 </script>
-<script src="workspace_ui.js?v=59177c516840"></script>
+<script src="workspace_ui.js?v=ee23ada69f9b"></script>
 <script src="workspace_layout.js?v=3c34133b4b84"></script>
-<script src="ops_ui.js?v=4cdb394eccd6"></script>
+<script src="ops_ui.js?v=255d807ee0c3"></script>
 <script src="alert_center.js?v=3e4723f45cc4"></script>
 <script src="alert_detail.js?v=11e92189be53"></script>
 
@@ -53358,7 +53405,7 @@ function initSessTimer(){
 <script src="assistant.js?v=6973f298cab1"></script>
 <script src="tasks.js?v=3bc8c88bc6a0"></script>
 <script src="feedback.js?v=98a36a88e1b9"></script>
-<script src="list_refresh.js?v=21d150785762"></script>
+<script src="list_refresh.js?v=278f121efadd"></script>
 <script src="csv_preview.js?v=978f5e41e0ef"></script>
 <script src="business_logs.js?v=8fc6c70c9c7e"></script>
 <script src="terminal_audit.js?v=329a70ffe26a"></script>
@@ -53366,5 +53413,8 @@ function initSessTimer(){
 <script src="api_test_engine.js?v=345de962fc08"></script>
 <script src="api_test_ui.js?v=c0df07fb116a"></script>
 <script src="external_api_ui.js?v=54742657ec27"></script>
+<script src="servers.js?v=661e005dbaa1"></script>
+<script src="server_edit.js?v=3e8edc774148"></script>
+<script src="swarm_fleet.js?v=a4932f3d99c4"></script>
 </body>
 </html>

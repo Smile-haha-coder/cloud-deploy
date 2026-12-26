@@ -631,8 +631,15 @@ function nodeBoardSave(quiet=false){
 }
 function nodeBoardCatalog(){
   const machines=getAllMachines().map(m=>({key:'m:'+m.id,kind:'machine',id:m.id,region:m.region,label:m.name||m.role,host:m.ip,role:m.deploy_role||m.role,source:m}));
-  const hosts=getSshHosts().map(h=>({key:'h:'+(h.id||h.host),kind:'host',id:h.id||h.host,region:h.folder||'SSH 直连',label:h.name||h.host,host:h.host,role:'SSH',source:h}));
-  return [...machines,...hosts];
+  const hosts=getSshHosts();
+  // Legacy direct hosts are addressed by their original position, including empty rows.
+  const legacy=hosts.some(h=>!h.id)&&typeof CFG!=='undefined'
+    ?new Map((CFG.terminal?.ssh_hosts||[]).map((h,i)=>[h,'ssh_'+i])):null;
+  const targets=hosts.map(h=>{
+    const id=h.id||legacy?.get(h)||h.host;
+    return {key:'h:'+id,kind:'host',id,region:h.folder||'SSH 直连',label:h.name||h.host,host:h.host,role:'SSH',source:h};
+  });
+  return [...machines,...targets];
 }
 function nodeBoardGroups(){
   return (typeof CFG!=='undefined'?(CFG.nodeboard_groups??CFG.ops_monitor?.node_alerts?.groups):null)||[];
