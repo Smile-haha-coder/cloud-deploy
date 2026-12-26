@@ -56,15 +56,7 @@ function acDetailDiagnosis(record, snapshot, selected=0) {
         ['文件数',node.deleted_open.file_count],['占用',node.deleted_open.allocated_kb == null?'':node.deleted_open.allocated_kb+' KiB']
       ]));
       if (node.disk_top_pending || node.disk_top_error) left += '<p class="acd-notice">' + acDetailEsc(node.disk_top_error || '目录分析尚未完成') + '</p>';
-    } else if (kind === 'cpu' || kind === 'memory') {
-      const rows = kind === 'cpu' ? (node.cpu_sample?.status==='unavailable'?[]:node.cpu_top || node.procs || []) : node.procs || [];
-      if(kind==='cpu'&&node.cpu_sample) {
-        const sample=node.cpu_sample;
-        left+='<small class="acd-muted">'+acDetailEsc(sample.status==='unavailable'?'告警窗口内进程数据不可用':
-          ['采样 '+sample.seconds+' 秒',sample.status==='partial'?'部分数据不可用':'',sample.exited?sample.exited+' 个进程已退出':''].filter(Boolean).join(' · '))+'</small>';
-      }
-      left += acDetailProcesses(kind==='cpu'?'CPU 占用进程':'内存占用进程',rows);
-      if (kind === 'cpu') {
+    } else if (kind === 'cpu') {
         const breakdown = [['用户',stats.cpu_user,'#537de1'],['系统',stats.cpu_sys,'#9bace4'],
           ['I/O 等待',stats.cpu_iowait,'#d39b47'],['Steal',stats.cpu_steal,'#8b73c9']].filter(([,v])=>v!=null&&Number.isFinite(Number(v)));
         if (breakdown.length) left += acDetailBlock('CPU 使用分解',
@@ -72,7 +64,6 @@ function acDetailDiagnosis(record, snapshot, selected=0) {
             '<span style="width:'+Math.max(0,Math.min(100,Number(v)))+'%;background:'+color+'" title="'+acDetailEsc(label)+'"></span>').join('') +
           '</div><div class="acd-legend">' + breakdown.map(([label,v,color])=>
             '<span><i style="background:'+color+'"></i>'+acDetailEsc(label)+' '+acDetailPct(v)+'</span>').join('') + '</div>');
-      }
     }
   } else if (kind === 'service') {
     const evidence = snapshot?.service_evidence || {};
@@ -97,8 +88,7 @@ function acDetailDiagnosis(record, snapshot, selected=0) {
     left+=acDetailBlock('Docker 故障诊断','<pre>'+acDetailEsc([d.error,d.message,...(d.lines||[])].filter(Boolean).join('\n'))+'</pre>');
   }
   if(record.evidence_id||record.evidence_missing)left+='<section class="acd-block acd-pad"><button type="button" data-id="'+acDetailEsc(record.id)+'" onclick="monitorAlertsIncident(this.parentElement,this.dataset.id)">查看异常日志</button><div data-ma-snapshot-panel="incident" aria-live="polite"></div></section>';
-  const containers=acDetailContainers(node), other=acDetailOther(node,kind,snapshot);
-  right+=kind==='disk'?other+containers:containers+other;
+  right+=acDetailPanels(node,kind)+acDetailOther(node,kind,snapshot);
   return '<div class="acd-grid"><div class="acd-stack">' + left +
     '</div><div class="acd-stack">' + right + '</div></div>';
 }
@@ -191,7 +181,10 @@ function acDetailResources(node,record) {
   };
   const sampled=node.sampled_at?((node.last_known?'最后有效采样 ':'采样 ')+acDetailTime(node.sampled_at)):'';
   const uptime=s.uptime!=null&&Number.isFinite(+s.uptime)?monFmtUptime(s.uptime):'—';
-  const stamp='<span class="acd-stamp"><span>运行时间 '+acDetailEsc(uptime)+'</span><span>'+sampled+'</span></span>';
+  const load=Array.isArray(s.load)?s.load.join(' / '):s.load??[s.load1,s.load5,s.load15].filter(v=>v!=null).join(' / ');
+  const stamp='<span class="acd-meta-line">'+[['运行时间',uptime],['负载',load],['系统版本',s.os]].map(([label,value])=>
+    '<span><small>'+label+'</small>'+acDetailValue(value)+'</span>').join('')+'</span>'+
+    (sampled?'<span class="acd-stamp">'+sampled+'</span>':'');
   if(!node.stats&&!node.mounts?.length)return sampled?stamp:'';
   const du=s.disk_used??root.used_kb, dt=s.disk_total??root.total_kb;
   const cells=[
@@ -215,44 +208,78 @@ function acDetailContainers(node) {
     return {...m,...c};
   });
   for(const m of metrics)if(!matched.has(m))rows.push(m);
-  if(!rows.length)return '';
-  const cards=rows.map(c=>{
+  const extra=[['PIDs','进程'],['NetIO','网络 I/O'],['BlockIO','磁盘 I/O']].filter(([key])=>rows.some(c=>c[key]!=null));
+  const data=rows.map(c=>{
     const name=c.Names||c.Name||c.name||(!/^[a-f0-9]{12,64}$/i.test(c.Container||'')?c.Container:'');
     const kb=typeof monitorAlertsDockerMemoryKb==='function'?monitorAlertsDockerMemoryKb(c.MemUsage):null;
     const share=kb!=null&&node.stats?.mem_total>0?acDetailPct(kb*100/node.stats.mem_total):null;
-    const fields=[['CPU',c.CPUPerc],['内存',c.MemUsage],['容器占比',c.MemPerc],['系统占比',share],['进程',c.PIDs],['网络 I/O',c.NetIO],['磁盘 I/O',c.BlockIO]];
-    return '<article><b>'+acDetailValue(name)+'</b><small>'+acDetailEsc(c.Image||c.image)+'</small><span>'+
-      acDetailValue(c.Status||c.status||c.State||c.state)+' '+acDetailEsc(c.RunningFor&&!c.Status&&!c.status?c.RunningFor:'')+'</span>'+
-      acDetailFacts(fields)+'</article>';
+    const status=c.Status||c.status||[c.State||c.state,c.RunningFor].filter(Boolean).join(' · ');
+    return [[name,c.Image||c.image].filter(Boolean).join('\n'),status,c.CPUPerc,c.MemUsage,c.MemPerc,share,...extra.map(([key])=>c[key])];
   });
-  return acDetailBlock('Docker 容器 · '+rows.length,(node.containers_at?'<small>'+acDetailTime(node.containers_at)+'</small>':'')+
-    '<div class="acd-containers">'+cards.join('')+'</div>');
+  return (node.containers_at?'<small class="acd-sample-time">采样 '+acDetailTime(node.containers_at)+'</small>':'')+
+    acDetailTable(['Docker 容器 · '+rows.length,'状态 / 时长','CPU','内存 / 限额','容器占比','系统占比',...extra.map(([,title])=>title)],data);
 }
-function acDetailProcesses(title,rows) {
-  return acDetailBlock(title,acDetailTable(['进程','PID','关联容器','CPU','内存','RSS','用户'],rows.map(p=>
-    [p.workload||p.name,p.pid,p.container_name||'—',acDetailPct(p.cpu)+(p.host_cpu!=null?' · 整机 '+acDetailPct(p.host_cpu):''),
-      acDetailPct(p.mem),p.rss_kb==null?'':monitorAlertsSnapshotSize(p.rss_kb),p.user])));
+function acDetailProcesses(rows,key) {
+  const cpu=key==='cpu';
+  const sorted=[...rows].sort((a,b)=>(parseFloat(b[key])||0)-(parseFloat(a[key])||0));
+  return acDetailTable(['进程','PID','关联容器',cpu?'CPU ↓':'内存 ↓',cpu?'内存':'CPU','RSS','用户'],sorted.map(p=>{
+    const usage=acDetailPct(p.cpu)+(p.host_cpu!=null?' · 整机 '+acDetailPct(p.host_cpu):'');
+    return [p.workload||p.name,p.pid,p.container_name||'—',cpu?usage:acDetailPct(p.mem),cpu?acDetailPct(p.mem):usage,
+      p.rss_kb==null?'':monitorAlertsSnapshotSize(p.rss_kb),p.user];
+  }));
+}
+function acDetailEvidence(title,views,active) {
+  const buttons=views.map(([key,label])=>'<button type="button" data-evidence="'+key+
+    '" aria-pressed="'+(key===active)+'" onclick="acDetailSwitchEvidence(this)">'+label+'</button>').join('');
+  const panes=views.map(([key,label,body])=>'<div data-pane="'+key+'" aria-label="'+label+'"'+
+    (key===active?'':' hidden')+'>'+body+'</div>').join('');
+  return '<section class="acd-block acd-evidence"><div class="acd-evidence-tabs" role="group" aria-label="'+title+'">'+buttons+'</div>'+panes+'</section>';
+}
+function acDetailSwitchEvidence(button) {
+  const group=button.closest('.acd-evidence');
+  if(!group||button.getAttribute('aria-pressed')==='true')return;
+  group.querySelectorAll('[data-evidence]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  group.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==button.dataset.evidence);
+}
+function acDetailPanels(node,kind) {
+  const sample=node.cpu_sample;
+  const cpu=sample?.status==='unavailable'?[]:node.cpu_top||[];
+  const memory=node.procs||[];
+  const hasDocker=node.containers?.length||node.container_stats?.length;
+  let usage='',disk='';
+  if(cpu.length||memory.length||sample||hasDocker||kind==='cpu'||kind==='memory'){
+    const note=sample?.status==='unavailable'?'告警窗口内进程数据不可用':[
+      sample?.seconds!=null?'采样 '+sample.seconds+' 秒':'',sample?.status==='partial'?'部分数据不可用':'',
+      sample?.exited?sample.exited+' 个进程已退出':''].filter(Boolean).join(' · ');
+    const active=kind==='cpu'?'cpu':kind==='memory'?'memory':kind==='service'&&hasDocker?'docker':memory.length?'memory':cpu.length?'cpu':'docker';
+    usage=acDetailEvidence('资源占用',[
+      ['memory','内存占用进程',acDetailProcesses(memory,'mem')],
+      ['cpu','CPU 占用进程',(note?'<small class="acd-sample-time">'+acDetailEsc(note)+'</small>':'')+
+        (sample?.status==='unavailable'?'':acDetailProcesses(cpu,'cpu'))],
+      ['docker','容器占用',acDetailContainers(node)]
+    ],active);
+  }
+  const mounts=node.mounts||[],logs=node.container_log_top||[],size=v=>monitorAlertsSnapshotSize(v);
+  if(mounts.length||logs.length||kind==='disk'){
+    disk=acDetailEvidence('磁盘分析',[
+      ['mounts','磁盘挂载',acDetailTable(['挂载点','设备','类型','已用 / 总容量','使用率','inode'],mounts.map(m=>
+        [m.mount,m.filesystem||m.device,m.type||m.fs,size(m.used_kb)+' / '+size(m.total_kb),acDetailPct(m.used_pct),acDetailPct(m.inode_pct)]))],
+      ['logs','容器日志占用',acDetailTable(['容器','日志路径','占用 ↓'],[...logs].sort((a,b)=>(b.used_kb||0)-(a.used_kb||0)).map(c=>[c.name,c.path,size(c.used_kb)]))]
+    ],mounts.length||!logs.length?'mounts':'logs');
+  }
+  return kind==='disk'?disk+usage:usage+disk;
 }
 function acDetailOther(node,kind,snapshot) {
   const s=node.stats||{}, size=v=>monitorAlertsSnapshotSize(v);
   let html='';
   const table=(title,cols,rows,map)=>{if(rows?.length)html+=acDetailBlock(title,acDetailTable(cols,rows.map(map)))};
-  table('容器日志占用',['容器','路径','占用'],node.container_log_top,c=>[c.name,c.path,size(c.used_kb)]);
   if(kind!=='disk')table('目录占用',['目录','占用'],node.disk_top,d=>[d.path||d.name,size(d.used_kb)]);
-  table('磁盘挂载',['挂载点','设备','类型','使用率','已用 / 总容量','inode'],node.mounts,m=>
-    [m.mount,m.filesystem||m.device,m.type||m.fs,acDetailPct(m.used_pct),size(m.used_kb)+' / '+size(m.total_kb),acDetailPct(m.inode_pct)]);
   table('网卡带宽',['网卡','链路','上行','下行','上行占比','下行占比'],s.interfaces,i=>{
     const pct=v=>v!=null&&i.speed_mbps>0?acDetailPct(v*800/i.speed_mbps/1e6):null;
     return [i.name,i.speed_mbps?i.speed_mbps+' Mbps':null,i.tx_rate==null?null:monFmtBytes(i.tx_rate),i.rx_rate==null?null:monFmtBytes(i.rx_rate),pct(i.tx_rate),pct(i.rx_rate)];
   });
   table('Swarm 节点',['节点','角色','可用性','状态'],snapshot?.swarm?.nodes,n=>
     [n.Hostname||n.hostname||n.Name||n.name,n.ManagerStatus||n.role,n.Availability||n.availability,n.Status||n.status]);
-  if(kind!=='cpu'&&node.cpu_top?.length&&node.cpu_sample?.status!=='unavailable')html+=acDetailProcesses('CPU 占用进程',node.cpu_top);
-  if(kind!=='memory'&&(kind!=='cpu'||node.cpu_top?.length)&&node.procs?.length)html+=acDetailProcesses('内存占用进程',node.procs);
-  const facts=[['主机名',s.hostname],['系统',s.os],['时区',s.timezone],['CPU 型号',s.cpu_model],['负载',s.load??s.load1],
-    ['进程',s.processes],['TCP 连接',s.tcp_connections],['登录用户',s.logged_users],['采样间隔',s.sample_seconds!=null?s.sample_seconds+' 秒':null],
-    ['内存压力 PSI',s.mem_psi_some_avg10!=null?acDetailPct(s.mem_psi_some_avg10):null]];
-  if(facts.some(([,v])=>v!=null&&v!==''))html+=acDetailBlock('系统与采样',acDetailFacts(facts));
   const notes=[node.resources_at&&node.resources_at!==node.sampled_at&&'资源明细 '+acDetailTime(node.resources_at),
     node.disk_top_sampled_at&&'目录采样 '+acDetailTime(node.disk_top_sampled_at),node.details_trimmed&&'部分明细已截取',node.disk_top_timed_out&&'目录扫描超时',node.disk_top_limited&&'目录扫描范围受限',
     node.deleted_open?.partial&&'已删除文件扫描不完整',kind!=='heartbeat'&&node.collection_error].filter(Boolean);

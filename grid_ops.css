@@ -35,8 +35,6 @@
 #page-monitoralerts :is(.acd-detail,.acd-machines,.acd-area,.acd-diagnosis,.acd-stack) { gap:var(--ops-gap); }
 #page-monitoralerts .acd-grid { grid-template-columns:minmax(0,1fr); gap:var(--ops-gap); }
 #page-monitoralerts .acd-detail .acd-machine { border-radius:var(--ops-inner); }
-#page-monitoralerts .acd-containers { gap:var(--ops-gap); }
-#page-monitoralerts .acd-containers article { border-radius:var(--ops-inner); }
 @container ac-panel (max-width:860px) {
   #page-monitoralerts.ac-scope #ma-panel-history.on {
     grid-template-columns:minmax(0,1fr);
