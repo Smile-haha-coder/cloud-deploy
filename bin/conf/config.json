@@ -1,0 +1,1521 @@
+{
+  "regions": {
+    "AP": {
+      "name": "亚太-新加坡",
+      "type": "bastion",
+      "timezone": "Asia/Singapore",
+      "visibility": "public",
+      "owner_user_id": "u_admin",
+      "visibility_user_ids": [],
+      "visibility_group_ids": [],
+      "bastion_ocid": "ocid1.bastion.oc1.ap-singapore-1.amaaaaaa5nzjrqyakjlzrvmegzy7xukv2gkr4alt35f7wayw72x4gfarougq",
+      "bastion_host": "host.bastion.ap-singapore-1.oci.oraclecloud.com",
+      "oci_region": "ap-singapore-1",
+      "key_file": "bin/conf/keys/sgp.key",
+      "ssh_user": "ubuntu",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.234",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyc56g4yc3ophqbobqq2mwfzbg3jy7fusaizxao2yjlfuha",
+          "deploy_role": "manager",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.179",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqycizaezvtszwgk5cmdu2qtual4byvxichrpuu7qmedgdoq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.109",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyc2t27eevg575mf4sbttsiiwnfhtbmpndn6lfpkbk3stgq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "pre",
+          "ip": "10.0.0.70",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyccnz4jnrpkas45s52xo57suxznuf6wqrqvnm3kz4hb3qq",
+          "deploy_role": "",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.125",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqycdmkwk6z234fe64um3jzoxvm4ye6wvjlmbvgjtekikgya",
+          "deploy_role": "standalone_swarm",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        }
+      ]
+    },
+    "EU": {
+      "name": "欧洲-法兰克福",
+      "type": "bastion",
+      "timezone": "Europe/Berlin",
+      "visibility": "public",
+      "owner_user_id": "",
+      "visibility_user_ids": [],
+      "visibility_group_ids": [],
+      "bastion_ocid": "ocid1.bastion.oc1.eu-frankfurt-1.amaaaaaa5nzjrqyancbnfqjdwzmvdgkabargpdhkqbg23pzzkabra3yyp5ha",
+      "bastion_host": "host.bastion.eu-frankfurt-1.oci.oraclecloud.com",
+      "oci_region": "eu-frankfurt-1",
+      "key_file": "bin/conf/keys/fra.key",
+      "ssh_user": "ubuntu",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.5",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqyc22axfkrhzq3ivigqfwllidjcrlkzb5v3yizk7s7jlfcq",
+          "deploy_role": "manager",
+          "conn_type": "bastion",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.44",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqyczjmhb7rhjqsw6jmtlk3vggba6jzme2wbq4sspoucnvcq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.59",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqycwxo3ngymtoisjchz5celvwjs74mel36rhjhjohprjgnq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.238",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqycdu3sg225qvenf4aut27g7ubpgxn7yqo42p33yvgfeubq",
+          "deploy_role": "standalone_swarm",
+          "conn_type": "bastion",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        }
+      ]
+    },
+    "NA": {
+      "name": "北美-圣何塞",
+      "type": "bastion",
+      "timezone": "America/Los_Angeles",
+      "bastion_ocid": "ocid1.bastion.oc1.us-sanjose-1.amaaaaaa5nzjrqyal5bzku2cum3mocmkbhzdiqzea7a4ouix2t7lmq64bzfa",
+      "bastion_host": "host.bastion.us-sanjose-1.oci.oraclecloud.com",
+      "oci_region": "us-sanjose-1",
+      "key_file": "bin/conf/keys/sjc.key",
+      "ssh_user": "ubuntu",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.252",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqyckvw7yuu37wizij4f6vbenum3yu5ppuze7dakfjhqinbq",
+          "deploy_role": "manager",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.241",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqycjatt5f5xhyop6mjf5f4oqzr5oy7d6bfdtrtkmw7nirca",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.239",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqychr6zwiacao3cur43jgt5n2kftd5vufadjjp3qsxnyzgq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.20",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqycxla56pqv7o5qtntxleq3syhoy3x6y7f6twqcgioc5lyq",
+          "deploy_role": "standalone_swarm",
+          "conn_type": "bastion",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "key",
+          "user": "",
+          "password": "",
+          "key_file": ""
+        }
+      ]
+    },
+    "CN": {
+      "name": "中国大陆",
+      "type": "ssh",
+      "timezone": "Asia/Shanghai",
+      "bastion_ocid": "",
+      "bastion_host": "",
+      "oci_region": "",
+      "key_file": "",
+      "ssh_user": "",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "121.43.103.147",
+          "deploy_role": "manager",
+          "swarm_host": "",
+          "conn_type": "direct",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "worker",
+          "password": "mtworker",
+          "key_file": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "121.41.5.197",
+          "deploy_role": "worker",
+          "swarm_host": "worker1",
+          "conn_type": "direct",
+          "visibility": "public",
+          "owner_user_id": "",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "cloud",
+          "password": "cloudmt",
+          "key_file": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "47.97.9.168",
+          "deploy_role": "worker",
+          "swarm_host": "worker2",
+          "conn_type": "direct",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "cloud",
+          "password": "cloudmt",
+          "key_file": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "8.136.19.106",
+          "deploy_role": "standalone_swarm",
+          "swarm_host": "",
+          "conn_type": "direct",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "lsb",
+          "password": "Lishubin521",
+          "key_file": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "预发中国",
+          "ip": "121.40.237.13",
+          "deploy_role": "",
+          "swarm_host": "",
+          "conn_type": "direct",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "lsb",
+          "password": "Lishubin521",
+          "key_file": "",
+          "machine_ocid": ""
+        }
+      ]
+    },
+    "HK": {
+      "name": "DNS - 香港",
+      "type": "ssh",
+      "timezone": "Asia/Shanghai",
+      "bastion_ocid": "",
+      "bastion_host": "",
+      "oci_region": "",
+      "key_file": "",
+      "ssh_user": "",
+      "machines": [
+        {
+          "role": "中央",
+          "ip": "47.243.25.244",
+          "deploy_role": "standalone_swarm",
+          "swarm_host": "",
+          "conn_type": "direct",
+          "visibility": "private",
+          "owner_user_id": "u_admin",
+          "visibility_user_ids": [],
+          "visibility_group_ids": [],
+          "auth_mode": "password",
+          "user": "lishb",
+          "password": "Lishubin521",
+          "key_file": "",
+          "machine_ocid": ""
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "id": "u_admin",
+      "login": "admin",
+      "name": "管理员",
+      "role_id": "admin",
+      "enabled": true
+    },
+    {
+      "id": "smile-oci",
+      "name": "Smile",
+      "login": "smile",
+      "role_id": "admin",
+      "enabled": true
+    },
+    {
+      "id": "u_mtr0o9fh",
+      "name": "dev",
+      "login": "dev",
+      "role_id": "ops",
+      "enabled": true
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "管理员",
+      "perms": [
+        "*"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "ops",
+      "name": "运维",
+      "perms": [
+        "dashboard",
+        "bastion",
+        "monitor",
+        "nodemon",
+        "logs",
+        "config",
+        "opsmon",
+        "monitoralerts",
+        "upload",
+        "deploy",
+        "milestones",
+        "scripts",
+        "dkops",
+        "swarm"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "readonly",
+      "name": "只读",
+      "perms": [
+        "dashboard",
+        "logs",
+        "opsmon"
+      ],
+      "builtin": true
+    }
+  ],
+  "global": {
+    "bastion_ttl_hours": 3,
+    "ssh_timeout": 30,
+    "ssh_user": "ubuntu",
+    "ssh_port": 22,
+    "cache_dir": "bin/cache",
+    "log_path": "",
+    "log_max_file_mb": 10,
+    "log_max_total_mb": 100,
+    "timezone": "Asia/Shanghai",
+    "bastion_keepalive": {
+      "enabled": false,
+      "start_time": "00:00",
+      "end_time": "23:59",
+      "renew_minutes": 30,
+      "check_interval_sec": 30,
+      "machine_ids": [
+        "NA:manager",
+        "AP:manager",
+        "EU:manager",
+        "AP:worker1",
+        "AP:worker2",
+        "EU:worker1",
+        "EU:worker2",
+        "NA:worker1",
+        "NA:worker2"
+      ],
+      "owner_user_id": "u_admin"
+    },
+    "config_backup": {
+      "enabled": true,
+      "mode": "interval",
+      "interval_min": 1440,
+      "schedule": {
+        "kind": "daily",
+        "weekday": 3,
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+      },
+      "dir": "bin/conf/backups",
+      "keep_count": 30,
+      "include_prefs": true,
+      "last_run_ms": 1795233064556,
+      "last_fire": "",
+      "last_file": "config_backup_20261121_115104.json",
+      "last_error": ""
+    },
+    "bastion_tunnel_keepalive_sec": 60,
+    "oci_bypass_system_proxy": true,
+    "oci_no_proxy": "*.oraclecloud.com,*.oci.oraclecloud.com,127.0.0.1,localhost",
+    "oci_http_proxy": "",
+    "oci_https_proxy": "",
+    "ops_log_retain_days": 30,
+    "ops_log_max_file_mb": 10,
+    "ops_log_max_files": 50,
+    "ops_log_max_total_mb": 100,
+    "terminal_log_enabled": true,
+    "terminal_log_retain_days": 14,
+    "terminal_log_max_file_mb": 20,
+    "terminal_log_max_files": 200,
+    "terminal_log_max_total_mb": 200,
+    "deploy_log_retain_days": 30,
+    "deploy_log_max_file_mb": 20,
+    "deploy_log_max_files": 200,
+    "deploy_log_max_total_mb": 200,
+    "bastion_session_prefix": "cdp-"
+  },
+  "upload": {
+    "minio_configs": {
+      "AP": {
+        "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+        "bucket": "test",
+        "download_http": "http://apis-ap-sgp.qamsong.com:9001",
+        "download_https": "https://apis-ap-sgp.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023",
+        "name": "MinIO AP"
+      },
+      "EU": {
+        "endpoint": "http://apis-eu-fra.qamsong.com:9001",
+        "bucket": "test",
+        "download_http": "http://apis-eu-fra.qamsong.com:9001",
+        "download_https": "https://apis-eu-fra.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023",
+        "name": "MinIO EU"
+      },
+      "NA": {
+        "endpoint": "http://apis-na-sjc.qamsong.com:9001",
+        "bucket": "test",
+        "download_http": "http://apis-na-sjc.qamsong.com:9001",
+        "download_https": "https://apis-na-sjc.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023",
+        "name": "MinIO NA"
+      },
+      "CN": {
+        "endpoint": "http://apis-cn-hangzhou.qamsong.com:9001",
+        "bucket": "test",
+        "download_http": "http://apis-cn-hangzhou.qamsong.com:9001",
+        "download_https": "https://apis-cn-hangzhou.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023",
+        "name": "MinIO CN"
+      },
+      "HK": {
+        "endpoint": "http://www.qamsong.com:9001",
+        "bucket": "test",
+        "download_http": "http://www.qamsong.com:9001",
+        "download_https": "https://www.qamsong.com:9003",
+        "access_key": "admin",
+        "secret_key": "mOtU@2023",
+        "name": "MinIO HK"
+      }
+    },
+    "default_minio_code": "HK"
+  },
+  "deploy": {
+    "worker_script": "/opt/deploy/work_load_img.sh",
+    "manager_script": "/opt/deploy/manager_deploy.sh",
+    "swarm_path": "/cloud/docker/deploy",
+    "pkg_suffix": "-prod",
+    "img_suffix": "-prod",
+    "services": [
+      "cloud-boss",
+      "cloud-app",
+      "cloud-device",
+      "cloud-thirdparty",
+      "cloud-oauth2",
+      "cloud-job",
+      "cloud-gateway",
+      "cloud-sms",
+      "iot-boss",
+      "dns-boss"
+    ],
+    "cmd_timeout": 60,
+    "elevate": "root",
+    "sudo_password": "",
+    "oneclick": {
+      "remote_dir": "/motucloud/docker/deploy/package/cloud/prod/cloud-boss",
+      "src_host_id": "mrkc2262w37",
+      "minio_code": "HK",
+      "dir_presets": {
+        "cloud-app": "/motucloud/docker/deploy/package/cloud/prod/cloud-app",
+        "cloud-device": "/motucloud/docker/deploy/package/cloud/prod/cloud-device",
+        "cloud-boss": "/motucloud/docker/deploy/package/cloud/prod/cloud-boss",
+        "pass-iot": "/motucloud/docker/deploy/package/pass-iot/prod/iot-boss"
+      }
+    },
+    "mgr_release_base": "/cloud/docker/deploy/release",
+    "swarm_yml_map": {
+      "cloud-job": "/cloud/docker/deploy/release/cloud/job/cloud-job-prod_2.4.3_release/cloud-job-swarm.yml",
+      "cloud-boss": "/cloud/docker/deploy/release/cloud/boss/cloud-boss-prod_1.9.4_release/cloud-boss-swarm.yml",
+      "qc_cloud-sms": "/cloud/docker/deploy/release/cloud/sms/cloud-sms-swarm.yml",
+      "qc_cloud-boss": "/cloud/docker/deploy/release/cloud/boss/cloud-boss-swarm.yml",
+      "cloud-gateway": "/cloud/docker/deploy/release/cloud/gateway/cloud-gateway-swarm.yml",
+      "cloud-device": "/cloud/docker/deploy/release/cloud/device/cloud-device-swarm.yml",
+      "cloud-oauth2": "/cloud/docker/deploy/release/cloud/oauth2/cloud-oauth2-prod_1.1.5_release/cloud-oauth2-swarm.yml",
+      "cloud-app": "/cloud/docker/deploy/release/cloud/app/cloud-app-prod_3.5.9_release/cloud-app-swarm.yml",
+      "iot-boss": "/cloud/docker/deploy/release/iot/boss/iot-boss-prod_1.1.0_release/iot-boss-swarm.yml",
+      "dns-boss": "/cloud/docker/deploy/release/dns/boss/dns-boss-prod_1.2.0_release/dns-boss-swarm.yml"
+    },
+    "stack_name": "qc",
+    "swarm_confirm_timeout": 120,
+    "region_cfg": {
+      "AP": {
+        "topology": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.234",
+            "wan_ip": "10.0.0.234",
+            "host": "manager",
+            "match": "Manager"
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.125",
+            "wan_ip": "10.0.0.125",
+            "host": "pass1",
+            "match": "Manager"
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.179",
+            "wan_ip": "10.0.0.179",
+            "host": "worker1",
+            "match": "hosts(内网IP+角色名)"
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.109",
+            "wan_ip": "10.0.0.109",
+            "host": "worker2",
+            "match": "hosts(内网IP+角色名)"
+          }
+        ],
+        "topology_at": "2026/11/18 16:14:04",
+        "common_swarm_replaces": [],
+        "service_configs": {
+          "cloud-boss": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-app": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-device": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-thirdparty": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-oauth2": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-job": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-gateway": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-sms": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        "detected_workers": []
+      },
+      "EU": {
+        "topology": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.5",
+            "wan_ip": "10.0.0.5",
+            "host": "cloud-swarm-manager",
+            "match": "Manager"
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.238",
+            "wan_ip": "10.0.0.238",
+            "host": "pass1",
+            "match": "Manager"
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.44",
+            "wan_ip": "10.0.0.44",
+            "host": "worker1",
+            "match": "hosts(内网IP+角色名)"
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "",
+            "wan_ip": "10.0.0.59",
+            "host": "worker2",
+            "match": "hosts(角色名)"
+          }
+        ],
+        "topology_at": "2026/11/18 14:19:02",
+        "common_swarm_replaces": [],
+        "service_configs": {
+          "cloud-boss": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-app": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-device": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-thirdparty": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-oauth2": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-job": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-gateway": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-sms": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        "detected_workers": []
+      },
+      "NA": {
+        "topology": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.252",
+            "wan_ip": "10.0.0.252",
+            "host": "cloud-swarm-manager",
+            "match": "Manager"
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.20",
+            "wan_ip": "10.0.0.20",
+            "host": "pass1",
+            "match": "Manager"
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.241",
+            "wan_ip": "10.0.0.241",
+            "host": "worker1",
+            "match": "hosts(内网IP+角色名)"
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "user": "ubuntu",
+            "lan_ip": "10.0.0.239",
+            "wan_ip": "10.0.0.239",
+            "host": "worker2",
+            "match": "hosts(内网IP+角色名)"
+          }
+        ],
+        "topology_at": "2026/11/18 14:19:39",
+        "common_swarm_replaces": [],
+        "service_configs": {
+          "cloud-boss": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-app": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-device": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-thirdparty": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-oauth2": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-job": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-gateway": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-sms": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        "detected_workers": []
+      },
+      "CN": {
+        "topology": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "user": "worker",
+            "lan_ip": "172.16.24.171",
+            "wan_ip": "121.43.103.147",
+            "host": "manager",
+            "match": "Manager"
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "user": "lsb",
+            "lan_ip": "172.30.30.28",
+            "wan_ip": "8.136.19.106",
+            "host": "iZbp1dfqr1efq2j3qmdjgcZ",
+            "match": "Manager"
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "user": "cloud",
+            "lan_ip": "172.16.24.5",
+            "wan_ip": "121.41.5.197",
+            "host": "worker1",
+            "match": "hosts(内网IP+角色名)"
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "user": "cloud",
+            "lan_ip": "172.16.24.1",
+            "wan_ip": "47.97.9.168",
+            "host": "worker2",
+            "match": "hosts(内网IP+角色名)"
+          }
+        ],
+        "topology_at": "2026/11/19 09:43:45",
+        "common_swarm_replaces": [],
+        "service_configs": {
+          "cloud-boss": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-app": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-device": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-thirdparty": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-oauth2": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-job": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-gateway": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-sms": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        "detected_workers": []
+      },
+      "HK": {
+        "topology": [
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "user": "lishb",
+            "lan_ip": "172.31.112.220",
+            "wan_ip": "47.243.25.244",
+            "host": "hk-cloud-dns",
+            "match": "Manager"
+          }
+        ],
+        "common_swarm_replaces": [],
+        "service_configs": {
+          "cloud-boss": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-app": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-device": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-thirdparty": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-oauth2": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-job": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-gateway": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          },
+          "cloud-sms": {
+            "swarm_replaces": [
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Asia/Shanghai"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "Europe/Berlin"
+              },
+              {
+                "path": "services.*.environment.- TZ",
+                "value": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        "detected_workers": [],
+        "topology_at": "2026/11/18 10:19:30"
+      }
+    },
+    "worker_pkg_dir": "/cloud/deploy/package/release",
+    "worker_data_dir": "/cloud/deploy/package/data",
+    "manager_log_watch_sec": 10,
+    "service_ready_timeout": 300,
+    "service_ready_interval": 4,
+    "scp_timeout": 60,
+    "clean_build_paths": [
+      "/cloud/deploy/package/data/{svc}*",
+      "/cloud/deploy/package/release/{svc}*"
+    ],
+    "clean_build_default": true,
+    "service_configs": {
+      "cloud-boss": {
+        "bootstrap_replaces": []
+      },
+      "cloud-app": {
+        "bootstrap_replaces": []
+      },
+      "cloud-device": {
+        "bootstrap_replaces": []
+      },
+      "cloud-thirdparty": {
+        "bootstrap_replaces": []
+      },
+      "cloud-oauth2": {
+        "bootstrap_replaces": []
+      },
+      "cloud-job": {
+        "bootstrap_replaces": []
+      },
+      "cloud-gateway": {
+        "bootstrap_replaces": []
+      },
+      "cloud-sms": {
+        "bootstrap_replaces": []
+      }
+    },
+    "replace_rules": [
+      {
+        "id": "legacy_mwj80cxzj73",
+        "region": "AP",
+        "template": "stack",
+        "scope": "common",
+        "services": [],
+        "rows": [
+          {
+            "key": "services.*.environment.- TZ",
+            "value": "Asia/Shanghai"
+          }
+        ]
+      },
+      {
+        "id": "legacy_mwj80cxzj7t",
+        "region": "EU",
+        "template": "stack",
+        "scope": "common",
+        "services": [],
+        "rows": [
+          {
+            "key": "services.*.environment.- TZ",
+            "value": "Europe/Berlin"
+          }
+        ]
+      },
+      {
+        "id": "legacy_mwj80cxz1jp",
+        "region": "NA",
+        "template": "stack",
+        "scope": "common",
+        "services": [],
+        "rows": [
+          {
+            "key": "services.*.environment.- TZ",
+            "value": "America/Los_Angeles"
+          }
+        ]
+      }
+    ]
+  },
+  "user_groups": [
+    {
+      "id": "ug_mweq080r",
+      "name": "运维组"
+    },
+    {
+      "id": "ug_mwkckjn3",
+      "name": "云平台组"
+    }
+  ]
+}

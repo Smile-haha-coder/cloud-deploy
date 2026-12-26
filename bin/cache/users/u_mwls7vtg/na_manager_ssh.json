@@ -1,0 +1,13 @@
+{
+  "region": "NA",
+  "role": "manager",
+  "ip": "10.0.0.252",
+  "ssh_command": "ssh -i <privateKey> -o ProxyCommand=\"ssh -i <privateKey> -W %h:%p -p 22 ocid1.bastionsession.oc1.us-sanjose-1.amaaaaaa5nzjrqyaapkjm54d6px3vvlv2esjiregqfta5k6h6bturbahj4wq@host.bastion.us-sanjose-1.oci.oraclecloud.com\" -p 22 ubuntu@10.0.0.252",
+  "session_ocid": "ocid1.bastionsession.oc1.us-sanjose-1.amaaaaaa5nzjrqyaapkjm54d6px3vvlv2esjiregqfta5k6h6bturbahj4wq",
+  "bastion_host": "host.bastion.us-sanjose-1.oci.oraclecloud.com",
+  "key_file": "bin/conf/keys/sjc.key",
+  "ssh_user": "ubuntu",
+  "create_time": "2026-12-01 16:52:34",
+  "expire_time": "2026-12-01 19:52:34",
+  "ttl_hours": 3
+}

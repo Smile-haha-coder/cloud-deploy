@@ -1,0 +1,12 @@
+# Web 服务依赖
+paramiko>=3.0
+cryptography>=3.2.1,<43.0.0
+minio>=7.0
+oci>=2.100
+requests>=2.32.5,<3
+PyMySQL>=1.1,<2
+redis>=5,<8
+aiohttp>=3.10,<4
+Pillow>=10,<13
+tzdata
+PyYAML>=6.0.2,<7

@@ -1,0 +1,1258 @@
+{
+  "items": [
+    {
+      "id": "nl_20261113165338_2d4c4d",
+      "at": "2026-11-13 16:53:38",
+      "ts": 1794560018110,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_8866df9807"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113165257_c64ba8",
+      "at": "2026-11-13 16:52:57",
+      "ts": 1794559977087,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_1066a0f485"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113165212_e95c31",
+      "at": "2026-11-13 16:52:12",
+      "ts": 1794559932203,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_beaefd3b7c"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113165132_2d038d",
+      "at": "2026-11-13 16:51:32",
+      "ts": 1794559892324,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_0ff0e63bb7"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113165028_63b4ad",
+      "at": "2026-11-13 16:50:28",
+      "ts": 1794559828372,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4a0be368fd"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113164451_4ebf8d",
+      "at": "2026-11-13 16:44:51",
+      "ts": 1794559491868,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_ffe4fe9e3d"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113164442_c0d45b",
+      "at": "2026-11-13 16:44:42",
+      "ts": 1794559482450,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_a50d5639ed"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113164426_cd972e",
+      "at": "2026-11-13 16:44:26",
+      "ts": 1794559466986,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_0a172f2451"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113160023_8e5cd9",
+      "at": "2026-11-13 16:00:23",
+      "ts": 1794556823574,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_2941399bb1"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113154812_3a32ff",
+      "at": "2026-11-13 15:48:12",
+      "ts": 1794556092650,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_17feb169ac"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113154004_8bdbc3",
+      "at": "2026-11-13 15:40:04",
+      "ts": 1794555604325,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_629ba2b625"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113153956_6868c6",
+      "at": "2026-11-13 15:39:56",
+      "ts": 1794555596025,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_121293de31"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113152915_236237",
+      "at": "2026-11-13 15:29:15",
+      "ts": 1794554955248,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_45531ac528"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113152450_0a4c96",
+      "at": "2026-11-13 15:24:50",
+      "ts": 1794554690955,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_ccfef9d98b"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113152423_14466f",
+      "at": "2026-11-13 15:24:23",
+      "ts": 1794554663555,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4bd04b95bf"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113152250_d9fd46",
+      "at": "2026-11-13 15:22:50",
+      "ts": 1794554570121,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_d4ba68bdc5"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113152232_d1069f",
+      "at": "2026-11-13 15:22:32",
+      "ts": 1794554552032,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_df38f30702"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113145248_1f6c16",
+      "at": "2026-11-13 14:52:48",
+      "ts": 1794552768030,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_ae89ee5a01"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113145132_95bce3",
+      "at": "2026-11-13 14:51:32",
+      "ts": 1794552692912,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_2e9f003524"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113145007_a66e9c",
+      "at": "2026-11-13 14:50:07",
+      "ts": 1794552607282,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_d5b53f799c"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113144924_11b4c8",
+      "at": "2026-11-13 14:49:24",
+      "ts": 1794552564149,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_71f84dd0da"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113144720_2abca6",
+      "at": "2026-11-13 14:47:20",
+      "ts": 1794552440967,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_b607e7464a"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113144522_021a23",
+      "at": "2026-11-13 14:45:22",
+      "ts": 1794552322385,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_2f8d786f7a"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113143613_94b4ff",
+      "at": "2026-11-13 14:36:13",
+      "ts": 1794551773449,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_6feb909c3e"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113141642_f4a363",
+      "at": "2026-11-13 14:16:42",
+      "ts": 1794550602741,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4e324ecc14"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113141410_eda81d",
+      "at": "2026-11-13 14:14:10",
+      "ts": 1794550450327,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_31e27cb7bf"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113122940_25b120",
+      "at": "2026-11-13 12:29:40",
+      "ts": 1794544180984,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_b4e59b5b68"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113122840_1b7226",
+      "at": "2026-11-13 12:28:40",
+      "ts": 1794544120842,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_3c40b5f3cd"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113111053_955ae2",
+      "at": "2026-11-13 11:10:53",
+      "ts": 1794539453508,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_0d35d5d98b"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113100909_23b94a",
+      "at": "2026-11-13 10:09:09",
+      "ts": 1794535749659,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_e2e930575e"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113100405_ca2ff4",
+      "at": "2026-11-13 10:04:05",
+      "ts": 1794535445437,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_e3196b4dc1"
+        }
+      }
+    },
+    {
+      "id": "nl_20261113100315_ba7157",
+      "at": "2026-11-13 10:03:15",
+      "ts": 1794535395122,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_add8a7cf1e"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112194043_917bd3",
+      "at": "2026-11-12 19:40:43",
+      "ts": 1794483643642,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4cd7c2abb6"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112173756_344702",
+      "at": "2026-11-12 17:37:56",
+      "ts": 1794476276501,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_5b26aefc18"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112173343_334474",
+      "at": "2026-11-12 17:33:43",
+      "ts": 1794476023412,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4dc7bb5a93"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112171509_f4916b",
+      "at": "2026-11-12 17:15:09",
+      "ts": 1794474909473,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_6184612fe6"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112171412_fe951b",
+      "at": "2026-11-12 17:14:12",
+      "ts": 1794474852592,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_535bdde28f"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112162613_127718",
+      "at": "2026-11-12 16:26:13",
+      "ts": 1794471973954,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4b5e1cb6a5"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112162411_8c5ff2",
+      "at": "2026-11-12 16:24:11",
+      "ts": 1794471851710,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_9269beebf6"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112162134_48ce53",
+      "at": "2026-11-12 16:21:34",
+      "ts": 1794471694378,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_54a31d6c62"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112162043_c967f6",
+      "at": "2026-11-12 16:20:43",
+      "ts": 1794471643756,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_371069199f"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112154922_12d322",
+      "at": "2026-11-12 15:49:22",
+      "ts": 1794469762052,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_e3160de2e4"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112154805_7681ec",
+      "at": "2026-11-12 15:48:05",
+      "ts": 1794469685999,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_950a15750c"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112154407_87e56a",
+      "at": "2026-11-12 15:44:07",
+      "ts": 1794469447801,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_c0a2425af5"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112154303_b93ab4",
+      "at": "2026-11-12 15:43:03",
+      "ts": 1794469383781,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_b574e6cb87"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112101010_c1d373",
+      "at": "2026-11-12 10:10:10",
+      "ts": 1794449410200,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_a2bd1a5368"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112094643_2e3738",
+      "at": "2026-11-12 09:46:43",
+      "ts": 1794448003156,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_0f70bf98bf"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112093313_fe17fb",
+      "at": "2026-11-12 09:33:13",
+      "ts": 1794447193733,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_8bad2e80b0"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112093135_7221bb",
+      "at": "2026-11-12 09:31:35",
+      "ts": 1794447095228,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_a4222273cc"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092905_723805",
+      "at": "2026-11-12 09:29:05",
+      "ts": 1794446945237,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_6c80e339b4"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092631_89dffb",
+      "at": "2026-11-12 09:26:31",
+      "ts": 1794446791775,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_77c0ccec68"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092502_699285",
+      "at": "2026-11-12 09:25:02",
+      "ts": 1794446702513,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_11a56cc0a0"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092403_0eeb1d",
+      "at": "2026-11-12 09:24:03",
+      "ts": 1794446643706,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_7a53f97d13"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092355_d2c691",
+      "at": "2026-11-12 09:23:55",
+      "ts": 1794446635799,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_171f8a3985"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092331_3e83fa",
+      "at": "2026-11-12 09:23:31",
+      "ts": 1794446611846,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_4333b1d7e7"
+        }
+      }
+    },
+    {
+      "id": "nl_20261112092224_9d22c5",
+      "at": "2026-11-12 09:22:24",
+      "ts": 1794446544889,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "ssl",
+      "level": "warn",
+      "ok": true,
+      "error": "",
+      "title": "SSL 告警",
+      "summary": "站内信已写入",
+      "detail": {
+        "title": "SSL 告警",
+        "body": "8 个证书",
+        "output": {
+          "result": "inbox_ok",
+          "id": "ib_2f6939a063"
+        }
+      }
+    },
+    {
+      "id": "nl_20261105114853_fe6fce",
+      "at": "2026-11-05 11:48:53",
+      "ts": 1793850533009,
+      "type": "inbox",
+      "account_id": "acc_inbox",
+      "account_name": "站内信",
+      "kind": "test",
+      "level": "info",
+      "ok": true,
+      "error": "",
+      "title": "【测试】CloudDeploy 报警通知",
+      "summary": "已写入站内信",
+      "detail": {
+        "title": "【测试】CloudDeploy 报警通知",
+        "body": "这是一条测试消息 · 2026-11-05 11:48:49",
+        "meta": {},
+        "output": {
+          "result": "inbox_ok"
+        }
+      }
+    }
+  ]
+}

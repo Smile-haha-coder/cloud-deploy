@@ -1,0 +1,31 @@
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# pip accident files (cmd ">" redirect from unquoted >=)
+[0-9]*.[0-9]*
+
+# Local runtime (keep structure, ignore dev data)
+bin/log/**/*.log
+bin/cache/*.json
+bin/conf/config.json.bak
+bin/conf/mysql_seed*.sql
+bin/conf/mysql_backup*.sql
+bin/conf/mysql.env
+bin/conf/redis.env
+bin/conf/dingtalk.secret
+bin/conf/keys/*.key
+bin/conf/keys/*.pem
+bin/conf/keys/*.pub
+bin/conf/users/**/keys/
+
+# Local Python path (copy .python-path.example -> .python-path)
+.python-path

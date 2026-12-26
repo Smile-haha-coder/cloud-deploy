@@ -1,0 +1,875 @@
+[
+  {
+    "id": "ocd_mwnc5kg0eg5",
+    "time": "2026-11-19T09:16:22.080Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.9.5_release.tar.gz",
+        "size": 174576921,
+        "url": "http://www.qamsong.com:9001/test/cdp_deploy/mwnc3zpq_d3mqw6kvfvq/cloud-boss-prod_1.9.5_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T09:16:22.080Z",
+        "done_time": "2026-11-19T09:16:22.080Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn8e48bmik",
+    "time": "2026-11-19T07:31:02.507Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "dns-boss-prod_1.2.1_release.tar.gz",
+        "size": 134860855,
+        "url": "http://www.qamsong.com:9001/test/cdp_deploy/mwn8c666_r05ei6z0icp/dns-boss-prod_1.2.1_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T07:31:02.507Z",
+        "done_time": "2026-11-19T07:31:02.507Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn7p3mpsw9",
+    "time": "2026-11-19T07:11:35.329Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "dns-boss-prod_1.2.0_release.tar.gz",
+        "size": 134861290,
+        "url": "http://www.qamsong.com:9001/test/cdp_deploy/mwn7n1hx_wjf51wnloc/dns-boss-prod_1.2.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T07:11:35.329Z",
+        "done_time": "2026-11-19T07:11:35.329Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn60c7ubto",
+    "time": "2026-11-19T06:24:20.442Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.9.4_release.tar.gz",
+        "size": 174577284,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.9.4_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T06:24:20.442Z",
+        "done_time": "2026-11-19T06:24:20.442Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn5pd6i30f",
+    "time": "2026-11-19T06:15:48.474Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.9.4_release.tar.gz",
+        "size": 174577284,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.9.4_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T06:15:48.474Z",
+        "done_time": "2026-11-19T06:15:48.474Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn4nigblfl",
+    "time": "2026-11-19T05:46:22.379Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-job-prod_2.4.3_release.tar.gz",
+        "size": 181821256,
+        "url": "http://www.qamsong.com:9001/test/cloud-job-prod_2.4.3_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T05:46:22.379Z",
+        "done_time": "2026-11-19T05:46:22.379Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwn0dx67a89",
+    "time": "2026-11-19T03:46:56.431Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.9.2_release.tar.gz",
+        "size": 174577680,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.9.2_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-19T03:46:56.431Z",
+        "done_time": "2026-11-19T03:46:56.431Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwlw4syqjd8",
+    "time": "2026-11-18T09:00:06.434Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "iot-boss-prod_1.1.0_release.tar.gz",
+        "size": 118139582,
+        "url": "http://www.qamsong.com:9001/test/iot-boss-prod_1.1.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-18T09:00:06.434Z",
+        "done_time": "2026-11-18T09:00:06.434Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwlukph9xeu",
+    "time": "2026-11-18T08:16:29.181Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-oauth2-prod_1.1.5_release.tar.gz",
+        "size": 109656156,
+        "url": "http://www.qamsong.com:9001/test/cloud-oauth2-prod_1.1.5_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-18T08:16:29.181Z",
+        "done_time": "2026-11-18T08:16:29.181Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwlllbdi0kw",
+    "time": "2026-11-18T04:05:01.014Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.5.9_release.tar.gz",
+        "size": 189202632,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.5.9_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-18T04:05:01.014Z",
+        "done_time": "2026-11-18T04:05:01.014Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwlif0gen4o",
+    "time": "2026-11-18T02:36:08.078Z",
+    "rgn": "",
+    "region": "",
+    "minio_code": "HK",
+    "all_regions": true,
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.5.8_release.tar.gz",
+        "size": 189200268,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.5.8_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-18T02:36:08.078Z",
+        "done_time": "2026-11-18T02:36:08.078Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwdapnnq96h",
+    "time": "2026-11-12T08:38:18.376Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "iot-boss-prod_1.0.0_release.tar.gz",
+        "size": 118139494,
+        "url": "http://www.qamsong.com:9001/test/iot-boss-prod_1.0.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-12T08:38:18.376Z",
+        "done_time": "2026-11-12T08:39:29.202Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwda39xz7hx",
+    "time": "2026-11-12T08:20:54.170Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "iot-boss-prod_1.0.0_release.tar.gz",
+        "size": 118138905,
+        "url": "http://www.qamsong.com:9001/test/iot-boss-prod_1.0.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-12T08:20:54.170Z",
+        "done_time": "2026-11-12T08:21:56.182Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwbp0p4dmgc",
+    "time": "2026-11-11T05:43:15.757Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.9.0_release.tar.gz",
+        "size": 174554642,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.9.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-11T05:43:15.757Z",
+        "done_time": "2026-11-11T05:43:15.757Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwbnbu92ch2",
+    "time": "2026-11-11T04:55:56.394Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "lQDPJwtGlZ1lHWXNCPjNEACw81jv0Lf8PmUGTcGC_cdNAA_4096_2296.jpg",
+        "size": 246962,
+        "url": "http://www.qamsong.com:9001/test/lQDPJwtGlZ1lHWXNCPjNEACw81jv0Lf8PmUGTcGC_cdNAA_4096_2296.jpg",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-11T04:55:56.394Z",
+        "done_time": "2026-11-11T04:55:57.196Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwahpjjh9to",
+    "time": "2026-11-10T09:30:51.821Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.5.7_release.tar.gz",
+        "size": 189187994,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.5.7_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T09:30:51.821Z",
+        "done_time": "2026-11-10T09:30:51.821Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwah3mlk7a2",
+    "time": "2026-11-10T09:13:49.352Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-job-prod_2.4.2_release.tar.gz",
+        "size": 181817272,
+        "url": "http://www.qamsong.com:9001/test/cloud-job-prod_2.4.2_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T09:13:49.352Z",
+        "done_time": "2026-11-10T09:13:49.352Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mwagcin4gqu",
+    "time": "2026-11-10T08:52:44.512Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.8.9_release.tar.gz",
+        "size": 174554833,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.8.9_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T08:52:44.512Z",
+        "done_time": "2026-11-10T08:52:44.512Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toej76v",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "xxl-job-swarm.yml",
+        "size": 1502,
+        "url": "http://www.qamsong.com:9001/test/xxl-job-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:12.818Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toej7od",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "redis-swarm.yml",
+        "size": 894,
+        "url": "http://www.qamsong.com:9001/test/redis-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:12.617Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toej1rv",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "nginx-swarm.yml",
+        "size": 1099,
+        "url": "http://www.qamsong.com:9001/test/nginx-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:12.417Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toejjuh",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "nacos-swarm.yml",
+        "size": 1078,
+        "url": "http://www.qamsong.com:9001/test/nacos-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:12.180Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toejho1",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "mysql-swarm.yml",
+        "size": 1185,
+        "url": "http://www.qamsong.com:9001/test/mysql-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:11.954Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toej7nx",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "minio-swarm.yml",
+        "size": 1003,
+        "url": "http://www.qamsong.com:9001/test/minio-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:11.722Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mwa0toejfsb",
+    "time": "2026-11-10T01:38:11.282Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "kafka-swarm.yml",
+        "size": 2195,
+        "url": "http://www.qamsong.com:9001/test/kafka-swarm.yml",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-10T01:38:11.282Z",
+        "done_time": "2026-11-10T01:38:11.521Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw8wdcxp7qw",
+    "time": "2026-11-09T06:45:45.277Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.8.8_release.tar.gz",
+        "size": 174554853,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.8.8_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-09T06:45:45.277Z",
+        "done_time": "2026-11-09T06:45:45.277Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mw3f2nobwof",
+    "time": "2026-11-05T10:42:41.633Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-sms-prod_2.2.7_release.tar.gz",
+        "size": 107483840,
+        "url": "http://www.qamsong.com:9001/test/cloud-sms-prod_2.2.7_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:42:41.633Z",
+        "done_time": "2026-11-05T10:44:03.489Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mw3f2nobv50",
+    "time": "2026-11-05T10:42:41.633Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-oauth2-prod_1.1.3_release.tar.gz",
+        "size": 109656300,
+        "url": "http://www.qamsong.com:9001/test/cloud-oauth2-prod_1.1.3_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:42:41.633Z",
+        "done_time": "2026-11-05T10:43:20.845Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3exkw80dk",
+    "time": "2026-11-05T10:38:44.744Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.5.5_release.tar.gz",
+        "size": 189188145,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.5.5_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:38:44.744Z",
+        "done_time": "2026-11-05T10:38:44.744Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "mw3evtpf77n",
+    "time": "2026-11-05T10:37:22.853Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-thirdparty-prod_1.1.2_release.tar.gz",
+        "size": 175142835,
+        "url": "http://www.qamsong.com:9001/test/cloud-thirdparty-prod_1.1.2_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:37:22.853Z",
+        "done_time": "2026-11-05T10:39:02.803Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3epfygz5x",
+    "time": "2026-11-05T10:32:25.096Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-device-prod_2.8.8_release.tar.gz",
+        "size": 189048283,
+        "url": "http://www.qamsong.com:9001/test/cloud-device-prod_2.8.8_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:32:25.096Z",
+        "done_time": "2026-11-05T10:32:25.096Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3eajhyakm",
+    "time": "2026-11-05T10:20:49.846Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-gateway-prod_2.2.3_release.tar.gz",
+        "size": 112469519,
+        "url": "http://www.qamsong.com:9001/test/cloud-gateway-prod_2.2.3_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:20:49.846Z",
+        "done_time": "2026-11-05T10:20:49.846Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3e0vvoklj",
+    "time": "2026-11-05T10:13:19.332Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-gateway-prod_2.2.1_release.tar.gz",
+        "size": 112468416,
+        "url": "http://www.qamsong.com:9001/test/cloud-gateway-prod_2.2.1_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T10:13:19.332Z",
+        "done_time": "2026-11-05T10:13:19.332Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3dgqr0p7l",
+    "time": "2026-11-05T09:57:39.564Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-job-prod_2.4.0_release.tar.gz",
+        "size": 181796686,
+        "url": "http://www.qamsong.com:9001/test/cloud-job-prod_2.4.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T09:57:39.564Z",
+        "done_time": "2026-11-05T09:57:39.564Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3cgno2epm",
+    "time": "2026-11-05T09:29:35.954Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.7.7_release.tar.gz",
+        "size": 174554815,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.7.7_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T09:29:35.954Z",
+        "done_time": "2026-11-05T09:29:35.954Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "ocd_mw3bh0q8ysz",
+    "time": "2026-11-05T09:01:53.264Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-boss-prod_1.7.5_release.tar.gz",
+        "size": 174553654,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.7.5_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-11-05T09:01:53.264Z",
+        "done_time": "2026-11-05T09:01:53.264Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "u_admin"
+  }
+]

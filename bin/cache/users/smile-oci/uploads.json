@@ -1,0 +1,312 @@
+[
+  {
+    "id": "ocd_mtwo9eafocq",
+    "time": "2026-09-11T08:06:04.695Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "remark": "一键部署上传",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.3.5_release.tar.gz",
+        "size": 189051934,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.3.5_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-11T08:06:04.695Z",
+        "done_time": "2026-09-11T08:06:04.695Z",
+        "status": "done"
+      },
+      {
+        "name": "cloud-boss-prod_1.7.2_release.tar.gz",
+        "size": 174426260,
+        "url": "http://www.qamsong.com:9001/test/cloud-boss-prod_1.7.2_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-11T08:06:04.695Z",
+        "done_time": "2026-09-11T08:06:04.695Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtsfxs3mt6g",
+    "time": "2026-09-08T09:02:01.096Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "size": 134763373,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/test/cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-08T09:02:01.096Z",
+        "done_time": "2026-09-08T09:03:27.064Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtsfo2ezvc5",
+    "time": "2026-09-08T08:54:27.909Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-app-pre_1.0-SNAPSHOT.tar.gz",
+        "size": 189054365,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/test/cloud-app-pre_1.0-SNAPSHOT.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-08T08:54:27.909Z",
+        "done_time": "2026-09-08T08:55:58.263Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtkzfph8erv",
+    "time": "2026-09-03T03:45:40.800Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "size": 134758000,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-03T03:45:40.800Z",
+        "done_time": "2026-09-03T03:46:34.346Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtjtdyys5ae",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://www.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.819Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtjtdyysok2",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "CN",
+    "region": "CN",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-cn-hangzhou.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-cn-hangzhou.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.566Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtjtdyys6w1",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "NA",
+    "region": "NA",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-na-sjc.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-na-sjc.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.477Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtjtdyyscvx",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "EU",
+    "region": "EU",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-eu-fra.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-eu-fra.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:37.918Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtjtdyysxb9",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:36.851Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mtgq4y3v3kj",
+    "time": "2026-08-31T04:14:17.518Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-device-prod_2.7.8_release.tar.gz",
+        "size": 188888170,
+        "url": "http://www.qamsong.com:9001/test/cloud-device-prod_2.7.8_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-31T04:14:17.518Z",
+        "done_time": "2026-08-31T04:15:02.510Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mte8dhifnvr",
+    "time": "2026-08-29T10:21:30.475Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "manager_deploy.sh",
+        "size": 3030,
+        "url": "http://www.qamsong.com:9001/test/manager_deploy.sh",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T10:21:30.475Z",
+        "done_time": "2026-08-29T10:21:30.668Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mte7tq2vtyu",
+    "time": "2026-08-29T10:06:08.461Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.3.1_release.tar.gz",
+        "size": 189038107,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.3.1_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T10:06:08.461Z",
+        "done_time": "2026-08-29T10:06:52.936Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  },
+  {
+    "id": "mte12bfig4o",
+    "time": "2026-08-29T06:56:52.069Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.3.0_release.tar.gz",
+        "size": 189036869,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.3.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T06:56:52.069Z",
+        "done_time": "2026-08-29T06:57:36.963Z",
+        "status": "done"
+      }
+    ],
+    "owner_user_id": "smile-oci"
+  }
+]

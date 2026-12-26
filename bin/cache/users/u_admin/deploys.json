@@ -1,0 +1,2209 @@
+[
+  {
+    "id": "dep_1795079782179017700",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 17:16:22",
+    "end": "2026-11-19 17:20:10",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795079782147741900",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 17:16:22",
+    "end": "2026-11-19 17:21:23",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795079782139741600",
+    "kind": "deploy",
+    "region": "NA",
+    "region_name": "北美-圣何塞",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 17:16:22",
+    "end": "2026-11-19 17:20:04",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795079782110752300",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 17:16:22",
+    "end": "2026-11-19 17:20:09",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795073462542126500",
+    "kind": "deploy",
+    "region": "HK",
+    "region_name": "DNS - 香港",
+    "phase": "full",
+    "services": {
+      "dns-boss": "1.2.1_release"
+    },
+    "machines": [
+      "中央"
+    ],
+    "start": "2026-11-19 15:31:02",
+    "end": "2026-11-19 15:35:13",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "dns-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "img_check",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795072295367800900",
+    "kind": "deploy",
+    "region": "HK",
+    "region_name": "DNS - 香港",
+    "phase": "full",
+    "services": {
+      "dns-boss": "1.2.0_release"
+    },
+    "machines": [
+      "中央"
+    ],
+    "start": "2026-11-19 15:11:35",
+    "end": "2026-11-19 15:14:53",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "dns-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "img_check",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "中央",
+            "deploy_role": "standalone_swarm",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795069894071135000",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.4_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 14:31:34",
+    "end": "2026-11-19 14:35:17",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795069654420844700",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.4_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 14:27:34",
+    "end": "2026-11-19 14:31:34",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795069460473871500",
+    "kind": "deploy",
+    "region": "NA",
+    "region_name": "北美-圣何塞",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.4_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 14:24:20",
+    "end": "2026-11-19 14:27:34",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795068948503407600",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.4_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 14:15:48",
+    "end": "2026-11-19 14:18:53",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795067968988693500",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-job": "2.4.3_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 13:59:28",
+    "end": "2026-11-19 14:05:11",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-job": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795067684546355400",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-job": "2.4.3_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 13:54:44",
+    "end": "2026-11-19 13:59:28",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-job": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795067400309176800",
+    "kind": "deploy",
+    "region": "NA",
+    "region_name": "北美-圣何塞",
+    "phase": "full",
+    "services": {
+      "cloud-job": "2.4.3_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 13:50:00",
+    "end": "2026-11-19 13:54:44",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-job": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795067182411939300",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "full",
+    "services": {
+      "cloud-job": "2.4.3_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 13:46:22",
+    "end": "2026-11-19 13:50:00",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-job": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795060016468541700",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "full",
+    "services": {
+      "cloud-boss": "1.9.2_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-19 11:46:56",
+    "end": "2026-11-19 11:50:21",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795056424902195500",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "manager",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [
+      "p2p"
+    ],
+    "start": "2026-11-19 10:47:04",
+    "end": "2026-11-19 10:49:15",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "iot-boss": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "phase": "img_check",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "p2p",
+            "deploy_role": "standalone_swarm",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1795056394535489300",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-19 10:46:34",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-19 10:46:34",
+    "end": "2026-11-19 10:46:34",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261119",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1795053347649342000",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-19 09:55:47",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-19 09:55:47",
+    "end": "2026-11-19 09:55:47",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261119",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1795052127520607400",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-19 09:35:27",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-19 09:35:27",
+    "end": "2026-11-19 09:35:27",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261119",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794999731130425000",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 19:02:11",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 19:02:11",
+    "end": "2026-11-18 19:02:11",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794992894838318200",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 17:08:14",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 17:08:14",
+    "end": "2026-11-18 17:08:14",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794992406464198100",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 17:00:06",
+    "services": {
+      "iot-boss": "1.1.0_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 17:00:06",
+    "end": "2026-11-18 17:00:06",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794992140407302600",
+    "kind": "deploy",
+    "region": "NA",
+    "region_name": "北美-圣何塞",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:55:40",
+    "end": "2026-11-18 16:58:24",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-oauth2": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794991932889037600",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:52:12",
+    "end": "2026-11-18 16:55:29",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-oauth2": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794991796770245900",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "manager",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:49:56",
+    "end": "2026-11-18 16:52:11",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-oauth2": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794991696458715500",
+    "kind": "deploy",
+    "region": "AP",
+    "phase": "2026-11-18 16:48:16",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:48:16",
+    "end": "2026-11-18 16:48:16",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794991220970497200",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:40:20",
+    "end": "",
+    "status": "running",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794991148350117000",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:39:08",
+    "end": "",
+    "status": "running",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794990935263380100",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:35:35",
+    "end": "",
+    "status": "running",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794990421841037500",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:27:01",
+    "end": "2026-11-18 16:27:49",
+    "status": "fail",
+    "summary": "失败: cloud-oauth2",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-oauth2": {
+        "status": "fail",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": false,
+            "error": "连接不存在或已断开"
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": false,
+            "error": "无权访问堡垒机目标 AP/worker2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794990284662328600",
+    "kind": "deploy",
+    "region": "NA",
+    "phase": "2026-11-18 16:24:44",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:24:44",
+    "end": "2026-11-18 16:24:44",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794990268498266700",
+    "kind": "deploy",
+    "region": "EU",
+    "phase": "2026-11-18 16:24:28",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:24:28",
+    "end": "2026-11-18 16:24:28",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794990254795455800",
+    "kind": "deploy",
+    "region": "AP",
+    "phase": "2026-11-18 16:24:14",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:24:14",
+    "end": "2026-11-18 16:24:14",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794989789215105700",
+    "kind": "deploy",
+    "region": "CN",
+    "region_name": "中国大陆",
+    "phase": "full",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 16:16:29",
+    "end": "2026-11-18 16:19:30",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-oauth2": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794989789245500900",
+    "kind": "deploy",
+    "region": "AP",
+    "phase": "2026-11-18 16:16:29",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:16:29",
+    "end": "2026-11-18 16:16:29",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794989789302119600",
+    "kind": "deploy",
+    "region": "EU",
+    "phase": "2026-11-18 16:16:29",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:16:29",
+    "end": "2026-11-18 16:16:29",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794989789396357700",
+    "kind": "deploy",
+    "region": "NA",
+    "phase": "2026-11-18 16:16:29",
+    "services": {
+      "cloud-oauth2": "1.1.5_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 16:16:29",
+    "end": "2026-11-18 16:16:29",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794983194425361900",
+    "kind": "deploy",
+    "region": "NA",
+    "region_name": "北美-圣何塞",
+    "phase": "full",
+    "services": {
+      "cloud-app": "3.5.9_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 14:26:34",
+    "end": "2026-11-18 14:29:51",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-app": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794982676259699600",
+    "kind": "deploy",
+    "region": "EU",
+    "region_name": "欧洲-法兰克福",
+    "phase": "full",
+    "services": {
+      "cloud-app": "3.5.9_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 14:17:56",
+    "end": "2026-11-18 14:21:52",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-app": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "mgr_pull",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "scp",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker1",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "worker2",
+            "deploy_role": "worker",
+            "phase": "build",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794982095016165700",
+    "kind": "deploy",
+    "region": "AP",
+    "region_name": "亚太-新加坡",
+    "phase": "manager",
+    "services": {
+      "cloud-app": "3.5.9_release"
+    },
+    "machines": [
+      "manager",
+      "worker1",
+      "worker2"
+    ],
+    "start": "2026-11-18 14:08:15",
+    "end": "2026-11-18 14:10:34",
+    "status": "ok",
+    "summary": "",
+    "rollback_change_ids": [],
+    "owner_user_id": "u_admin",
+    "service_results": {
+      "cloud-app": {
+        "status": "ok",
+        "machines": [
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "prepare",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "stack",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "role": "manager",
+            "deploy_role": "manager",
+            "phase": "ready",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dep_1794981970224275600",
+    "kind": "deploy",
+    "region": "AP",
+    "phase": "2026-11-18 14:06:10",
+    "services": {
+      "cloud-app": "3.5.9_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 14:06:10",
+    "end": "2026-11-18 14:06:10",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794974912366304800",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 12:08:32",
+    "services": {
+      "cloud-app": "3.5.9_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 12:08:32",
+    "end": "2026-11-18 12:08:32",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794974839846523600",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 12:07:19",
+    "services": {
+      "cloud-app": "3.5.8_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 12:07:19",
+    "end": "2026-11-18 12:07:19",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794974701039579900",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 12:05:01",
+    "services": {
+      "cloud-app": "3.5.8_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 12:05:01",
+    "end": "2026-11-18 12:05:01",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  },
+  {
+    "id": "dep_1794969368104704600",
+    "kind": "deploy",
+    "region": "CN",
+    "phase": "2026-11-18 10:36:08",
+    "services": {
+      "cloud-app": "3.5.8_release"
+    },
+    "machines": [],
+    "start": "2026-11-18 10:36:08",
+    "end": "2026-11-18 10:36:08",
+    "status": "ok",
+    "summary": "自日志文件导入",
+    "log_day": "20261118",
+    "owner_user_id": "u_admin"
+  }
+]

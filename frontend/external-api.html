@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudDeploy API 文档</title>
+<style>
+:root{color-scheme:light;--ink:#192c3c;--muted:#52677b;--line:#d8e2e9;--soft:#f4f7fa;--accent:#087658;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f8fa;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:none;border:0;padding:0}
+button:focus-visible,summary:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #139675;outline-offset:2px}
+code,pre{font-family:var(--mono);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+.shell{max-width:1620px;margin:auto;padding:0 3vw}
+.topbar,.brand,.actions,.meta,.card-head,.op-title,.path,.try-head,.try-actions,.sample-tabs,.switch,.field-name,.module summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar,.card-head,.try-head{justify-content:space-between}
+.topbar{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:20px;letter-spacing:-.4px}
+.logo{display:grid;place-items:center;width:38px;height:38px;color:white;background:var(--accent);border-radius:10px;font:bold 17px var(--mono)}
+.btn,.sample-tab,.switch button{font-weight:600;font-size:14px;line-height:1.4;padding:8px 13px;border-radius:6px;white-space:nowrap}
+.btn{background:white;border:1px solid #cbd7df}
+.btn:hover,.sample-tab:hover,.switch button:hover{background:#edf6f3;color:var(--accent)}
+.btn.primary,.switch button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.primary:disabled{opacity:.6;cursor:wait}
+.meta{margin:14px 0 18px;font-size:14px;color:var(--muted);gap:8px 20px}
+.meta code{color:var(--ink)}
+.layout{display:grid;grid-template-columns:clamp(275px,23vw,344px) minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.side,.main,.try-pane,.control{min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.main>.card{margin-bottom:16px}
+.search{padding:14px}
+.search input,.control input,.control select,.control textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #bdcdd8;border-radius:6px;background:#fff;font-size:14px}
+.module{border-top:1px solid var(--line)}
+.module summary{list-style:none;gap:9px;padding:12px 15px;font-weight:650}
+.module summary::-webkit-details-marker{display:none}
+.module summary::before{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.module[open] summary::before{transform:rotate(45deg)}
+.module summary small{margin-left:auto;font-weight:500;color:var(--muted)}
+.op-link{display:grid;grid-template-columns:60px minmax(0,1fr);text-align:left;gap:3px 10px;width:100%;align-items:center;padding:10px 12px;border-left:3px solid transparent}
+.op-link:hover{background:var(--soft)}
+.op-link.active{background:var(--tint);border-color:var(--verb)}
+.op-link strong{font-size:14px;font-weight:600}
+.op-link code{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.45}
+.get{--verb:#1966a7;--tint:#eef6ff}
+.post{--verb:#087658;--tint:#edf9f4}
+.delete{--verb:#b63642;--tint:#fff3f2}
+.method{background:var(--verb);color:white;text-align:center;display:inline-block;font:bold 12px/24px var(--mono);border-radius:5px;padding:0 6px}
+.side-note,.empty{padding:14px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.op-header{background:var(--tint);padding:20px 22px;border-top:4px solid var(--verb)}
+.op-title h1{font-size:23px;line-height:1.4}
+.op-title .method{font-size:15px;line-height:30px;padding:0 13px}
+.path{margin:10px 0 12px}
+.path code{font-size:clamp(15px,1.4vw,19px);font-weight:600}
+.path button{font-size:13px;color:var(--verb);padding:4px 9px}
+.desc,.tagline{max-width:92ch}
+.tagline{font-size:14px;margin-top:7px;color:var(--muted)}
+.tabs{display:flex;gap:22px;padding:0 22px;overflow:auto;border-top:1px solid var(--line)}
+.tabs button{flex:none;padding:13px 0 11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.mode-bar{display:flex;gap:10px 16px;padding:12px 22px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px}
+.switch,.sample-tabs{border-radius:8px;padding:3px;background:#edf2f5;gap:2px}
+.sample-tab.active{background:white;color:var(--accent);box-shadow:0 1px 3px #192c3c20}
+.mode-bar code,.pill,.status{color:var(--muted);font-size:13px}
+.card-head{padding:15px 20px;border-bottom:1px solid var(--line)}
+h2{font-size:17px}
+.card-head small,.control small,.try-help{display:block;font-size:13px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.card-body{padding:18px 20px}
+.table-scroll{overflow:auto}
+.fields{border-collapse:collapse;width:100%;text-align:left;font-size:14px;table-layout:fixed}
+.fields th,.fields td{vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.fields thead th{background:var(--soft);font-weight:600;padding-block:10px}
+.fields tbody th{font-weight:600}
+.fields tr:last-child>*{border:0}
+.fields th:first-child{width:26%}
+.fields th:last-child{width:30%}
+#requests thead th:nth-child(2){width:14%}
+.fields tbody tr:hover{background:#f9fbfc}
+.field-name{gap:5px 8px}
+.type{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
+.required,.optional{font:600 12px/1.6 "Microsoft YaHei",sans-serif;border-radius:4px;padding:1px 5px}
+.required{color:#ac2936;background:#feecee}
+.optional{color:var(--muted);background:#eef3f7}
+.example{color:#264d64;white-space:pre-wrap}
+.enum-list{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;max-height:110px;overflow:auto}
+.enum-list span{font:13px/1.5 var(--mono);background:var(--soft);padding:2px 6px;border-radius:4px}
+.response{display:flex;align-items:baseline;gap:18px;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
+.response code{color:var(--accent);font-weight:bold}
+.response.error code{color:#ac2936}
+.response span{margin-left:12px;color:var(--muted)}
+.try-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.try-head{margin-bottom:12px;font-size:14px;overflow-wrap:anywhere}
+.try-head span{color:var(--muted);font:13px var(--mono)}
+.try-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.control.wide,.try-help{grid-column:1/-1}
+.control label{display:block;margin-bottom:5px;font-weight:600;font-size:14px}
+.control textarea{min-height:108px;resize:vertical;font-family:var(--mono)}
+.control small{margin-top:4px}
+.try-actions{margin-top:16px}
+.result,.code{background:#152637;color:#e1eef7;padding:18px;border-radius:8px;font-size:14px;line-height:1.7;overflow:auto;max-height:68vh;white-space:pre-wrap;margin:0 0 10px}
+.result{min-height:200px}
+.fc{flex-wrap:wrap}
+.foot{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:1100px){.shell{padding:0 14px}.layout{gap:12px}.try-grid{grid-template-columns:1fr}.fields{table-layout:auto}.card-body{padding:12px}}
+@media(max-width:850px){.layout{display:block}.side{position:static;max-height:none;margin-bottom:12px}.list{max-height:42vh;overflow:auto}.side-note{display:none}.actions{gap:6px}.btn{font-size:13px;padding:7px 10px}.meta{margin:10px 0}.tabs{gap:16px;padding:0 14px}.op-header,.mode-bar,.card-head{padding:14px}.op-title h1{font-size:20px}}
+@media(max-width:620px){
+.shell{padding:0 9px}.topbar{padding:12px 0}.actions{width:100%}.brand{font-size:18px}.try-fields{grid-template-columns:1fr}
+.fields,.fields tbody,.fields tr,.fields td,.fields th{display:block;width:100%!important}
+.fields thead{display:none}.fields tr{padding:12px 2px;border-bottom:1px solid var(--line)}
+.fields td,.fields th{padding:3px 0;border:0}.fields .type,.fields .field-name{display:inline-flex;margin-right:8px}
+.fields td:last-child::before{content:"示例  ";color:var(--muted)}#requests td:nth-child(2){font-size:13px;color:var(--muted)}
+.tabs{justify-content:space-between;gap:8px;font-size:14px}.switch button{padding:7px 10px}.response span{display:block;margin:0}.side .list{max-height:30vh}
+}
+@media print{.actions,.side,.tabs,.try-actions,#debug,#samples,.path button,.switch button[aria-pressed=false]{display:none!important}.layout{display:block}.main .card[data-panel]:not(#debug):not(#samples){display:block!important}.card,.fields tr{break-inside:avoid}.card,.table-scroll,.enum-list{overflow:visible;max-height:none}.shell{padding:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="logo">CD</span><b>CloudDeploy 接口文档</b><code class="pill">v1</code></div>
+    <div class="actions"><button class="btn" onclick="downloadOpenApi()">下载 OpenAPI</button><button class="btn" onclick="window.print()">打印 / PDF</button><button class="btn" onclick="exportImage()">导出图片</button></div>
+  </header>
+  <div class="meta"><code id="base-url"></code><span>Bearer 认证</span><span id="schema-state">正在读取参数…</span></div>
+  <div class="layout">
+    <aside class="side"><section class="card">
+      <div class="search"><input type="search" id="op-search" placeholder="搜索模块、接口或路径" aria-label="搜索接口" oninput="renderList()"></div>
+      <nav class="list" id="operation-list" aria-label="接口目录"></nav>
+      <div class="side-note">在「系统管理 → 接口管理」签发应用密钥，或通过 reqId 查询调用记录。</div>
+    </section></aside>
+    <main class="main" id="operation">
+      <section class="card">
+        <div class="op-header" id="op-header">
+          <div class="op-title"><span id="op-method" class="method"></span><h1 id="op-title"></h1></div>
+          <div class="path"><code id="op-path"></code><button class="btn" onclick="copyPath()">复制路径</button></div>
+          <p class="desc" id="op-desc"></p><div class="tagline" id="op-note"></div>
+        </div>
+        <div id="publish-mode" class="mode-bar" hidden>
+          <strong>发布包来源</strong>
+          <div class="switch" role="group" aria-label="发布包来源">
+            <button data-mode="url" onclick="setPublishMode('url')">远程地址</button>
+            <button data-mode="file" onclick="setPublishMode('file')">本地文件</button>
+          </div>
+          <code id="publish-format"></code>
+        </div>
+        <div id="cancel-mode" class="mode-bar" hidden>
+          <strong>终止方式</strong>
+          <div class="switch" role="group" aria-label="终止方式">
+            <button data-cancel="DELETE" onclick="setCancelMethod('DELETE')">DELETE</button>
+            <button data-cancel="POST" onclick="setCancelMethod('POST')">POST</button>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="接口详情">
+          <button data-view="requests">请求参数</button><button data-view="responses">响应说明</button>
+          <button data-view="debug">在线调试</button><button data-view="samples">代码示例</button>
+        </nav>
+      </section>
+      <section class="card" id="requests" data-panel="requests"><div class="card-head"><div><h2>请求参数</h2></div><span class="pill" id="request-count"></span></div><div class="card-body"><div class="table-scroll"><table class="fields"><thead><tr><th>参数 / 类型</th><th>位置</th><th>说明与校验</th><th>请求示例</th></tr></thead><tbody id="request-fields"></tbody></table></div></div></section>
+      <section class="card" id="responses" data-panel="responses"><div class="card-head"><div><h2>响应参数</h2><small id="response-caption">返回字段与含义</small></div></div><div class="card-body"><div class="table-scroll"><table class="fields"><thead><tr><th>响应字段 / 类型</th><th>说明</th><th>示例</th></tr></thead><tbody id="response-fields"></tbody></table></div></div></section>
+      <section class="card" id="codes" data-panel="responses"><div class="card-head"><div><h2>响应码与错误说明</h2><small>按 HTTP 状态判断参数、授权或服务结果</small></div></div><div class="card-body"><div class="responses" id="response-codes"></div></div></section>
+      <section class="card" id="debug" data-panel="debug"><div class="card-head"><div><h2>在线调试</h2><small>调用时自动设置必填请求头：Authorization: Bearer &lt;token&gt;</small></div><span class="status" id="try-status">未发送</span></div><div class="card-body"><div class="try-grid"><div class="try-pane"><div class="try-head"><strong>请求参数</strong><span id="try-url"></span></div><div class="try-content"><div class="control wide" style="margin-bottom:9px"><label for="debug-key">Bearer Token</label><input id="debug-key" type="password" autocomplete="off" placeholder="粘贴接口管理中签发的应用密钥"></div><div class="try-fields" id="debug-fields"></div><div class="try-actions"><button class="btn" onclick="loadExample()">载入示例</button><button class="btn primary" onclick="sendRequest()">发送请求</button><span class="try-help" id="try-help"></span></div></div></div><div class="try-pane"><div class="try-head"><strong>响应结果</strong><span id="response-meta">等待请求</span></div><pre class="result" id="response-result">在线请求会显示 HTTP 状态码、耗时和完整 JSON 响应。</pre></div></div></div></section>
+      <section class="card" id="samples" data-panel="samples"><div class="card-head"><div><h2>请求代码</h2><small>代码包含当前填写的应用密钥，请勿公开分享。</small></div><div class="fc g6" style="display:flex;align-items:center;gap:8px"><div class="sample-tabs"><button class="sample-tab active" data-code="curl" onclick="selectCode('curl')">cURL</button><button class="sample-tab" data-code="java" onclick="selectCode('java')">Java</button><button class="sample-tab" data-code="python" onclick="selectCode('python')">Python</button></div><button class="btn btn-xs" onclick="copyRequestCode()">复制代码</button><span class="status" id="code-copy-status"></span></div></div><div class="card-body"><pre class="code" id="code-sample"></pre><small class="try-help" id="code-hint"></small></div></section>
+    </main>
+  </div>
+  <footer class="foot">CloudDeploy · API Reference · <span id="doc-date"></span></footer>
+</div>
+<script>
+var API_BASE=location.origin, DOC={selected:'publish',view:'requests',publishMode:'url',code:'curl',schema:{regions:[],services:[],storage_business_ids:[],package_suffix:'-prod'},sending:false,debugStates:{},debugFiles:{}};
+var OPS={
+ publish:{method:'POST',title:'一键发布服务',path:'/api/v1/deployments/publish',description:'将指定版本发布到一个或多个大区。每个目标需提供大区编码和机器角色列表。',note:'受理后返回 HTTP 202。使用 data.record_id 查询进度或终止任务，多大区发布时该值为批次 ID。',
+content:'publish',fields:[f('file_url','string · URI',false,'可直接访问的 HTTP 或 HTTPS 发布包地址。','https://artifact.example.com/build/package.tar.gz'),f('file','binary · multipart',false,'选择本地发布包，以文件流上传。','选择本地文件'),f('business_id','string · multipart',false,'应用授权的发布中转存储业务标识。','release-artifacts','storage_business_ids'),f('regions','array<object>',true,'目标大区列表。单大区同样传一个对象；每项统一使用 region + machine_roles，不混用字符串数组和单大区字段。','[{"region":"CN","machine_roles":["manager","worker1"]}]','regions'),f('service','string',true,'服务编码，须存在于系统发布配置并授权给应用。','dns-boss','services'),f('version','string',true,'服务版本，1–160 字符；允许字母、数字、点、下划线、加号、短横线。','1.2.4_release')]},
+ status:{method:'GET',title:'查询部署进度',path:'/api/v1/deployments/{record_id}',description:'按发布响应中的 record_id 查询部署任务；多大区发布时可传批次 ID 查看所有大区汇总。只能读取当前应用创建的任务。',note:'data.progress 为 0–100 的整数。批次响应还包含 completed、total 和 deployments 子任务列表。',content:'path',fields:[f('record_id','string · path',true,'一键发布响应 data.record_id；单大区为子任务 ID，多大区为批次 ID。','dep_123456789')]},
+ cancel:{method:'DELETE',title:'终止发布任务',path:'/api/v1/deployments/{record_id}',description:'终止本应用创建的发布任务。传单个部署记录 ID 终止该大区；传多大区发布返回的批次 ID，会向批次内所有仍运行的区域任务发送终止信号。',note:'两种方式效果相同。终止请求异步执行，请通过查询部署进度接口确认最终状态。',content:'path',fields:[f('record_id','string · path',true,'单任务部署记录 ID，或多大区发布响应中的批次 ID。','dep_123456789')]},
+ collect:{method:'POST',title:'采集服务器资源',path:'/api/v1/machines/collect',description:'对授权大区内的服务器执行只读资源采集。概览数据可写入机器资源历史，详情随响应返回。单次最多 30 台机器。',note:'Authorization: Bearer <API_KEY>。响应中的单台失败记录会保留在 items 中，并计入 failed。',content:'json',fields:[f('region','string',true,'采集大区编码；须为系统配置且在应用授权范围内。','CN','regions'),f('machine_roles','string[]',false,'可选机器角色；省略时读取授权账号可访问的机器，最多 30 台；可选角色由当前系统配置返回。','["manager","worker1"]','machine_roles'),f('sections','string[]',false,'采集范围：overview、disk、procs、docker、all、all_details；省略时为 overview，最多 4 项。','["overview","docker"]','sections')]},
+ schema:{method:'GET',title:'读取应用授权参数',path:'/api/v1/integrations/schema',description:'返回本应用当前授权的大区、服务、机器角色和存储标识。此接口需要有效 Bearer 密钥。文档本身的参数目录无需先调用此接口。',note:'结果会按应用授权、执行账号菜单权限和当前系统配置过滤。',content:'none',fields:[]},
+ storage:{method:'GET',title:'读取存储配置列表',path:'/api/v1/storage/configs',description:'列出此应用获准使用的存储业务标识、名称、bucket 和 endpoint，不返回访问密钥。',note:'需要在接口管理中启用「文件与存储」并授权存储业务标识。',content:'none',fields:[]},
+ upload:{method:'POST',title:'上传文件',path:'/api/v1/files/upload',description:'以 multipart/form-data 上传二进制文件到授权的 MinIO 配置。成功后返回文件记录 ID 和对象地址。单文件最大 1 GiB。',note:'表单字段 file 使用文件流；file_name 可选。文件记录归属当前应用，其他应用不可读取或删除。',content:'multipart',fields:[f('file','binary · multipart',true,'上传文件流，表单字段名固定为 file。','选择本地文件'),f('business_id','string · multipart',true,'存储桶业务标识；取自 GET /api/v1/storage/configs 返回的 business_id。','release-artifacts','storage_business_ids'),f('file_name','string · multipart',false,'对象显示文件名；不能包含路径，最长 180 字符。默认使用上传文件名。','cloud-boss-build.tar.gz')]},
+ files:{method:'GET',title:'查询文件上传记录',path:'/api/v1/files',description:'列出当前应用上传的文件记录；记录按应用密钥隔离。可按 business_id 筛选。',note:'limit 范围为 1–500，默认 100。响应地址由存储服务配置生成。',content:'query',fields:[f('business_id','string · query',false,'按存储业务标识过滤；必须处于此应用授权范围内。','release-artifacts','storage_business_ids'),f('limit','integer · query',false,'最大返回条数，1–500，默认 100。','100')]},
+ delete:{method:'DELETE',title:'删除文件记录',path:'/api/v1/files/{record_id}',description:'根据文件记录 ID 删除 MinIO 对象和本应用文件记录。只有上传该文件的应用可以删除。',note:'若对象删除失败，文件记录保留，接口返回 502；不会虚报删除成功。',content:'path',fields:[f('record_id','string · path',true,'上传接口返回的 record_id。','file_0123456789abcdef')]}
+};
+function f(name,type,required,description,example,valuesKey){return {name:name,type:type,required:required,description:description,example:example,values:valuesKey||''}}
+function byId(id){return document.getElementById(id)}
+var DEBUG_STORAGE_PREFIX='clouddeploy.external-api.debug.';
+function debugState(key){if(!DOC.debugStates[key])DOC.debugStates[key]={params:null,status:'未发送',meta:'等待请求',result:'在线请求会显示 HTTP 状态码、耗时和完整 JSON 响应。'};return DOC.debugStates[key]}
+function readDebugParams(key){try{var raw=sessionStorage.getItem(DEBUG_STORAGE_PREFIX+key);return raw?JSON.parse(raw):null}catch(_){return null}}
+function persistDebugParams(key){var op=OPS[key],root=byId('debug-fields');if(!op||!root)return;var params=debugState(key).params||readDebugParams(key)||{},files=DOC.debugFiles[key]||(DOC.debugFiles[key]={});op.fields.forEach(function(field,i){var el=byId('arg-'+i);if(!el)return;if(el.type==='file'){if(el.files&&el.files[0])files[field.name]=el.files[0];return}if(field.values&&el.tagName==='SELECT'&&el.options.length<=1)return;var value=el.type==='checkbox'?el.checked:el.multiple?[...el.selectedOptions].map(function(option){return option.value}):el.value;params[field.name]=value});var state=debugState(key);state.params=params;try{sessionStorage.setItem(DEBUG_STORAGE_PREFIX+key,JSON.stringify(params))}catch(_){}}
+function restoreDebugParams(key){var op=OPS[key],saved=debugState(key).params||readDebugParams(key);if(!op||!saved)return;debugState(key).params=saved;op.fields.forEach(function(field,i){var el=byId('arg-'+i);if(!el||el.type==='file'||!Object.prototype.hasOwnProperty.call(saved,field.name))return;var value=saved[field.name];if(el.multiple){var selected=new Set(Array.isArray(value)?value:[]);[...el.options].forEach(function(option){option.selected=selected.has(option.value)})}else if(el.type==='checkbox')el.checked=!!value;else el.value=value==null?'':String(value)})}
+function updateCachedFileLabels(key){var op=OPS[key],files=DOC.debugFiles[key]||{};if(!op)return;op.fields.forEach(function(field,i){if(!field.type.includes('binary'))return;var note=byId('cache-file-'+i),file=files[field.name];if(note)note.textContent=file?'已暂存文件：'+file.name+'（仅当前页面有效）':''})}
+function requestState(key){
+  const variant=key==='publish'?DOC.publishMode:key==='cancel'?operationFor(key).method:'';
+  return debugState(variant?key+'-'+variant:key);
+}
+function renderDebugResult(key){var state=requestState(key);byId('try-status').textContent=state.status;byId('response-meta').textContent=state.meta;byId('response-result').textContent=state.result}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function enumValues(key){if(key==='regions')return DOC.schema.regions||[];if(key==='services')return DOC.schema.services||[];if(key==='storage_business_ids')return DOC.schema.storage_business_ids||[];if(key==='machine_roles'){var source=DOC.schema.machine_roles||{},values=new Set();if(Array.isArray(source))source.forEach(function(x){values.add(String(x.code||x))});else Object.keys(source).forEach(function(kind){var regions=source[kind]||{};Object.keys(regions).forEach(function(region){(regions[region]||[]).forEach(function(role){values.add(String(role))})})});return [...values].sort()}if(key==='sections')return ['overview','disk','procs','docker','all','all_details'];return []}
+function enumChips(key){var vals=enumValues(key);return vals.length?'<div class="enum-list">'+vals.map(function(x){return '<span>'+esc(x.code||x)+'</span>'}).join('')+'</div>':'<div class="enum-list"><span>由管理员配置</span></div>'}
+const MODULES=[
+  {name:'服务发布',ops:['publish','status','cancel']},
+  {name:'机器监控',ops:['collect']},
+  {name:'文件与存储',ops:['storage','upload','files','delete']},
+  {name:'应用授权',ops:['schema']}
+];
+const folded=new Set();
+function operationFor(key){
+  const op=OPS[key];
+  return key==='cancel'&&DOC.cancelMethod==='POST'?{...op,method:'POST',path:op.path+'/cancel'}:op;
+}
+function setCancelMethod(method){
+  if(DOC.selected!=='cancel'||operationFor('cancel').method===method)return;
+  persistDebugParams('cancel');
+  DOC.cancelMethod=method;
+  renderDoc();renderList();
+}
+function renderList(){
+  const q=byId('op-search').value.trim().toLowerCase();
+  const list=byId('operation-list');
+  list.innerHTML=MODULES.map(({name,ops},index)=>{
+    const keys=ops.filter(key=>{
+      const op=operationFor(key);
+      return [name,op.method,op.title,op.path,key==='cancel'?'POST DELETE '+OPS.cancel.path+'/cancel':''].join(' ').toLowerCase().includes(q);
+    });
+    if(!keys.length)return '';
+    return `<details class="module" data-index="${index}" ${q||!folded.has(index)?'open':''}>
+      <summary>${name}<small>${keys.length} 个接口</small></summary>
+      ${keys.map(key=>{
+        const op=operationFor(key),active=key===DOC.selected;
+        return `<button class="op-link ${op.method.toLowerCase()} ${active?'active':''}" data-op="${key}" aria-current="${active}" onclick="selectOp('${key}')">
+          <span class="method">${op.method}</span><strong>${op.title}</strong><code>${op.path}</code>
+        </button>`;
+      }).join('')}
+    </details>`;
+  }).join('')||'<p class="empty">没有匹配的接口</p>';
+  list.querySelectorAll('details').forEach(group=>group.ontoggle=()=>{
+    if(q||!group.isConnected)return;
+    const index=Number(group.dataset.index);
+    if(group.open)folded.delete(index);else folded.add(index);
+  });
+}
+function selectOp(key){
+  if(!OPS[key])return;
+  if(key!==DOC.selected){
+    persistDebugParams(DOC.selected);
+    DOC.selected=key;
+    DOC.view='requests';
+    renderDoc();
+    renderList();
+  }
+  if(matchMedia('(max-width:850px)').matches)byId('operation').scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
+function selectView(view){
+  DOC.view=view;
+  document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===view)));
+  document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==view);
+}
+function activeField(field){
+  if(DOC.selected!=='publish')return true;
+  return DOC.publishMode==='file'?field.name!=='file_url':!['file','business_id'].includes(field.name);
+}
+function requiredField(field){
+  return field.required||(DOC.selected==='publish'&&activeField(field)&&['file_url','file','business_id'].includes(field.name));
+}
+function setPublishMode(mode){
+  if(DOC.selected!=='publish'||mode===DOC.publishMode)return;
+  persistDebugParams('publish');
+  DOC.publishMode=mode;
+  try{sessionStorage.setItem(DEBUG_STORAGE_PREFIX+'publishMode',mode)}catch(_){}
+  renderDoc();
+}
+function renderDoc(){
+  const op=operationFor(DOC.selected),publishing=op.content==='publish';
+  byId('op-header').className='op-header '+op.method.toLowerCase();
+  byId('op-method').textContent=op.method;
+  byId('op-title').textContent=op.title;
+  byId('op-path').textContent=op.path;
+  byId('op-desc').textContent=op.description;
+  byId('op-note').textContent=op.note;
+  byId('try-url').textContent=API_BASE+op.path;
+  byId('publish-mode').hidden=!publishing;
+  byId('cancel-mode').hidden=DOC.selected!=='cancel';
+  document.querySelectorAll('[data-cancel]').forEach(el=>el.setAttribute('aria-pressed',String(op.method===el.dataset.cancel)));
+  byId('publish-format').textContent=DOC.publishMode==='file'?'multipart/form-data':'application/json';
+  document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(DOC.publishMode===el.dataset.mode)));
+  byId('code-copy-status').textContent='';
+  renderFields(op);renderResponse(op);renderCodes();renderDebug(op);renderSamples();selectView(DOC.view);
+}
+function requestLocation(op,x){
+  if(x.type.endsWith('· path'))return 'path';
+  if(x.type.endsWith('· query'))return 'query';
+  return op.content==='multipart'||(op.content==='publish'&&DOC.publishMode==='file')?'formData':'body';
+}
+
+function renderFields(op){var fields=op.fields.filter(activeField),rows=['<tr><th><div class="field-name"><code class="auth-parameter">Authorization</code><span class="required">必填</span></div><span class="type">string</span></th><td>header</td><td><div class="field-desc">应用认证请求头，格式固定为 Bearer &lt;API_KEY&gt;。所有实际 API 调用都必须携带。</div></td><td><code class="example">Bearer &lt;API_KEY&gt;</code></td></tr>'];byId('request-count').textContent=(fields.length+1)+' 项 · 含认证请求头';if(!op.fields.length){byId('request-fields').innerHTML=rows[0]+'<tr><td colspan="4">此接口没有其他请求参数。</td></tr>';return}rows.push(fields.map(function(x){var required=requiredField(x)?'<span class="required">必填</span>':'<span class="optional">可选</span>',ex=esc(x.example);var vals=x.values?enumChips(x.values):'';return '<tr><th><div class="field-name"><code>'+esc(x.name)+'</code>'+required+'</div><span class="type">'+esc(x.type)+'</span></th><td>'+esc(requestLocation(op,x))+'</td><td><div class="field-desc">'+esc(x.description)+'</div></td><td><code class="example">'+ex+'</code>'+vals+'</td></tr>'}).join(''));byId('request-fields').innerHTML=rows.join('')}
+function responseRows(key){
+ var common=[['code','integer','0 表示成功；失败时为 HTTP 状态码。','0'],['data','object','本次接口返回的数据对象。','{}'],['msg','string','响应消息。','响应成功'],['reqId','string','服务端生成的 32 位调用链 ID，可用于接口管理日志检索。','0123456789abcdef0123456789abcdef']];
+ if(key==='publish')return common.concat([['data.record_id','string','单大区时是部署记录 ID；多大区时是批次 ID，可查询汇总结果并一次终止整批任务。','batch_xxx'],['data.batch_id','string','本次发布批次 ID。','batch_xxx'],['data.deployments','object[]','每个大区对应的子任务、部署记录 ID、状态和查询/终止地址。','[{record_id,region,status,poll_url,cancel_url}]'],['data.status','string','初始任务状态；所有已受理的子任务均进入后台后为 running。','running'],['data.poll_url / cancel_url','string · URI','批次查询及终止地址。','/api/v1/deployments/batch_xxx'],['data.progress','integer','批次平均进度，范围 0–100。','0'],['data.partial_acceptance','boolean','是否有个别大区未能受理；具体原因见 rejected_regions。','false']]);
+ if(key==='status')return common.concat([['data.record_id','string','发布接口返回的部署记录 ID 或批次 ID。','batch_xxx'],['data.status','string','running、success、failed、cancelled 或 partial。','running'],['data.step','string','当前正在执行的步骤或汇总状态。','CN：滚动更新 · NA：等待队列'],['data.progress','integer','进度百分比，范围 0–100；批次进度是各大区平均值。','42'],['data.deployments','object[]','批次内各大区子任务状态。','[{record_id,region,status,progress}]']]);
+ if(key==='cancel')return common.concat([['data.cancel_requested','boolean','是否已接受至少一个仍运行任务的终止请求。','true'],['data.status','string','cancelling 表示终止信号已发出；最终会按各大区结果返回 cancelled、partial、success 或 failed。','cancelling'],['data.deployments','object[]','每个大区的终止受理结果。','[{record_id,region,status,cancel_requested}]']]);
+ if(key==='collect')return common.concat([['data.region','string','采集大区。','CN'],['data.requested / succeeded / failed','integer','请求数、成功数和失败数。','4 / 3 / 1'],['data.items','object[]','每台机器和采集分区的结果。','[{role,section,ok,data}]']]);
+ if(key==='schema')return common.concat([['data.application','object','应用名称和已启用接口能力。','{name,endpoints}'],['data.regions / services','object[]','应用当前有权使用的大区与发布服务。','[{code,name}]'],['data.machine_roles','object','按区域列出的采集和发布角色。','{publish,collect}'],['data.storage_business_ids','object[]','应用授权的存储业务标识。','[{business_id,name,bucket}]']]);
+ if(key==='storage')return common.concat([['data.items','object[]','授权的存储配置列表。','[{business_id,name,bucket,endpoint}]'],['data.total','integer','返回条数。','1']]);
+ if(key==='upload')return common.concat([['data.record_id / id','string','本应用文件记录 ID。','file_xxx'],['data.status','string','上传状态。','uploaded'],['data.file_name','string','保存的文件名。','artifact.tar.gz'],['data.size','integer','文件字节数。','1048576'],['data.business_id / bucket','string','存储业务标识和 bucket。','release-artifacts / artifacts'],['data.address','string · URI','MinIO 对象地址。','https://minio.example/bucket/key']]);
+ if(key==='files')return common.concat([['data.items','object[]','当前应用上传的文件记录。','[{record_id,file_name,address}]'],['data.total','integer','返回条数。','5']]);
+ return common.concat([['data.record_id','string','已删除的记录 ID。','file_xxx'],['data.deleted','boolean','对象和记录均删除成功。','true'],['data.status','string','删除状态。','deleted']]);
+}
+function renderResponse(op){var rows=responseRows(DOC.selected);byId('response-fields').innerHTML=rows.map(function(r){return '<tr><th><code>'+esc(r[0])+'</code><span class="type">'+esc(r[1])+'</span></th><td class="field-desc">'+esc(r[2])+'</td><td><code class="example">'+esc(r[3])+'</code></td></tr>'}).join('')}
+function errorRows(key){var rows=[['400','参数错误','必填字段缺失、格式错误、未知字段或资源配置无效。'],['401','认证失败','Bearer 密钥缺失、错误或已停用。'],['403','权限不足','接口能力、资源范围或存储业务标识未授权。'],['404','资源不存在','记录不存在或不属于当前应用。'],['409','并发冲突','同一大区同一服务已有发布任务运行或排队中。'],['429','请求过频','仅当应用配置了正数限流时启用；0 表示不限流。'],['500','服务器错误','使用响应 reqId 检索完整调用日志。']];if(key==='publish')rows.unshift(['202','已受理','一个或多个大区进入后台队列；使用 data.record_id 查询结果。'],['502','会话或存储失败','自动申请管理员堡垒机会话或中转存储失败。']);if(key==='status')rows.unshift(['200','查询成功','返回单任务或批次的 record_id、status、step、progress。']);if(key==='cancel')rows.unshift(['200','终止请求已受理','向运行中的任务发送终止信号；使用 GET 接口查询最终状态。']);if(key==='upload')rows.unshift(['201','上传成功','文件对象和应用文件记录均已保存。'],['413','文件过大','单个文件不能超过 1 GiB。'],['502','存储失败','MinIO 拒绝或无法完成上传。']);if(key==='delete')rows.unshift(['200','删除成功','MinIO 对象和文件记录均已删除。'],['502','对象删除失败','删除对象失败，记录会保留。']);if(key==='collect'||key==='schema')rows.unshift(['200','请求成功',key==='collect'?'请同时检查 failed 和 items 中的采集结果。':'返回应用授权范围内的参数。']);if(key!=='publish')rows=rows.filter(r=>r[0]!=='409');if(key==='files'||key==='storage')rows.unshift(['200','查询成功','返回当前应用有权查看的数据。']);return rows}
+function renderCodes(){byId('response-codes').innerHTML=errorRows(DOC.selected).map(function(r){return '<div class="response '+(Number(r[0])>=400?'error':'')+'"><code>'+r[0]+'</code><div><strong>'+esc(r[1])+'</strong><span>'+esc(r[2])+'</span></div></div>'}).join('')}
+function renderDebug(op){
+  const root=byId('debug-fields'),key=DOC.selected;
+  root.innerHTML=op.fields.map((field,i)=>{
+    if(!activeField(field))return '';
+    const id='arg-'+i,required=requiredField(field);
+    const binary=field.type.includes('binary');
+    const complex=field.type.includes('[]')||field.type.startsWith('array<')||field.type==='object';
+    const vals=field.values?enumValues(field.values):[];
+    const attrs=`id="${id}" data-param="${esc(field.name)}" aria-required="${required}"`;
+    let input;
+    if(binary)input=`<input ${attrs} type="file"><small id="cache-file-${i}"></small>`;
+    else if(complex)input=`<textarea ${attrs} spellcheck="false" placeholder="${esc(field.example)}"></textarea>`;
+    else if(vals.length)input=`<select ${attrs}><option value="">${required?'请选择':'不指定'}</option>${vals.map(v=>{
+      const code=v.code||v;
+      return `<option value="${esc(code)}">${esc(v.name&&v.name!==code?v.name+' · '+code:code)}</option>`;
+    }).join('')}</select>`;
+    else input=`<input ${attrs} type="${field.type==='boolean'?'checkbox':'text'}" placeholder="${esc(field.example)}">`;
+    return `<div class="control wide"><label for="${id}">${esc(field.name)} <span class="${required?'required':'optional'}">${required?'必填':'可选'}</span></label>
+      ${input}<small>${esc(field.description)}</small>${complex&&vals.length?enumChips(field.values):''}</div>`;
+  }).join('');
+  loadExample(false);
+  restoreDebugParams(key);
+  updateCachedFileLabels(key);
+  root.querySelectorAll('input,textarea,select').forEach(el=>{
+    el.addEventListener(el.type==='file'||el.tagName==='SELECT'?'change':'input',()=>{
+      if(el.type==='file'&&!el.files.length)delete (DOC.debugFiles[key]||{})[el.dataset.param];
+      persistDebugParams(key);updateCachedFileLabels(key);renderSamples();
+    });
+  });
+  byId('try-help').textContent='参数按接口暂存。所选文件仅在当前页面保留。';
+  renderDebugResult(key);
+}
+
+function getValues(){var op=OPS[DOC.selected],values={};op.fields.forEach(function(field,i){if(!activeField(field))return;var el=byId('arg-'+i);if(!el)return;var value=el.type==='checkbox'?el.checked:el.type==='file'?(el.files[0]||(DOC.debugFiles[DOC.selected]||{})[field.name]):el.multiple?[...el.selectedOptions].map(function(opt){return opt.value}):el.value;if(value===''||value==null||(!field.required&&el.type==='checkbox'&&!value)||(Array.isArray(value)&&!value.length))return;if((field.type.includes('[]')||field.type.startsWith('array<')||field.type==='object')&&typeof value==='string'){try{value=JSON.parse(value)}catch(_){}}values[field.name]=value});return values}
+function urlAndBody(){var op=operationFor(DOC.selected),values=getValues(),path=op.path.replace('{record_id}',encodeURIComponent(values.record_id||'<record_id>')),query={},body={},form={},streamMode=op.content==='publish'&&DOC.publishMode==='file';op.fields.forEach(function(f){if(!(f.name in values))return;if(f.type.endsWith('· query'))query[f.name]=values[f.name];else if(f.type.endsWith('· path')){}else if(op.content==='multipart'||streamMode){if(op.content!=='publish'||f.name!=='file_url')form[f.name]=Array.isArray(values[f.name])?JSON.stringify(values[f.name]):values[f.name]}else if(op.content==='publish'&&(f.name==='file'||f.name==='business_id')){}else body[f.name]=values[f.name]});var q=Object.keys(query).length?'?'+new URLSearchParams(query).toString():'';return {op:op,values:values,path:path,query:q,body:body,form:form,url:API_BASE+path+q,streamMode:streamMode}}
+function sampleFileName(value){var name=value&&value.name?String(value.name):'artifact.tar.gz';name=name.split(/[\\/]/).pop().replace(/[<>:"|?*;]/g,'_').replace(/['\\/\r\n]/g,'_').trim();return name||'artifact.tar.gz'}
+function sampleApiKey(){return String(byId('debug-key').value||'').trim()||'<API_KEY>'}
+function shellQuote(value){return "'"+String(value).replace(/'/g,"'\\''")+"'"}
+function powershellQuote(value){return "'"+String(value).replace(/'/g,"''")+"'"}
+function renderSamples(){
+ var x=urlAndBody(),token=sampleApiKey(),text='',multipart=x.op.content==='multipart'||x.streamMode,json=x.op.content==='json'||(x.op.content==='publish'&&!x.streamMode),fileName=sampleFileName(x.form.file),formFields=Object.assign({},x.form);
+ if(multipart&&!('file' in formFields))formFields.file=null;
+ var localFile='./'+fileName;
+ if(DOC.code==='curl'){
+  var isWindows=/win/i.test((navigator.platform||navigator.userAgent||'')),quote=isWindows?powershellQuote:shellQuote,join=isWindows?' `\n  ':' \\\n  ';
+  var lines=[(isWindows?'curl.exe':'curl')+' -X '+quote(x.op.method)+' '+quote(x.url),'-H '+quote('Authorization: Bearer '+token)];
+  if(json)lines.push('-H '+quote('Content-Type: application/json'),'--data-raw '+quote(JSON.stringify(x.body)));
+  else if(multipart)Object.keys(formFields).forEach(function(k){var v=formFields[k],value=k==='file'?'@'+localFile:String(v);lines.push('-F '+quote(k+'='+value))});
+  text=lines.join(join);
+ }else if(DOC.code==='python'){
+  text='import json\nimport requests\n\nurl = '+JSON.stringify(x.url)+'\nheaders = {"Authorization": "Bearer '+token+'"}\n';
+  if(json)text+='payload = json.loads('+JSON.stringify(JSON.stringify(x.body))+')\nresponse = requests.'+x.op.method.toLowerCase()+'(url, headers=headers, json=payload, timeout=60)';
+  else if(multipart){var data={};Object.keys(formFields).forEach(function(k){var v=formFields[k];if(k!=='file'&&!(v instanceof File))data[k]=String(v)});text+='with open('+JSON.stringify(localFile)+', "rb") as stream:\n    files = {"file": ('+JSON.stringify(fileName)+', stream, "application/octet-stream")}\n    data = json.loads('+JSON.stringify(JSON.stringify(data))+')\n    response = requests.post(url, headers=headers, files=files, data=data, timeout=300)'}
+  else text+='response = requests.'+x.op.method.toLowerCase()+'(url, headers=headers, timeout=60)';
+  text+='\nprint(response.status_code, response.json())';
+ }else{
+  var javaQuote=function(value){return JSON.stringify(String(value))};
+  text='import java.net.URI;\nimport java.net.http.*;\n';
+  if(multipart)text+='import java.io.ByteArrayOutputStream;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.nio.charset.StandardCharsets;\n';
+  text+='\npublic class CloudDeployApiExample {\n  public static void main(String[] args) throws Exception {\n    String url = '+javaQuote(x.url)+';\n    String apiKey = '+javaQuote(token)+';\n    HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(url))\n        .header("Authorization", "Bearer " + apiKey);\n';
+  if(json)text+='String json = '+javaQuote(JSON.stringify(x.body))+';\nbuilder.header("Content-Type", "application/json").method("'+x.op.method+'", HttpRequest.BodyPublishers.ofString(json));\n';
+  else if(multipart){var boundary='----CloudDeployBoundary',crlf='\r\n';text+='String boundary = "'+boundary+'";\nByteArrayOutputStream multipart = new ByteArrayOutputStream();\n';Object.keys(formFields).forEach(function(k){var v=formFields[k];if(k==='file'||v instanceof File)return;var part='--'+boundary+crlf+'Content-Disposition: form-data; name="'+k+'"'+crlf+crlf+v+crlf;text+='multipart.write(('+javaQuote(part)+').getBytes(StandardCharsets.UTF_8));\n'});var fileHead='--'+boundary+crlf+'Content-Disposition: form-data; name="file"; filename="'+fileName+'"'+crlf+'Content-Type: application/octet-stream'+crlf+crlf;text+='multipart.write(('+javaQuote(fileHead)+').getBytes(StandardCharsets.UTF_8));\nFiles.copy(Path.of('+javaQuote(localFile)+'), multipart);\nmultipart.write(('+javaQuote(crlf+'--'+boundary+'--'+crlf)+').getBytes(StandardCharsets.UTF_8));\nbuilder.header("Content-Type", "multipart/form-data; boundary=" + boundary).POST(HttpRequest.BodyPublishers.ofByteArray(multipart.toByteArray()));\n'}
+  else if(x.op.method==='POST')text+='builder.POST(HttpRequest.BodyPublishers.noBody());\n';
+  else if(x.op.method==='DELETE')text+='builder.DELETE();\n';else text+='builder.GET();\n';
+  text+='    HttpResponse<String> response = HttpClient.newHttpClient().send(builder.build(), HttpResponse.BodyHandlers.ofString());\n    System.out.println(response.statusCode());\n    System.out.println(response.body());\n  }\n}';
+ }
+ byId('code-sample').textContent=text;byId('code-copy-status').textContent='';
+ byId('code-hint').textContent=token==='<API_KEY>'?'先填写应用密钥，生成的代码会带入当前密钥。':multipart?'文件流示例使用 ./'+fileName+'；请从该文件所在目录运行，或修改代码中的路径。':'已带入当前 API Key 和表单参数，可复制执行。';
+}
+function publishValidation(values){var targets=values.regions;if(!Array.isArray(targets)||!targets.length)return 'regions 必须填写至少一个目标大区对象';var codes=[];for(var item of targets){if(!item||typeof item!=='object'||Array.isArray(item))return 'regions 每项必须是 {region, machine_roles} 对象';var code=String(item.region||'').trim(),roles=item.machine_roles;if(!code)return 'regions 中存在空 region';if(codes.includes(code))return 'regions 不能包含重复大区：'+code;codes.push(code);if(!Array.isArray(roles)||!roles.length||roles.some(function(role){return typeof role!=='string'||!role.trim()}))return code+' 必须配置非空 machine_roles 数组';}return ''}
+async function copyRequestCode(){var status=byId('code-copy-status'),x=urlAndBody(),missing=x.op.fields.filter(function(f){return activeField(f)&&requiredField(f)&&!(f.name in x.values)}).map(function(f){return f.name});if(sampleApiKey()==='<API_KEY>'){status.textContent='请先填写应用密钥';return}if(x.op.content==='publish'){var validation=publishValidation(x.values);if(validation){status.textContent=validation;return}if(x.streamMode){if(!x.values.business_id)missing.push('business_id');if(x.values.file_url)missing.push('file_url（二选一）')}else{if(!x.values.file_url)missing.push('file_url');if(x.values.business_id)missing.push('business_id（文件流专用）')}}if(missing.length){status.textContent='请先填写：'+[...new Set(missing)].join('、');return}var text=byId('code-sample').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{var input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();var ok=document.execCommand('copy');input.remove();if(!ok)throw new Error('clipboard unavailable')}status.textContent='已复制';setTimeout(function(){status.textContent=''},1800)}catch(_){status.textContent='复制失败，请手动选择代码'}}
+function selectCode(code){DOC.code=code;document.querySelectorAll('[data-code]').forEach(function(el){el.classList.toggle('active',el.dataset.code===code)});renderSamples()}
+function loadExample(render=true){var op=OPS[DOC.selected];op.fields.forEach(function(f,i){var el=byId('arg-'+i);if(!el)return;if(el.type==='file')return;if(el.type==='checkbox')el.checked=f.example==='true';else if(f.type.includes('[]')||f.type.startsWith('array<')||f.type==='object')el.value=f.example||'[]';else if(f.values){var vals=enumValues(f.values);el.value=vals.length?(requiredField(f)?(vals[0].code||vals[0]):''):(f.example||'')}else el.value=f.example||''});if(render){persistDebugParams(DOC.selected);renderSamples()}}
+async function sendRequest(){if(DOC.sending)return;var opKey=DOC.selected;persistDebugParams(opKey);var state=requestState(opKey),key=String(byId('debug-key').value||'').trim();function showValidation(message){state.status=message;if(DOC.selected===opKey)renderDebugResult(opKey)}if(!key){showValidation('请填写应用密钥');return}var x=urlAndBody(),op=x.op;var missing=op.fields.filter(function(f){return activeField(f)&&requiredField(f)&&!(f.name in x.values)}).map(function(f){return f.name});if(missing.length){showValidation('请先填写必填参数：'+missing.join('、'));return}if(op.content==='publish'){var validation=publishValidation(x.values);if(validation){showValidation(validation);return}}if(op.content==='publish'&&x.streamMode&&(!x.values.business_id||x.values.file_url)){showValidation('文件流模式须填写 business_id，且不要填写 file_url');return}if(op.content==='publish'&&!x.streamMode&&(!x.values.file_url||x.values.business_id)){showValidation('请提供 file_url，且不要同时填写 business_id');return}var headers={'Authorization':'Bearer '+key},options={method:op.method,headers:headers};if(op.content==='json'||(op.content==='publish'&&!x.streamMode)){options.headers['Content-Type']='application/json';options.body=JSON.stringify(x.body)}else if(op.content==='multipart'||x.streamMode){var form=new FormData();Object.keys(x.form).forEach(function(k){form.append(k,x.form[k])});options.body=form}else if(op.content==='path'){if(!x.values.record_id){showValidation('请填写 record_id');return}}DOC.sending=true;state.status='请求中…';state.meta='请求中';state.result='等待服务器响应…';if(DOC.selected===opKey)renderDebugResult(opKey);var start=performance.now();try{var resp=await fetch(x.url,options),raw=await resp.text(),data;try{data=JSON.parse(raw)}catch(_){data={raw:raw}}state.status='HTTP '+resp.status;state.meta=Math.round(performance.now()-start)+' ms · '+(data.reqId||'');state.result=JSON.stringify(data,null,2)}catch(e){state.status='网络请求失败';state.meta='请求失败';state.result=String(e.message||e)}finally{DOC.sending=false;if(DOC.selected===opKey)renderDebugResult(opKey)}}
+
+function copyPath(){var text=API_BASE+operationFor(DOC.selected).path;if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){alert('接口路径已复制')});else prompt('复制接口路径',text)}
+async function loadSchema(){try{var response=await fetch('/api-docs/schema',{cache:'no-store'}),data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'读取失败');DOC.schema=data;byId('schema-state').textContent='系统参数已同步 · '+data.regions.length+' 个大区 · '+data.services.length+' 个服务';}catch(e){byId('schema-state').textContent='参数枚举暂不可用 · '+e.message}renderDoc()}
+function downloadOpenApi(){
+ var paths={};
+ function fieldSchema(field,stream){
+  if(field.name==='file')return {type:'string',format:'binary',description:field.description};
+  if(stream&&field.name==='regions')return {type:'string',description:'JSON 大区数组字符串；每项可以是大区编码或包含 region、machine_roles 的对象'};
+  if(field.name==='regions')return {type:'array',description:field.description,items:{type:'object',required:['region','machine_roles'],properties:{region:{type:'string',example:'CN'},machine_roles:{type:'array',items:{type:'string'},example:['manager','worker1']}}},example:[{region:'CN',machine_roles:['manager','worker1']}]};
+  var isArray=field.type.includes('[]'),schema={type:isArray?'array':field.type.includes('integer')?'integer':'string',description:field.description,example:field.example};
+  if(isArray)schema.items={type:'string'};
+  if(stream&&field.name==='machine_roles')return {type:'string',description:'JSON 字符串数组'};
+  return schema;
+ }
+ Object.keys(OPS).forEach(function(key){
+  var op=OPS[key],method=op.method.toLowerCase(),operation={
+   tags:[MODULES.find(group=>group.ops.includes(key)).name],operationId:key,
+   summary:op.title,description:op.description,security:[{BearerAuth:[]}],
+   responses:Object.fromEntries(errorRows(key).map(([status,title,detail])=>[status,{description:title+' · '+detail}]))
+  };
+  if(op.content==='path')operation.parameters=op.fields.map(function(field){return {name:field.name,in:'path',required:true,schema:{type:'string',description:field.description,example:field.example}}});
+  if(op.content==='query')operation.parameters=op.fields.map(function(field){return {name:field.name,in:'query',required:!!field.required,schema:{type:field.type.includes('integer')?'integer':'string',description:field.description,example:field.example}}});
+  if(op.content==='publish'){
+   var jsonProps={},formProps={};
+   op.fields.forEach(function(field){
+    if(field.name!=='file_url'&&field.name!=='file'&&field.name!=='business_id')jsonProps[field.name]=fieldSchema(field,false);
+    if(field.name!=='file_url')formProps[field.name]=fieldSchema(field,true);
+   });
+   jsonProps.file_url=fieldSchema(op.fields.find(function(field){return field.name==='file_url'}),false);
+   formProps.file=fieldSchema(op.fields.find(function(field){return field.name==='file'}),true);
+   operation.requestBody={required:true,content:{
+    'application/json':{schema:{type:'object',required:['regions','service','version','file_url'],properties:jsonProps}},
+    'multipart/form-data':{schema:{type:'object',required:['regions','service','version','file','business_id'],properties:formProps},encoding:{regions:{contentType:'application/json'}}}
+   }};
+  }else if(op.content==='json'||op.content==='multipart'){
+   var props={},required=[];
+   op.fields.forEach(function(field){props[field.name]=fieldSchema(field,op.content==='multipart');if(field.required)required.push(field.name)});
+   operation.requestBody={required:true,content:{[op.content==='json'?'application/json':'multipart/form-data']:{schema:{type:'object',required:required,properties:props}}}};
+  }
+  paths[op.path]=paths[op.path]||{};paths[op.path][method]=operation;
+  if(key==='cancel')paths[op.path+'/cancel']={post:{...operation,operationId:'cancelByPost'}};
+ });
+ var doc={openapi:'3.0.3',tags:MODULES.map(({name})=>({name})),info:{title:'CloudDeploy External API',version:'1.0.0'},servers:[{url:API_BASE}],components:{securitySchemes:{BearerAuth:{type:'http',scheme:'bearer'}}},paths:paths};
+ downloadBlob('clouddeploy-openapi.json',JSON.stringify(doc,null,2),'application/json');
+}
+function downloadBlob(name,data,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function exportImage(){var op=operationFor(DOC.selected),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),lines=[op.method+'  '+op.path,op.title,'',op.description,'','请求参数'];op.fields.filter(activeField).forEach(function(f){lines.push((requiredField(f)?'* ':'  ')+f.name+' ('+f.type+')', '    '+f.description,'    示例：'+f.example)});lines.push('','响应参数');responseRows(DOC.selected).forEach(function(r){lines.push(r[0]+' ('+r[1]+')  '+r[2]+'  示例：'+r[3])});lines.push('','认证：Authorization: Bearer <API_KEY>');var width=1200,pad=50,lineHeight=25;canvas.width=width;canvas.height=Math.max(600,pad*2+lines.length*lineHeight);ctx.fillStyle='#fffdfb';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#a65300';ctx.font='700 26px Segoe UI, Microsoft YaHei';ctx.fillText('CloudDeploy · '+op.title,pad,42);ctx.fillStyle='#30251b';ctx.font='14px Consolas, Microsoft YaHei';lines.forEach(function(line,i){ctx.fillText(line.slice(0,145),pad,pad+lineHeight*(i+1))});canvas.toBlob(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clouddeploy-'+DOC.selected+'-api.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)})}
+byId('base-url').textContent=API_BASE;
+byId('doc-date').textContent=new Date().toLocaleDateString('zh-CN');
+byId('debug-key').addEventListener('input',renderSamples);
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>selectView(button.dataset.view));
+try{if(sessionStorage.getItem(DEBUG_STORAGE_PREFIX+'publishMode')==='file')DOC.publishMode='file'}catch(_){}
+renderList();renderDoc();loadSchema();
+</script>
+</body></html>

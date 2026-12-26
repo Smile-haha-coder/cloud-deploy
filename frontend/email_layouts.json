@@ -1,0 +1,425 @@
+{
+  "node_themes": {
+    "classic": {
+      "label": "经典蓝",
+      "colors": {
+        "#193553": "#193553",
+        "#132d50": "#132d50",
+        "#102a48": "#102a48",
+        "#172d48": "#172d48",
+        "#3274c8": "#3274c8",
+        "#1760ac": "#1760ac",
+        "#206abb": "#206abb",
+        "#195eab": "#195eab",
+        "#f1f5fa": "#f1f5fa",
+        "#edf5ff": "#edf5ff",
+        "#f4f7fb": "#f4f7fb",
+        "#e3ebf4": "#e3ebf4",
+        "#dde6ef": "#dde6ef",
+        "#e5ecf6": "#e5ecf6"
+      }
+    },
+    "jade": {
+      "label": "松石绿",
+      "colors": {
+        "#193553": "#104943",
+        "#132d50": "#104943",
+        "#102a48": "#104943",
+        "#172d48": "#104943",
+        "#3274c8": "#087e71",
+        "#1760ac": "#087e71",
+        "#206abb": "#087e71",
+        "#195eab": "#087e71",
+        "#f1f5fa": "#e6f6f1",
+        "#edf5ff": "#e6f6f1",
+        "#f4f7fb": "#eff7f4",
+        "#e3ebf4": "#cde6df",
+        "#dde6ef": "#cde6df",
+        "#e5ecf6": "#cde6df"
+      }
+    },
+    "iris": {
+      "label": "鸢尾紫",
+      "colors": {
+        "#193553": "#3e306c",
+        "#132d50": "#3e306c",
+        "#102a48": "#3e306c",
+        "#172d48": "#3e306c",
+        "#3274c8": "#7452ba",
+        "#1760ac": "#7452ba",
+        "#206abb": "#7452ba",
+        "#195eab": "#7452ba",
+        "#f1f5fa": "#f1edfd",
+        "#edf5ff": "#f1edfd",
+        "#f4f7fb": "#f6f4fc",
+        "#e3ebf4": "#dfd9f2",
+        "#dde6ef": "#dfd9f2",
+        "#e5ecf6": "#dfd9f2"
+      }
+    },
+    "ink": {
+      "label": "石墨灰",
+      "colors": {
+        "#193553": "#242b36",
+        "#132d50": "#242b36",
+        "#102a48": "#242b36",
+        "#172d48": "#242b36",
+        "#3274c8": "#526173",
+        "#1760ac": "#526173",
+        "#206abb": "#526173",
+        "#195eab": "#526173",
+        "#f1f5fa": "#eff1f4",
+        "#edf5ff": "#eff1f4",
+        "#f4f7fb": "#f4f5f6",
+        "#e3ebf4": "#dce0e6",
+        "#dde6ef": "#dce0e6",
+        "#e5ecf6": "#dce0e6"
+      }
+    },
+    "amber": {
+      "label": "琥珀金",
+      "colors": {
+        "#193553": "#724110",
+        "#132d50": "#724110",
+        "#102a48": "#724110",
+        "#172d48": "#724110",
+        "#3274c8": "#aa6517",
+        "#1760ac": "#aa6517",
+        "#206abb": "#aa6517",
+        "#195eab": "#aa6517",
+        "#f1f5fa": "#fff4dc",
+        "#edf5ff": "#fff4dc",
+        "#f4f7fb": "#fcf7ed",
+        "#e3ebf4": "#eeddbd",
+        "#dde6ef": "#eeddbd",
+        "#e5ecf6": "#eeddbd"
+      }
+    },
+    "clay": {
+      "label": "陶土橙",
+      "colors": {
+        "#193553": "#7d3928",
+        "#132d50": "#7d3928",
+        "#102a48": "#7d3928",
+        "#172d48": "#7d3928",
+        "#3274c8": "#bc5731",
+        "#1760ac": "#bc5731",
+        "#206abb": "#bc5731",
+        "#195eab": "#bc5731",
+        "#f1f5fa": "#fff0e6",
+        "#edf5ff": "#fff0e6",
+        "#f4f7fb": "#fff8f4",
+        "#e3ebf4": "#f0d9c9",
+        "#dde6ef": "#f0d9c9",
+        "#e5ecf6": "#f0d9c9"
+      }
+    },
+    "rose": {
+      "label": "暖玫瑰",
+      "colors": {
+        "#193553": "#77334c",
+        "#132d50": "#77334c",
+        "#102a48": "#77334c",
+        "#172d48": "#77334c",
+        "#3274c8": "#b04b70",
+        "#1760ac": "#b04b70",
+        "#206abb": "#b04b70",
+        "#195eab": "#b04b70",
+        "#f1f5fa": "#fcecf2",
+        "#edf5ff": "#fcecf2",
+        "#f4f7fb": "#fff7fa",
+        "#e3ebf4": "#eed6df",
+        "#dde6ef": "#eed6df",
+        "#e5ecf6": "#eed6df"
+      }
+    }
+  },
+  "scopes": {
+    "node": "节点监控",
+    "balance": "费用余额",
+    "ssl": "证书预警",
+    "test": "发版测试",
+    "acceptance": "发版验收",
+    "general": "系统通知"
+  },
+  "icons": {
+    "warning": {
+      "label": "告警",
+      "symbol": "⚠"
+    },
+    "info": {
+      "label": "信息",
+      "symbol": "ℹ"
+    },
+    "check": {
+      "label": "完成",
+      "symbol": "✓"
+    }
+  },
+  "logo": "<img src=\"{{logo_src}}\" alt=\"Logo\" height=\"26\" style=\"display:block;height:26px;width:auto;max-width:132px;object-fit:contain;margin:0 0 10px;border:0\">",
+  "default_layout": "clean",
+  "brand": "<div style=\"margin-top:7px;color:#6b7280;font-size:13px;line-height:1.5\">{{icon}}{{category}}</div>",
+  "ssl_item": "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"width:100%;table-layout:fixed;margin:0;border-bottom:1px solid #eef1f4;color:#3d4754;line-height:1.5\"><tr><td style=\"padding:12px 10px;overflow-wrap:anywhere;word-wrap:break-word\"><div style=\"color:#58687d;font-size:12px\">{{env}}</div><div style=\"margin-top:2px;color:#1f2937;font-size:15px;font-weight:600\">{{host}}</div><div style=\"margin-top:3px;font-size:13px\">到期 {{expire_at}}</div><div style=\"margin-top:2px;color:#58687d;font-size:12px\">{{status}} · {{impact}}</div></td><td width=\"64\" valign=\"middle\" align=\"right\" style=\"background:#f7f8fa;padding:12px 10px;color:#58687d;font-size:12px;white-space:nowrap\"><div style=\"color:#995203;font-size:18px;font-weight:600;line-height:1\">{{days_left}}</div><div style=\"margin-top:3px\">天</div></td></tr></table>",
+  "layouts": {
+    "clouddeploy": {
+      "label": "CloudDeploy · 云端简报",
+      "canvas": "#edf3fa",
+      "border": "#d7e4f2",
+      "accent": "#1765bf",
+      "header": "#ffffff",
+      "title_color": "#11213d",
+      "label_color": "#355373",
+      "body_color": "#203651",
+      "footer": "#f3f7fc",
+      "muted": "#506784",
+      "card_bg": "#ffffff",
+      "card_header": "#f2f7fd",
+      "table_head": "#eaf2fc",
+      "heading_color": "#11213d"
+    },
+    "clean": {
+      "label": "清爽简洁",
+      "canvas": "#f3f5f8",
+      "border": "#e4e7ec",
+      "accent": "#175cd3",
+      "header": "#ffffff",
+      "title_color": "#142944",
+      "label_color": "#315d91",
+      "body_color": "#24354a",
+      "footer": "#f5f8fc",
+      "muted": "#4d6078",
+      "card_bg": "#ffffff",
+      "card_header": "#edf4ff",
+      "table_head": "#f3f7fc",
+      "heading_color": "#142944"
+    },
+    "navy": {
+      "label": "深蓝商务",
+      "canvas": "#f1f4f9",
+      "border": "#d0d5dd",
+      "accent": "#175cd3",
+      "header": "#162d50",
+      "title_color": "#ffffff",
+      "label_color": "#c8defe",
+      "body_color": "#20314a",
+      "footer": "#f0f5fc",
+      "muted": "#465c79",
+      "card_bg": "#f8fbff",
+      "card_header": "#eaf1fb",
+      "table_head": "#e1eaf5",
+      "heading_color": "#162d50"
+    },
+    "warm": {
+      "label": "柔和暖色",
+      "canvas": "#f6f4f1",
+      "border": "#e7e5e4",
+      "accent": "#b54708",
+      "header": "#ffffff",
+      "title_color": "#292524",
+      "label_color": "#57534e",
+      "body_color": "#44403c",
+      "footer": "#fafaf9",
+      "muted": "#78716c",
+      "card_bg": "#fffdf9",
+      "card_header": "#f5eee5",
+      "table_head": "#f5efe8",
+      "heading_color": "#292524"
+    },
+    "signal": {
+      "label": "深夜信号",
+      "canvas": "#e8eef6",
+      "border": "#d5deea",
+      "accent": "#e11d48",
+      "header": "#0b1220",
+      "title_color": "#f8fafc",
+      "label_color": "#d3e3f7",
+      "body_color": "#1e293b",
+      "footer": "#f8fafc",
+      "muted": "#60738b",
+      "card_bg": "#ffffff",
+      "card_header": "#f2f6fc",
+      "table_head": "#f1f5f9",
+      "heading_color": "#0f172a"
+    },
+    "incident": {
+      "label": "告警焦点",
+      "canvas": "#fbf0ef",
+      "border": "#ebd6d9",
+      "accent": "#b62742",
+      "header": "#401723",
+      "title_color": "#fff7fa",
+      "label_color": "#ffe1e7",
+      "body_color": "#3d2534",
+      "footer": "#fbf3f5",
+      "muted": "#79515f",
+      "card_bg": "#ffffff",
+      "card_header": "#fdf3f6",
+      "table_head": "#f9e9ee",
+      "heading_color": "#402437"
+    },
+    "report": {
+      "label": "资源报告",
+      "canvas": "#e9f4f2",
+      "border": "#cee4df",
+      "accent": "#087d76",
+      "header": "#edfaf7",
+      "title_color": "#103f3f",
+      "label_color": "#145d59",
+      "body_color": "#254b4d",
+      "footer": "#f0f9f7",
+      "muted": "#486d71",
+      "card_bg": "#ffffff",
+      "card_header": "#f0faf7",
+      "table_head": "#e7f4f1",
+      "heading_color": "#103f3f"
+    }
+  },
+  "timestamp": "<span class=\"cd-stamp\"><span> · </span>{{time}}</span>",
+  "font_family": "Arial,'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif",
+  "responsive_css": "body{-webkit-text-size-adjust:100%;margin:0}table{border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;max-width:100%}td,th,h1,div,a{overflow-wrap:anywhere;word-wrap:break-word}img{max-width:100%;height:auto}pre,code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}.cd-scroll{max-width:100%;overflow-x:auto}.cd-content a{overflow-wrap:anywhere}.cd-table{border:1px solid #e6e9ef;border-collapse:collapse}.cd-table th,.cd-table td{border-bottom:1px solid #e6e9ef;padding:10px 12px}.cd-table th{background:#f5f7fa;color:#344459}.cd-table tbody tr:nth-child(even){background:#fafbfc}.cd-content th{font-weight:600;text-align:left}@media only screen and (max-width:620px){.cd-shell{padding:8px 4px!important}.cd-card{max-width:100%!important;border-radius:8px!important}.cd-pad{padding-left:16px!important;padding-right:16px!important}.cd-title{font-size:18px!important}.cd-content{padding-top:16px!important;padding-bottom:20px!important}.cd-content td,.cd-content th{white-space:normal!important;word-break:break-word}.cd-scroll{display:block!important;width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}.cd-stamp{display:block;margin-top:4px}.cd-stamp span{display:none}}@media only screen and (max-width:360px){.cd-pad{padding-left:12px!important;padding-right:12px!important}}",
+  "markup": [
+    "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"{{canvas}}\" style=\"width:100%;table-layout:fixed;margin:0;padding:0;background:{{canvas}};font-family:Arial,'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;color:#263449;font-size:14px;line-height:1.7\">",
+    "<tr><td align=\"center\" class=\"cd-shell\" style=\"padding:24px 12px\">",
+    "<table role=\"presentation\" class=\"cd-card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#ffffff\" style=\"width:100%;table-layout:fixed;max-width:720px;background:#ffffff;border:{{card_border}};border-radius:10px\">",
+    "<tr><td class=\"cd-pad\" style=\"padding:24px 28px 20px;overflow-wrap:anywhere;border-bottom:1px solid #e6e9ef\">",
+    "{{logo}}<h1 class=\"cd-title\" style=\"margin:0;color:#15243a;font-size:21px;font-weight:600;line-height:1.45;word-break:break-word\">{{title}}</h1>{{status}}",
+    "</td></tr>",
+    "<tr><td class=\"cd-pad cd-content\" style=\"padding:22px 28px 28px;color:#2e3c50;font-size:14px;line-height:1.75;word-wrap:break-word;overflow-wrap:anywhere\">{{content}}</td></tr>",
+    "<tr><td class=\"cd-pad\" style=\"padding:14px 28px;border-radius:0 0 10px 10px;background:#fafbfc;border-top:1px solid #e6e9ef;color:#606e82;font-size:12px;line-height:1.5\">本邮件由 CloudDeploy 运维平台自动发送，请勿回复{{timestamp}}</td></tr>",
+    "</table></td></tr></table>"
+  ],
+  "milestones": {
+    "test": {
+      "title": "待测试 · {{service}} {{version}}",
+      "instruction": "请根据本次变更完成验证，并记录测试结果及发现的问题。",
+      "action_label": "填写测试记录",
+      "markdown": "**请完成发布测试**\n\n- 服务：{{service}}\n- 版本：{{version}}\n- 发布：{{release_by}} · {{release_time}}\n\n### 待办\n请按本次变更逐项验证，并记录结果及发现的问题。\n{{action_link}}\n\n### 本次变更\n{{change_detail}}"
+    },
+    "acceptance": {
+      "title": "待验收 · {{service}} {{version}}",
+      "instruction": "请核对测试结果与本次变更，并记录验收结论和备注。",
+      "action_label": "填写验收记录",
+      "markdown": "**请完成发布验收**\n\n- 服务：{{service}}\n- 版本：{{version}}\n- 发布：{{release_by}} · {{release_time}}\n\n### 待办\n请核对测试结果与发布变更，再填写验收结论。\n{{action_link}}\n\n### 测试结果\n{{test_results}}\n\n### 本次变更\n{{change_detail}}"
+    }
+  },
+  "milestone_email": {
+    "release": "<p style=\"margin:0 0 15px;color:#69543f;font-size:12px;line-height:1.7\">发布人&nbsp; <strong>{{release_by}}</strong> &nbsp;·&nbsp; 发布时间&nbsp; {{release_time}}</p>",
+    "action": "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"width:100%;margin:0 0 18px;background:#fcf2e4;border-left:4px solid #a94d0b;border-radius:6px\"><tr><td style=\"padding:12px 14px;color:#48331f\"><strong style=\"display:block;margin-bottom:4px\">待办事项</strong><div>{{instruction}}</div>{{button}}</td></tr></table>",
+    "button": "<p style=\"margin:11px 0 1px\"><a href=\"{{url}}\" style=\"display:inline-block;padding:8px 15px;border-radius:6px;background:#a94d0b;color:#fff;text-decoration:none;font-size:13px;font-weight:bold\">{{label}} &rsaquo;</a></p>",
+    "section": "<div style=\"margin:0 0 16px\"><h2 style=\"margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid #e5d5c1;color:#48331f;font-size:15px;line-height:1.4\">{{heading}}</h2>{{content}}</div>",
+    "entry": "<div style=\"padding:9px 0;border-bottom:1px solid #eee4d7\"><strong style=\"color:#48331f\">{{label}}</strong><div style=\"color:#5c4b3b;font-size:13px;line-height:1.65\">{{content}}</div></div>",
+    "code": "<pre style=\"margin:5px 0;padding:8px;background:#faf4eb;border-radius:5px;color:#443426;font:12px/1.55 Consolas,monospace;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere\">{{text}}</pre>",
+    "comparison": "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"width:100%;table-layout:fixed;border-spacing:0;margin:6px 0\"><tr><td width=\"50%\" valign=\"top\" style=\"padding:8px;background:#fbefe6;border:1px solid #e8d5c6\"><strong>变更前</strong>{{before}}</td><td width=\"50%\" valign=\"top\" style=\"padding:8px;background:#edf5eb;border:1px solid #d5e4d2\"><strong>变更后</strong>{{after}}</td></tr></table>"
+  },
+  "node_responsive_css": "body{-webkit-text-size-adjust:100%}table{max-width:100%}td,th,h1,div,a{overflow-wrap:anywhere;word-break:break-word}.cd-summary{table-layout:fixed}.cd-summary th:first-child{width:34%}.cd-node td{vertical-align:top}@media only screen and (max-width:560px){.cd-outer{padding:5px!important}.cd-panel{padding:11px!important;border-radius:10px!important}h1{font-size:17px!important;margin:7px 0!important}.cd-brand{font-size:16px!important}.cd-summary,.cd-summary tbody,.cd-summary tr{display:block!important;width:100%!important}.cd-summary thead{display:none!important}.cd-summary td{box-sizing:border-box;display:inline-block!important;padding:5px 2px!important;width:33.33%!important;vertical-align:top;text-align:left!important;border:0!important;font-size:12px!important}.cd-summary td:first-child{width:100%!important;padding-top:9px!important;border-top:1px solid #e1e7ef!important}.cd-summary td:first-child br{display:none}.cd-summary td:first-child span:last-child{margin-left:6px}.cd-summary td small{display:block!important;font-size:11px!important;line-height:16px!important;color:#64748b;margin-bottom:4px}.cd-summary td span{padding:0!important;background:transparent!important}.cd-big{font-size:19px!important}.cd-top td{padding:6px 2px!important;font-size:11px!important}.cd-tile{padding:7px!important}.cd-tile span{float:none!important;display:block!important}.cd-action{white-space:nowrap}.cd-action a{padding:6px!important}.cd-foot{padding:5px!important}}@media only screen and (max-width:560px){.cd-value{font-size:27px!important}} .cd-incident,.cd-incident table,.cd-incident td,.cd-incident th,.cd-incident a,.cd-incident h1,.cd-incident h3{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif!important;font-variant-numeric:tabular-nums}.cd-incident{font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}.cd-incident b,.cd-incident strong{font-weight:600}.cd-incident .cd-banner h1{font-size:26px!important;font-weight:700;line-height:1.35!important;letter-spacing:.01em}.cd-banner td{font-size:14px;line-height:1.6}.cd-banner td strong{font-size:36px!important;font-weight:700;letter-spacing:-.02em}.cd-incident .cd-pad>a{font-size:14px;font-weight:600;line-height:1.5}.cd-incident .cd-res td:first-child,.cd-incident .cd-lines td:first-child{font-weight:600;color:#1d344f}.cd-incident .cd-res td:nth-child(2) b{display:inline-block;min-width:3.8em;text-align:right}.cd-incident small{font-size:12px;line-height:1.6;color:#5c7089}.cd-incident *{box-sizing:border-box}.cd-incident img{max-width:100%;height:auto}@media(max-width:670px){.cd-incident .cd-pad{padding:12px!important}.cd-banner td{box-sizing:border-box;display:block;width:100%!important;padding:14px!important;text-align:left!important}.cd-banner td+td{padding-top:0!important}.cd-incident .cd-banner h1{font-size:21px!important;margin:12px 0 4px!important}.cd-banner td strong{font-size:30px!important}.cd-incident .cd-res td:nth-child(2) b{min-width:0;text-align:left}.cd-incident .cd-res,.cd-incident .cd-lines,.cd-incident .cd-res tbody,.cd-incident .cd-lines tbody{display:block;width:100%}.cd-incident .cd-res thead,.cd-incident .cd-lines thead{display:none}.cd-incident .cd-lines tr,.cd-incident .cd-res tr{display:block;padding:6px 0 9px;border-bottom:1px solid #dbe5f0}.cd-incident .cd-lines td,.cd-incident .cd-res td{display:block;width:auto!important;font-size:13px!important;text-align:right!important;padding:4px 8px!important;border:0!important;overflow:hidden}.cd-incident .cd-lines td:first-child,.cd-incident .cd-res td:first-child{background:#f1f5fa;color:#183656;font-weight:600;text-align:left!important;font-size:14px!important;padding:7px 8px!important;margin-bottom:3px}.cd-incident td small{display:block!important;float:left;margin-right:10px;font-size:12px!important;font-weight:400}.cd-incident td:first-child small{display:none!important}.cd-incident .cd-res .cd-meter{max-width:38%!important}}@media(max-width:359px){.cd-incident .cd-pad:first-child span{float:none!important;display:block}.cd-incident .cd-res td{font-size:12px!important}}.cd-incident{box-shadow:none!important;border-radius:10px!important;overflow-wrap:anywhere}.cd-incident h1{font-size:21px!important;font-weight:600!important;line-height:1.45!important}.cd-incident img{max-width:100%;height:auto}.cd-incident pre,.cd-incident code{white-space:pre-wrap;overflow-wrap:anywhere}.cd-incident .cd-scroll{max-width:100%;overflow-x:auto}@media only screen and (max-width:620px){.cd-outer{padding:8px 4px!important}.cd-incident .cd-pad{padding:16px 12px!important}.cd-incident h1{font-size:18px!important}.cd-incident a{box-sizing:border-box;max-width:100%;white-space:normal!important}}",
+  "monitor_alerts": {
+    "resource": {
+      "name": "服务器资源",
+      "description": "CPU、内存、磁盘、Docker 服务和 Swarm 共用这一套版式。告警项随指标变化，系统、容器和集群信息一并展示。",
+      "layout": "v8",
+      "email": [
+        "<div style=\"display:none;max-height:0;overflow:hidden\">{{preheader}}</div>",
+        "<div class=\"cd-outer\" style=\"padding:16px 10px;background:#f3f4f6\">",
+        "<div class=\"cd-incident\" style=\"max-width:1060px;margin:0 auto;background:#ffffff;color:#1f2937;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,.05)\">",
+        "<div class=\"cd-pad\" style=\"padding:24px 26px 20px\">",
+        "<h1 style=\"margin:0 0 8px;color:{{mail_color}};font-size:22px;line-height:1.4;font-weight:700\">{{focus_icon}} {{focus_node}} {{focus_event}}</h1>",
+        "<div style=\"font-size:14px;color:#374151;line-height:1.8\"><b>{{time_label}}：</b>{{time}}</div>",
+        "<div style=\"margin-top:14px;padding:12px 16px;border-radius:6px;background:{{mail_panel}};border-left:4px solid {{mail_color}}\">",
+        "<table class=\"cd-reading\" role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;border-collapse:collapse;table-layout:fixed\">",
+        "<tr><td colspan=\"2\" style=\"color:{{mail_color}};font-size:16px;line-height:22px;font-weight:700\">{{focus_state}}</td></tr>",
+        "<tr><td valign=\"middle\" style=\"color:#374151;font-size:13px;line-height:19px;padding:3px 0\">{{focus_reading_label}}</td>",
+        "<td align=\"right\" valign=\"middle\" style=\"text-align:right;padding:3px 0;color:{{mail_color}};font-size:28px;font-weight:700;line-height:34px\">{{focus_value}}</td></tr>",
+        "<tr><td style=\"font-size:13px;line-height:20px;color:#64748b\">{{headline}}</td>",
+        "<td align=\"right\" style=\"text-align:right;font-size:13px;line-height:20px\">{{action_buttons_html}}</td></tr></table></div>",
+        "<div aria-label=\"告警节点总览\">{{alert_items_html}}</div>",
+        "<div aria-label=\"节点资源明细\">{{snapshot}}</div>",
+        "<div style=\"margin-top:24px;padding-top:14px;border-top:1px solid #e5e7eb;text-align:center;color:#6b7280;font-size:12px;line-height:1.8\">规则：{{rule_name}}　·　重复通知间隔 {{cooldown}}<br>Cloud Deploy · 服务器监控自动通知</div>",
+        "</div></div></div>"
+      ],
+      "dingtalk": [
+        "### {{ding_mark}} {{ding_level}} · {{ding_scope}}",
+        "",
+        "{{ding_identity}}**{{ding_headline}}**",
+        "",
+        "> 告警阈值：{{ding_threshold}} · {{ding_duration_status}}",
+        "> ",
+        "> {{ding_time_label}}：{{time}}",
+        "",
+        "---",
+        "",
+        "{{snapshot_image}}",
+        "",
+        "---",
+        "",
+        "> *告警冷却 {{cooldown}} · CloudDeploy*"
+      ],
+      "dingtalk_service": [
+        "### {{ding_mark}} {{ding_level}} · {{ding_scope}}",
+        "",
+        "{{ding_identity}}**{{ding_headline}}**",
+        "",
+        "> {{ding_condition}} · {{ding_duration_status}}",
+        "> ",
+        "> {{ding_time_label}}：{{time}}",
+        "",
+        "---",
+        "",
+        "{{snapshot_image}}",
+        "",
+        "---",
+        "",
+        "> *告警冷却 {{cooldown}} · CloudDeploy*"
+      ],
+      "dingtalk_heartbeat": [
+        "### {{ding_mark}} {{ding_level}} · {{ding_scope}}",
+        "",
+        "{{ding_identity}}**{{ding_headline}}**",
+        "",
+        "> {{ding_condition}}",
+        "> ",
+        "> {{ding_time_label}}：{{time}}",
+        "",
+        "---",
+        "",
+        "{{snapshot_image}}",
+        "",
+        "---",
+        "",
+        "> *告警冷却 {{cooldown}} · CloudDeploy*"
+      ],
+      "previous_dingtalk": [
+        "### {{ding_mark}} {{ding_level}} · {{ding_scope}}",
+        "",
+        "**{{ding_headline}}**",
+        "",
+        "> 告警阈值：{{ding_threshold}} · {{ding_duration_status}}",
+        "> ",
+        "> {{ding_time_label}}：{{time}}",
+        "",
+        "---",
+        "",
+        "#### {{ding_section}}",
+        "",
+        "{{ding_nodes}}",
+        "",
+        "---",
+        "",
+        "#### 监控详情",
+        "",
+        "{{snapshot_image}}",
+        "",
+        "---",
+        "",
+        "> *告警冷却 {{cooldown}} · CloudDeploy*"
+      ]
+    }
+  },
+  "wordmark": "<div style=\"font:bold 15px/1.4 Arial,sans-serif;color:#165bbe;margin-bottom:12px\">CloudDeploy</div>",
+  "script_markup": [
+    "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f6f7f9\" style=\"width:100%;table-layout:fixed;margin:0;padding:0;background:#f6f7f9;font-family:Arial,'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;color:#263449;font-size:14px;line-height:1.7\">",
+    "<tr><td align=\"center\" class=\"cd-shell\" style=\"padding:24px 12px\">",
+    "<table role=\"presentation\" class=\"cd-card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#ffffff\" style=\"width:100%;table-layout:fixed;max-width:1040px;background:#ffffff;border:1px solid #e7eaee;border-radius:10px\">",
+    "<tr><td class=\"cd-pad cd-content\" style=\"padding:22px 28px 28px;color:#2e3c50;font-size:14px;line-height:1.75;word-wrap:break-word;overflow-wrap:anywhere\">{{content}}</td></tr>",
+    "</table></td></tr></table>"
+  ]
+}

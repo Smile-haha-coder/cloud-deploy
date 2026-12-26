@@ -1,0 +1,14 @@
+.rvTag{display:inline-block;white-space:nowrap;background:#eaf2ff;color:#2054a4;font:500 11px/21px system-ui;border-radius:5px;padding:0 7px}
+#rvMail{width:min(1040px,96vw);max-height:96vh;margin:auto;border:none;border-radius:12px;padding:0;background:#e9eff6;color:#182643}
+#rvMail::backdrop{background:#11243f85}
+#rvMail iframe{border:0;display:block;margin:0 auto;width:100%;max-width:100%;height:78vh;background:white}
+.rvRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#rvMail .rvRow{background:white;margin:0;padding:14px 18px}
+.rvRow .fs,.rvRow .fi{width:auto;max-width:100%;min-width:100px}
+.rvBox{padding:14px 18px;line-height:1.8;font-size:13px}
+.rvBox h3{font-size:15px;margin:0}
+.rvBox hr{border:none;border-top:1px solid #dde5ef;margin:16px 0}
+.rvBox p,.rvBox small{color:#576d8d;margin:8px 0}
+.rvBox pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10203a;color:#dbeafe;border-radius:8px;padding:16px;font:12px/2 Consolas,monospace}
+#mo-monitor-alert-rule .ma-rule-sections{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#mo-monitor-alert-rule [hidden],.rvBox [hidden],.rvBox[hidden]{display:none!important}

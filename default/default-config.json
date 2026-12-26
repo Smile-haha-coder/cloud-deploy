@@ -1,0 +1,697 @@
+{
+  "regions": {
+    "AP": {
+      "name": "亚太-新加坡",
+      "bastion_ocid": "ocid1.bastion.oc1.ap-singapore-1.amaaaaaa5nzjrqyakjlzrvmegzy7xukv2gkr4alt35f7wayw72x4gfarougq",
+      "bastion_host": "host.bastion.ap-singapore-1.oci.oraclecloud.com",
+      "oci_region": "ap-singapore-1",
+      "oci_profile": "AP",
+      "key_file": "bin/conf/keys/sgp.key",
+      "ssh_user": "ubuntu",
+      "minio": {
+        "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+        "bucket": "test",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023"
+      },
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.234",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyc56g4yc3ophqbobqq2mwfzbg3jy7fusaizxao2yjlfuha",
+          "deploy_role": "manager"
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.179",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqycizaezvtszwgk5cmdu2qtual4byvxichrpuu7qmedgdoq",
+          "deploy_role": "worker"
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.109",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyc2t27eevg575mf4sbttsiiwnfhtbmpndn6lfpkbk3stgq",
+          "deploy_role": "worker"
+        },
+        {
+          "role": "pre",
+          "ip": "10.0.0.70",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqyccnz4jnrpkas45s52xo57suxznuf6wqrqvnm3kz4hb3qq",
+          "deploy_role": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.125",
+          "machine_ocid": "ocid1.instance.oc1.ap-singapore-1.anzwsljr5nzjrqycdmkwk6z234fe64um3jzoxvm4ye6wvjlmbvgjtekikgya",
+          "deploy_role": ""
+        }
+      ]
+    },
+    "EU": {
+      "name": "欧洲-法兰克福",
+      "type": "bastion",
+      "bastion_ocid": "ocid1.bastion.oc1.eu-frankfurt-1.amaaaaaa5nzjrqyancbnfqjdwzmvdgkabargpdhkqbg23pzzkabra3yyp5ha",
+      "bastion_host": "host.bastion.eu-frankfurt-1.oci.oraclecloud.com",
+      "oci_region": "eu-frankfurt-1",
+      "key_file": "bin/conf/keys/fra.key",
+      "ssh_user": "ubuntu",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.5",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqyc22axfkrhzq3ivigqfwllidjcrlkzb5v3yizk7s7jlfcq",
+          "deploy_role": "manager",
+          "conn_type": "bastion",
+          "auth_mode": "key",
+          "password": "",
+          "key_file": "",
+          "user": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.44",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqyczjmhb7rhjqsw6jmtlk3vggba6jzme2wbq4sspoucnvcq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "auth_mode": "key",
+          "password": "",
+          "key_file": "",
+          "user": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.59",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqycwxo3ngymtoisjchz5celvwjs74mel36rhjhjohprjgnq",
+          "deploy_role": "worker",
+          "conn_type": "bastion",
+          "auth_mode": "key",
+          "password": "",
+          "key_file": "",
+          "user": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.238",
+          "machine_ocid": "ocid1.instance.oc1.eu-frankfurt-1.antheljr5nzjrqycdu3sg225qvenf4aut27g7ubpgxn7yqo42p33yvgfeubq",
+          "deploy_role": "",
+          "conn_type": "bastion",
+          "auth_mode": "key",
+          "password": "",
+          "key_file": "",
+          "user": ""
+        }
+      ]
+    },
+    "NA": {
+      "name": "北美-圣何塞",
+      "bastion_ocid": "ocid1.bastion.oc1.us-sanjose-1.amaaaaaa5nzjrqyal5bzku2cum3mocmkbhzdiqzea7a4ouix2t7lmq64bzfa",
+      "bastion_host": "host.bastion.us-sanjose-1.oci.oraclecloud.com",
+      "oci_region": "us-sanjose-1",
+      "oci_profile": "NA",
+      "key_file": "bin/conf/keys/sjc.key",
+      "ssh_user": "ubuntu",
+      "minio": {
+        "endpoint": "http://apis-na-sjc.qamsong.com:9001",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023",
+        "bucket": "test"
+      },
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "10.0.0.252",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqyckvw7yuu37wizij4f6vbenum3yu5ppuze7dakfjhqinbq",
+          "deploy_role": "manager"
+        },
+        {
+          "role": "worker1",
+          "ip": "10.0.0.241",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqycjatt5f5xhyop6mjf5f4oqzr5oy7d6bfdtrtkmw7nirca",
+          "deploy_role": "worker"
+        },
+        {
+          "role": "worker2",
+          "ip": "10.0.0.239",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqychr6zwiacao3cur43jgt5n2kftd5vufadjjp3qsxnyzgq",
+          "deploy_role": "worker"
+        },
+        {
+          "role": "p2p",
+          "ip": "10.0.0.20",
+          "machine_ocid": "ocid1.instance.oc1.us-sanjose-1.anzwuljr5nzjrqycxla56pqv7o5qtntxleq3syhoy3x6y7f6twqcgioc5lyq",
+          "deploy_role": ""
+        }
+      ]
+    },
+    "CN": {
+      "name": "中国大陆",
+      "type": "ssh",
+      "bastion_ocid": "",
+      "bastion_host": "",
+      "oci_region": "",
+      "key_file": "",
+      "ssh_user": "",
+      "machines": [
+        {
+          "role": "manager",
+          "ip": "121.43.103.147",
+          "deploy_role": "manager",
+          "conn_type": "direct",
+          "user": "worker",
+          "auth_mode": "password",
+          "password": "mtworker",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "worker1",
+          "ip": "121.41.5.197",
+          "deploy_role": "worker",
+          "conn_type": "direct",
+          "user": "cloud",
+          "auth_mode": "password",
+          "password": "cloudmt",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "worker2",
+          "ip": "47.97.9.168",
+          "deploy_role": "worker",
+          "conn_type": "direct",
+          "user": "cloud",
+          "auth_mode": "password",
+          "password": "cloudmt",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "p2p",
+          "ip": "8.136.19.106",
+          "deploy_role": "",
+          "conn_type": "direct",
+          "user": "lsb",
+          "auth_mode": "password",
+          "password": "Lishubin521",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        },
+        {
+          "role": "预发中国",
+          "ip": "121.40.237.13",
+          "deploy_role": "",
+          "conn_type": "direct",
+          "user": "lsb",
+          "auth_mode": "password",
+          "password": "Lishubin521",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        }
+      ]
+    },
+    "HK": {
+      "name": "DNS - 香港",
+      "type": "ssh",
+      "bastion_ocid": "",
+      "bastion_host": "",
+      "oci_region": "",
+      "key_file": "",
+      "ssh_user": "",
+      "machines": [
+        {
+          "role": "中央",
+          "ip": "47.243.25.244",
+          "deploy_role": "",
+          "conn_type": "direct",
+          "user": "lishb",
+          "auth_mode": "password",
+          "password": "Lishubin521",
+          "key_file": "",
+          "sudo_password": "",
+          "machine_ocid": ""
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "id": "u_admin",
+      "login": "admin",
+      "name": "管理员",
+      "password": "admin",
+      "role_id": "admin",
+      "enabled": true,
+      "user_ocid": "",
+      "tenancy_ocid": "",
+      "fingerprint": "",
+      "key_file": ""
+    },
+    {
+      "id": "smile-oci",
+      "name": "Smile",
+      "user_ocid": "ocid1.user.oc1..aaaaaaaave5imhnlufgeowqls7p2bj4lh7masvloyn44mcakt3rmvcvyip7q",
+      "tenancy_ocid": "ocid1.tenancy.oc1..aaaaaaaao4utfvppofcn3dqkfzyted2sp53u3rrfu2zy4upejybpwuhlm4sa",
+      "fingerprint": "53:a8:d1:7f:ae:ee:cc:c2:50:c1:a8:45:8d:78:6c:53",
+      "key_file": "bin/conf/keys/Smile.pem",
+      "login": "smile",
+      "role_id": "admin",
+      "enabled": true,
+      "password": "li123456"
+    },
+    {
+      "id": "u_mtr0o9fh",
+      "name": "dev",
+      "login": "dev",
+      "role_id": "ops",
+      "enabled": true,
+      "password": "dev123456",
+      "user_ocid": "",
+      "tenancy_ocid": "",
+      "fingerprint": "",
+      "key_file": ""
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "管理员",
+      "perms": [
+        "*"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "ops",
+      "name": "运维",
+      "perms": [
+        "dashboard",
+        "bastion",
+        "upload",
+        "deploy",
+        "milestones",
+        "scripts",
+        "monitor",
+        "nodemon",
+        "monitoralerts",
+        "dkops",
+        "swarm",
+        "logs",
+        "opsmon"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "readonly",
+      "name": "只读",
+      "perms": [
+        "dashboard",
+        "opsmon",
+        "logs"
+      ],
+      "builtin": true
+    }
+  ],
+  "global": {
+    "bastion_ttl_hours": 3,
+    "ssh_timeout": 30,
+    "ssh_user": "ubuntu",
+    "ssh_port": 22,
+    "timezone": "Asia/Shanghai",
+    "cache_dir": "bin/cache",
+    "log_path": "",
+    "log_max_file_mb": 10,
+    "log_max_total_mb": 100,
+    "ops_log_retain_days": 30,
+    "ops_log_max_file_mb": 10,
+    "ops_log_max_files": 50,
+    "ops_log_max_total_mb": 100,
+    "terminal_log_enabled": true,
+    "terminal_log_retain_days": 14,
+    "terminal_log_max_file_mb": 20,
+    "terminal_log_max_files": 200,
+    "terminal_log_max_total_mb": 200,
+    "deploy_log_retain_days": 30,
+    "deploy_log_max_file_mb": 20,
+    "deploy_log_max_files": 200,
+    "deploy_log_max_total_mb": 200,
+    "bastion_keepalive": {
+      "enabled": false,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "renew_minutes": 30,
+      "check_interval_sec": 30,
+      "machine_ids": [
+        "NA:manager",
+        "AP:manager",
+        "EU:manager"
+      ],
+      "owner_user_id": ""
+    },
+    "config_backup": {
+      "enabled": false,
+      "mode": "interval",
+      "interval_min": 1440,
+      "schedule": {
+        "kind": "daily",
+        "hour": 2,
+        "minute": 0,
+        "weekday": 3,
+        "day": 1
+      },
+      "dir": "bin/conf/backups",
+      "keep_count": 30,
+      "include_prefs": true,
+      "last_run_ms": 0,
+      "last_fire": "",
+      "last_file": "",
+      "last_error": ""
+    },
+    "bastion_tunnel_keepalive_sec": 60,
+    "oci_bypass_system_proxy": true,
+    "oci_no_proxy": "*.oraclecloud.com,*.oci.oraclecloud.com,127.0.0.1,localhost",
+    "oci_http_proxy": "",
+    "oci_https_proxy": "",
+    "active_user_id": "smile-oci"
+  },
+  "ops_monitor": {
+    "oracle_balance": {
+      "enabled": false,
+      "url": "http://10.10.0.10:3333/balance",
+      "token": "jZh7JnaWRPCm2dEfyhES",
+      "alert_rules": [
+        {
+          "id": "br_mtr3dw5r",
+          "name": "可用余额小于10W",
+          "field": "availableBalance",
+          "op": "lt",
+          "threshold": 100000,
+          "enabled": true
+        }
+      ],
+      "auto": {
+        "enabled": true,
+        "mode": "interval",
+        "interval_min": 60,
+        "schedule": {
+          "kind": "daily",
+          "hour": 13,
+          "minute": 0,
+          "weekday": 3,
+          "day": 1
+        },
+        "last_fire": ""
+      },
+      "history": [
+      ]
+    },
+    "ssl": {
+      "default_alert_days": 30,
+      "alert_days": 30,
+      "auto": {
+        "enabled": true,
+        "mode": "schedule",
+        "interval_min": 360,
+        "schedule": {
+          "kind": "daily",
+          "hour": 4,
+          "minute": 0,
+          "weekday": 3,
+          "day": 1
+        },
+        "last_fire": "2026-9-8 4:0"
+      },
+      "domains": [
+        {
+          "id": "ssl_1788774648677_0",
+          "name": "生产环境",
+          "host": "apis-cn-hangzhou.qamsong.com",
+          "port": 443,
+          "alert_days": 30,
+          "enabled": true,
+          "last_check": "2026-09-08 03:53:44 UTC",
+          "expire_at": "2026-09-14 00:53:05 UTC",
+          "days_left": 5,
+          "status": "告警",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "ssl_mts118hn",
+          "name": "预发环境",
+          "host": "pre-apis-cn-hangzhou.qamsong.com",
+          "port": 443,
+          "alert_days": 30,
+          "enabled": true,
+          "last_check": "2026-09-08 03:53:44 UTC",
+          "expire_at": "2026-09-14 00:50:31 UTC",
+          "days_left": 5,
+          "status": "告警",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "ssl_mts13rm3",
+          "name": "输电线路",
+          "host": "sdxl.ainexuscore.com",
+          "port": 443,
+          "alert_days": 30,
+          "enabled": true,
+          "last_check": "2026-09-08 03:53:44 UTC",
+          "expire_at": "2026-09-12 23:59:59 UTC",
+          "days_left": 4,
+          "status": "告警",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "ssl_mts17ler",
+          "name": "视觉云",
+          "host": "www.aicloudvms.com",
+          "port": 443,
+          "alert_days": 30,
+          "enabled": true,
+          "last_check": "2026-09-08 03:53:44 UTC",
+          "expire_at": "",
+          "days_left": null,
+          "status": "告警",
+          "ok": false,
+          "error": ""
+        }
+      ]
+    }
+  },
+  "upload": {
+    "presets": [
+      {
+        "id": "deploy-default",
+        "region": "",
+        "bucket": "test",
+        "path": "/",
+        "remark": "部署目录",
+        "locked": true
+      },
+      {
+        "id": "mr4nc435pup",
+        "region": "",
+        "bucket": "cloud-app",
+        "path": "/push/google/auth",
+        "remark": "推送文件",
+        "locked": false
+      },
+      {
+        "id": "mr4ndrs02lp",
+        "region": "",
+        "bucket": "cloud-boss",
+        "path": "/QS/dev/product/IPC/AIPC",
+        "remark": "设备图标",
+        "locked": false
+      },
+      {
+        "id": "mspjyzffn2b",
+        "region": "",
+        "bucket": "cloud-boss",
+        "path": "/platform/default/resources/icon/eventMessageType",
+        "remark": "",
+        "locked": false
+      }
+    ],
+    "regions": {
+      "AP": {
+        "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+        "download_http": "http://apis-ap-sgp.qamsong.com:9001",
+        "download_https": "https://apis-ap-sgp.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023"
+      },
+      "EU": {
+        "endpoint": "http://apis-eu-fra.qamsong.com:9001",
+        "download_http": "http://apis-eu-fra.qamsong.com:9001",
+        "download_https": "https://apis-eu-fra.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023"
+      },
+      "NA": {
+        "endpoint": "http://apis-na-sjc.qamsong.com:9001",
+        "download_http": "http://apis-na-sjc.qamsong.com:9001",
+        "download_https": "https://apis-na-sjc.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023"
+      },
+      "CN": {
+        "endpoint": "http://apis-cn-hangzhou.qamsong.com:9001",
+        "download_http": "http://apis-cn-hangzhou.qamsong.com:9001",
+        "download_https": "https://apis-cn-hangzhou.qamsong.com:9003",
+        "access_key": "minio",
+        "secret_key": "mOtU@2023"
+      },
+      "HK": {
+        "endpoint": "http://www.qamsong.com:9001",
+        "download_http": "http://www.qamsong.com:9001",
+        "download_https": "https://www.qamsong.com:9003",
+        "access_key": "admin",
+        "secret_key": "mOtU@2023"
+      }
+    },
+    "download_dir": "C:\\Users\\Administrator.DESKTOP-786JAHM\\Desktop",
+    "download_ask_each": false
+  },
+  "deploy": {
+    "worker_script": "/opt/deploy/work_load_img.sh",
+    "manager_script": "/opt/deploy/manager_deploy.sh",
+    "swarm_path": "/cloud/docker/deploy",
+    "pkg_suffix": "-prod",
+    "img_suffix": "-prod",
+    "services": [
+      "cloud-boss",
+      "cloud-app",
+      "cloud-device",
+      "cloud-thirdparty",
+      "cloud-oauth2",
+      "cloud-job",
+      "cloud-gateway"
+    ],
+    "service_configs": {},
+    "cmd_timeout": 600,
+    "elevate": "root",
+    "sudo_password": ""
+  },
+  "theme": {
+    "preset": "paper",
+    "accent": ""
+  },
+  "terminal": {
+    "use_sudo": true,
+    "commands": {
+      "常用操作": [
+        {
+          "label": "切换 root",
+          "cmd": "sudo su"
+        },
+        {
+          "label": "app日志目录",
+          "cmd": "cd /var/lib/docker/volumes/qc_logs/_data/cloud-app/"
+        }
+      ],
+      "Swarm": [
+        {
+          "label": "cloud-app 日志",
+          "cmd": "sudo docker service logs -f --tail 100 qc_cloud-app"
+        },
+        {
+          "label": "cloud-device 日志",
+          "cmd": "sudo docker service logs -f --tail 100 qc_cloud-device"
+        },
+        {
+          "label": "cloud-boss 日志",
+          "cmd": "sudo docker service logs -f --tail 100 qc_cloud-boss"
+        },
+        {
+          "label": "服务列表",
+          "cmd": "sudo docker service ls"
+        }
+      ],
+      "Docker": [
+        {
+          "label": "服务列表",
+          "cmd": "sudo docker ps -a"
+        },
+        {
+          "label": "docker images — 本地镜像列表",
+          "cmd": "sudo docker images"
+        },
+        {
+          "label": "docker inspect ${container} — 容器详情",
+          "cmd": "sudo docker inspect ${container}",
+          "defaults": {
+            "container": "qc_cloud-app"
+          }
+        }
+      ],
+      "资源状态": [
+        {
+          "label": "df -h — 磁盘使用",
+          "cmd": "df -h"
+        },
+        {
+          "label": "df -ih — inode占用排查",
+          "cmd": "df -ih"
+        },
+        {
+          "label": "free -h — 内存状态",
+          "cmd": "free -h"
+        },
+        {
+          "label": "top — CPU进程",
+          "cmd": "top -bn1 | head -25"
+        },
+        {
+          "label": "uptime — 系统负载",
+          "cmd": "uptime"
+        }
+      ]
+    },
+    "quick_send": false,
+    "ssh_hosts": [
+      {
+        "id": "mrkc2262w37",
+        "name": "开发",
+        "host": "10.10.0.10",
+        "port": 22,
+        "user": "lishb",
+        "folder": "开发环境",
+        "auth_mode": "password",
+        "key_file": "",
+        "password": "Lishubin521",
+        "sudo_password": ""
+      }
+    ],
+    "console_theme": {
+      "fontFamily": "'Cascadia Code','JetBrains Mono',Consolas,monospace",
+      "fontSize": 13,
+      "lineHeight": 1.35,
+      "fontWeight": "normal",
+      "cursorBlink": true,
+      "background": "#faf8f5",
+      "foreground": "#2c2825",
+      "cursor": "#b45309",
+      "selectionBackground": "rgba(47,129,247,.35)",
+      "promptColor": "#15803d",
+      "userColor": "#0369a1"
+    },
+    "shortcuts": {
+      "copy": "Ctrl+Shift+C",
+      "paste": "Ctrl+Shift+V",
+      "find": "Ctrl+Shift+X"
+    },
+    "ssh_folders": [
+      "开发环境"
+    ],
+    "fs_locations": [],
+    "preset_height": 273
+  }
+}

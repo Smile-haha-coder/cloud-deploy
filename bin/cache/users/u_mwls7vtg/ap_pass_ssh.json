@@ -1,0 +1,13 @@
+{
+  "region": "AP",
+  "role": "pass",
+  "ip": "10.0.0.125",
+  "ssh_command": "ssh -i <privateKey> -o ProxyCommand=\"ssh -i <privateKey> -W %h:%p -p 22 ocid1.bastionsession.oc1.ap-singapore-1.amaaaaaa5nzjrqyak4brdwgcv6i4hmq6uscwxu5xlftgznrayqz5kfvmjwlq@host.bastion.ap-singapore-1.oci.oraclecloud.com\" -p 22 ubuntu@10.0.0.125",
+  "session_ocid": "ocid1.bastionsession.oc1.ap-singapore-1.amaaaaaa5nzjrqyak4brdwgcv6i4hmq6uscwxu5xlftgznrayqz5kfvmjwlq",
+  "bastion_host": "host.bastion.ap-singapore-1.oci.oraclecloud.com",
+  "key_file": "bin/conf/keys/sgp.key",
+  "ssh_user": "ubuntu",
+  "create_time": "2026-12-01 14:49:35",
+  "expire_time": "2026-12-01 17:49:35",
+  "ttl_hours": 3
+}

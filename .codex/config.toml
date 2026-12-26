@@ -1,0 +1,7 @@
+# CloudDeploy 主 Agent
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+
+[agents]
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "xhigh"

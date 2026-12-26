@@ -1,0 +1,222 @@
+[
+  {
+    "id": "mtkzfph8erv",
+    "time": "2026-09-03T03:45:40.800Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "size": 134758000,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/cloud-dns-pre_1.0-SNAPSHOT.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-03T03:45:40.800Z",
+        "done_time": "2026-09-03T03:46:34.346Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtjtdyys5ae",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://www.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.819Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtjtdyysok2",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "CN",
+    "region": "CN",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-cn-hangzhou.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-cn-hangzhou.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.566Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtjtdyys6w1",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "NA",
+    "region": "NA",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-na-sjc.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-na-sjc.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:42.477Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtjtdyyscvx",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "EU",
+    "region": "EU",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-eu-fra.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-eu-fra.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:37.918Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtjtdyysxb9",
+    "time": "2026-09-02T08:08:35.913Z",
+    "rgn": "AP",
+    "region": "AP",
+    "bkt": "cloud-boss",
+    "path": "/QS/dev/product/IPC/AIPC",
+    "endpoint": "http://apis-ap-sgp.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "tongxing.png",
+        "size": 7736,
+        "url": "http://apis-ap-sgp.qamsong.com:9001/cloud-boss/QS/dev/product/IPC/AIPC/tongxing.png",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-09-02T08:08:35.913Z",
+        "done_time": "2026-09-02T08:08:36.851Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mtgq4y3v3kj",
+    "time": "2026-08-31T04:14:17.518Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-device-prod_2.7.8_release.tar.gz",
+        "size": 188888170,
+        "url": "http://www.qamsong.com:9001/test/cloud-device-prod_2.7.8_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-31T04:14:17.518Z",
+        "done_time": "2026-08-31T04:15:02.510Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mte8dhifnvr",
+    "time": "2026-08-29T10:21:30.475Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "manager_deploy.sh",
+        "size": 3030,
+        "url": "http://www.qamsong.com:9001/test/manager_deploy.sh",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T10:21:30.475Z",
+        "done_time": "2026-08-29T10:21:30.668Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mte7tq2vtyu",
+    "time": "2026-08-29T10:06:08.461Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.3.1_release.tar.gz",
+        "size": 189038107,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.3.1_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T10:06:08.461Z",
+        "done_time": "2026-08-29T10:06:52.936Z",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "mte12bfig4o",
+    "time": "2026-08-29T06:56:52.069Z",
+    "rgn": "HK",
+    "region": "HK",
+    "bkt": "test",
+    "path": "/",
+    "endpoint": "http://www.qamsong.com:9001",
+    "kind": "deploy",
+    "files": [
+      {
+        "name": "cloud-app-prod_3.3.0_release.tar.gz",
+        "size": 189036869,
+        "url": "http://www.qamsong.com:9001/test/cloud-app-prod_3.3.0_release.tar.gz",
+        "ok": true,
+        "error": "",
+        "submit_time": "2026-08-29T06:56:52.069Z",
+        "done_time": "2026-08-29T06:57:36.963Z",
+        "status": "done"
+      }
+    ]
+  }
+]
