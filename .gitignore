@@ -29,3 +29,4 @@ bin/conf/users/**/keys/
 
 # Local Python path (copy .python-path.example -> .python-path)
 .python-path
+bin/conf/backups/
