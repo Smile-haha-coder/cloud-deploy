@@ -1,0 +1,107 @@
+/* The saved values on :root override these defaults before the first paint. */
+:root {
+  --cd-card-gap:16px;
+  --cd-card-radius:10px;
+  --cd-inner-radius:min(10px,calc(var(--cd-card-radius) * .6));
+  --cd-card-inset:clamp(12px,var(--cd-card-gap),20px);
+}
+/* Retain the native scroll containers, sticky headers and terminal viewport. */
+:is(#ws-sidebar,.main), :is(#ws-sidebar,.main) * {
+  scrollbar-width:none !important;
+  scrollbar-gutter:auto !important;
+}
+:is(#ws-sidebar,.main)::-webkit-scrollbar,
+:is(#ws-sidebar,.main) *::-webkit-scrollbar { display:none !important; width:0; height:0; }
+.main .ws-page-tabs-scroll { min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; }
+.main #ws-page-tabs { width:max-content; min-width:100%; flex-wrap:nowrap; }
+.main #ws-page-tabs .ws-page-tab { flex:0 0 auto; border-radius:var(--cd-inner-radius); }
+.main .content {
+  --ws-columns:repeat(12,minmax(0,1fr));
+  --ws-gutter:var(--cd-card-gap);
+  min-width:0;
+}
+html body .main .content .page :is(.card,.ds-kpi,.ds-panel,.ws-task,.ws-metric,.um-stat,
+  .alert-overview-panel,.loki-filter-section,.loki-local-search,.business-log-window,.cfg-collection-card) {
+  min-width:0;
+  border-radius:var(--cd-card-radius) !important;
+}
+html body .main .content .page .card .card {
+  border:0;
+  border-top:1px solid var(--bd2);
+  border-radius:0 !important;
+  box-shadow:none;
+  background:transparent;
+}
+.main .content .page :is(.card-hd,.ws-page-intro,.sh,.ds-panel-hd,.mgmt-toolbar) {
+  min-width:0; flex-wrap:wrap; height:auto;
+}
+.main .content .page :is(.card-hd,.ws-page-intro,.sh,.ds-panel-hd,.mgmt-toolbar) > * {
+  min-width:0; max-width:100%;
+}
+.main .content .page .card > .card-hd:first-child {
+  border-start-start-radius:inherit;
+  border-start-end-radius:inherit;
+}
+.main .content .page .card > .card-bd { min-width:0; }
+.main .content .page :is(.ds-wrap,.ds-kpis,.ws-task-grid,.ws-script-kpis,.um-stats,
+  .alert-overview-columns,.alert-overview-metrics,.alert-overview-aside,.loki-filter-grid,
+  .cfg-theme-board,.mt-xfer-config-grid,.at-grid,.at-work,.theme-custom-stack) {
+  gap:var(--cd-card-gap) !important;
+}
+.main .content .page :is(.ws-task-grid,.ws-script-kpis,.um-stats,.cfg-theme-board,
+  .alert-overview-columns,.loki-filter-grid,.at-grid)>* { min-width:0; }
+.main .content #page-dashboard .ds-wrap { max-width:none; }
+.main .content #page-dashboard .ds-kpis,
+.main .content #page-dashboard .ds-kpis:has(#ds-node-kpi[hidden]) {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+}
+.main .content #page-dashboard .ds-kpis > .ds-kpi,
+.main .content #page-dashboard .ds-kpis:has(#ds-node-kpi[hidden]) > .ds-kpi {
+  grid-column:auto; height:auto; padding:var(--cd-card-inset) !important;
+}
+.main .content #page-dashboard :is(.ds-kpi-s,.ds-hero-tt) { overflow-wrap:anywhere; }
+.main .content #page-dashboard .ds-quick { flex-wrap:wrap; }
+.main .content #page-scripts .ws-script-kpis { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.main .content #page-scripts .ws-script-kpis>* { grid-column:auto; border-radius:var(--cd-card-radius); }
+.main .content #page-scripts>.ws-script-workspace { gap:var(--cd-card-gap) !important; }
+.main .content #page-api-test :is(.at-toolbar,section,aside,.at-empty,dialog) { border-radius:var(--cd-card-radius); }
+.main .content :is(#page-logs,#page-notify,#page-opsmon,#page-users,#page-external-api,#page-config)
+  :is(.card,.cfg-sec,.alert-overview-panel,.opsmon-pane,.um-list-pane) + .card { margin-top:var(--cd-card-gap); }
+.main .content :is(#page-logs,#page-opsmon,#page-notify,#page-config,#page-external-api)
+  :is(.card,.cfg-sec).mb12 { margin-bottom:var(--cd-card-gap) !important; }
+.main .content :is(#page-logs,#page-opsmon,#page-notify,#page-config,#page-external-api)
+  :is(.card,.cfg-sec).mb12 + .card { margin-top:0; }
+.main .content #page-config :is(.tc,.cfg-narrow) > :is(.g2,.g3) { gap:var(--cd-card-gap); }
+.main .content #page-config #tc-theme.active {
+  display:flex; flex-direction:column; min-width:0; overflow:auto;
+  gap:var(--cd-card-gap); padding-bottom:var(--cd-card-inset);
+}
+.main .content #page-config #tc-theme.active > * { flex:none; margin-block:0 !important; min-width:0; }
+.main .content #page-config #tc-theme .cfg-theme-board {
+  grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; align-items:start;
+}
+.main .content #page-config #tc-theme .cfg-theme-board>.card { height:auto; max-height:none; }
+.main .content #page-config #tc-theme #theme-presets { height:auto; max-height:none; }
+.main .content #page-config #tc-theme :is(.theme-pick-row,.theme-live-preview,.theme-font-preview,.theme-color-row) {
+  border-radius:var(--cd-inner-radius);
+}
+.main .content #page-config #tc-theme .card-bd:has(>.theme-layout-presets) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;
+}
+#page-config #tc-theme .theme-layout-presets { margin:0; }
+#page-config #tc-theme .theme-layout-controls { flex:1 1 400px; min-width:0; }
+@media(max-width:1050px) {
+  .main .content #page-config #tc-theme .cfg-theme-board { grid-template-columns:minmax(0,1fr); }
+  .main .content #page-scripts .ws-script-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+  .main .content #page-dashboard .ds-kpis,
+  .main .content #page-dashboard .ds-kpis:has(#ds-node-kpi[hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main .content #page-dashboard .ds-kpis > .ds-kpi:last-child:not([hidden]) { grid-column:1/-1; }
+  .main .content #page-dashboard .ds-kpis > .ds-kpi { padding:10px !important; }
+  .main .content #page-users .um-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main .content #page-scheduler .ws-task-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:none; overflow:auto; }
+}
+
+#auth-gate .auth-shell { border-radius:var(--cd-card-radius); }
+#auth-gate .auth-visual { border-radius:var(--cd-inner-radius); }

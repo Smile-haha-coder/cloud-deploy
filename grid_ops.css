@@ -1,0 +1,77 @@
+/* Shared spacing for monitoring pages. Keep data tables and chart segments contiguous. */
+:is(#page-nodeboard,#page-monitoralerts,#page-nodemon,#page-dkops,#page-swarm) {
+  --ops-gap:var(--cd-card-gap,16px);
+  --ops-radius:var(--cd-card-radius,10px);
+  --ops-inner:var(--cd-inner-radius,6px);
+  min-width:0;
+}
+#page-nodeboard.active, #page-monitoralerts.active { gap:var(--ops-gap); }
+#page-nodeboard :is(.nb-summary,.nb-grid,.nb-grid.nb-list-mode) { gap:var(--ops-gap); }
+#page-nodeboard :is(.nb-summary>div,.nb-node,.nb-empty,.nb-region-list) { border-radius:var(--ops-radius); min-width:0; }
+#page-nodeboard .nb-node .nb-metric { border-radius:var(--ops-inner); min-width:0; }
+#page-nodeboard .nb-metrics { gap:clamp(4px,calc(var(--ops-gap) / 2),12px); }
+#page-nodeboard .nb-grid:not(.nb-list-mode) {
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+}
+#page-nodeboard .nb-grid.nb-list-mode { grid-template-columns:minmax(0,1fr); }
+#page-nodeboard .nb-list-row { min-width:0; }
+/* Alert history uses two physical columns so gaps only occur between cards. */
+#page-monitoralerts.ac-scope #ma-panel-history.on {
+  grid-template-columns:minmax(165px, 1fr) minmax(0, 5fr);
+  grid-template-rows:minmax(0,1fr);
+  gap:var(--ops-gap);
+}
+#page-monitoralerts #ma-panel-history .ac-rail,
+#page-monitoralerts #ma-panel-history .ac-list { grid-column:auto; margin:0; min-width:0; }
+#page-monitoralerts .ma-panel.on:is(#ma-panel-windows,#ma-panel-policies,#ma-panel-rules) { gap:var(--ops-gap); }
+#page-monitoralerts .ma-panel > .card,
+#page-monitoralerts .ac-rail,
+#page-monitoralerts .ac-rule-stat,
+#page-monitoralerts .acd-hero,
+#page-monitoralerts .acd-block,
+#page-monitoralerts .acd-area,
+#page-monitoralerts .acd-tabs { border-radius:var(--ops-radius); min-width:0; }
+#page-monitoralerts #ma-panel-rules .ac-rule-stats { gap:var(--ops-gap); }
+#page-monitoralerts :is(.acd-detail,.acd-machines,.acd-area,.acd-diagnosis,.acd-stack) { gap:var(--ops-gap); }
+#page-monitoralerts .acd-grid { grid-template-columns:minmax(0,1fr); gap:var(--ops-gap); }
+#page-monitoralerts .acd-detail .acd-machine { border-radius:var(--ops-inner); }
+#page-monitoralerts .acd-containers { gap:var(--ops-gap); }
+#page-monitoralerts .acd-containers article { border-radius:var(--ops-inner); }
+@container ac-panel (max-width:860px) {
+  #page-monitoralerts.ac-scope #ma-panel-history.on {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+  }
+  #page-monitoralerts #ma-panel-history :is(.ac-rail,.ac-list) { grid-column:1/-1; }
+}
+@container ac-panel (max-width:560px) {
+  #page-monitoralerts #ma-panel-rules .ac-rule-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Resource strips retain a single border and dividers within the strip. */
+:is(#page-nodemon,#page-dkops) .nm-spec-row {
+  column-gap:var(--ops-gap);
+  row-gap:clamp(4px,calc(var(--ops-gap) / 2),12px);
+}
+#page-nodemon .nm-body, #page-dkops .dkc-row { gap:var(--ops-gap); }
+#page-nodemon .mon-rt-sec + .mon-rt-sec,
+#page-nodemon .nm-disk-details { margin-top:var(--ops-gap); }
+#page-nodemon .mon-rt-grid { gap:0; }
+#page-nodemon .mon-rt-sec,
+#page-nodemon .nm-inst,
+#page-dkops .nm-inst,
+#page-dkops .dkc-pane,
+#page-swarm .sw-topo-card { border-radius:var(--ops-radius); }
+#page-nodemon .mon-rt-grid,
+#page-swarm .sw-topo-tier { border-radius:var(--ops-inner); }
+#page-dkops .dkc-pane-inner, #page-nodemon .nm-main,
+#page-swarm .sw-body, #page-swarm .sw-panel-bd { min-width:0; }
+#page-swarm .sw-wrap .sw-body { gap:var(--ops-gap); }
+#page-swarm .sw-topo-tier + .sw-topo-tier { margin-top:var(--ops-gap); }
+
+/* The clear theme defines its own card radii. Respect the selected layout there too. */
+html[data-ui-family] #page-nodeboard .nb-node { border-radius:var(--ops-radius); }
+html[data-ui-family] #page-nodeboard .nb-metric { border-radius:var(--ops-inner); }
+html[data-ui-family] #page-nodemon .mon-rt-grid { border-radius:var(--ops-inner); }
+html[data-ui-family] #page-swarm .sw-topo-card { border-radius:var(--ops-radius); }
+html[data-ui-family] #page-swarm .sw-topo-tier,
+html[data-ui-family] #page-swarm .sw-topo-tier[data-tier] { border-radius:var(--ops-inner); }
