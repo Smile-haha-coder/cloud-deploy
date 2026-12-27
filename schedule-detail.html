@@ -18,12 +18,22 @@ button,select,input{font:inherit;color:inherit;min-width:0}button,select{cursor:
 }
 @media(max-width:365px){.drawer .tabs{gap:8px}.task{padding-inline:9px;gap:6px}.task .actions{gap:3px}.actions button{padding-inline:4px}}
 @media(max-width:600px){.chart{height:132px}.chart text{font-size:16px}}
+ .detail-title{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:10px 18px 8px 21px}
+.detail-title h2{font-size:17px}.detail-title .close{line-height:1.3}
+.drawer .head{display:grid;grid-template-columns:minmax(280px,1.05fr) minmax(0,2fr);gap:14px;padding:14px 18px;margin:0 18px;background:#f0f5fc;border:1px solid #e0e9f5;border-radius:11px}
+.drawer{background:white}.content{background:#eff4fa}.drawer .bar{padding:0 21px;margin-top:4px}
+.head .specs{max-width:none;grid-template-columns:1fr 1fr 1.1fr 1.35fr;grid-row:auto;grid-column:auto}
+.head .specs div{padding-left:clamp(10px,1.55vw,24px);gap:3px;white-space:nowrap;border-color:#d5e1f1}
+.head .specs b{font-weight:650}.head .device{background:#dfeafb;width:40px;height:40px}
+.node small{margin:0 0 3px}.identity-line{display:flex;align-items:baseline;gap:10px}.identity-line b{font-size:16px}.identity-line code{font:13px Consolas,monospace;color:#345474}
+@media(max-width:910px){.drawer .head{grid-template-columns:1fr;gap:12px}.head .specs div:first-child{padding-left:0;border:0}.head .node{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.node small{margin:0}.head .device{display:none}.head .specs{border-top:1px solid #dce5f2;padding-top:10px}}
+@media(max-width:550px){.detail-title{padding:8px 10px 6px 13px}.drawer .head{margin:0 10px;padding:11px 12px;gap:9px}.head .node{gap:5px 12px}.identity-line b{font-size:14px}.identity-line code{font-size:12px}.head .specs{grid-template-columns:1fr 1.2fr;gap:9px 0}.head .specs div{gap:1px;padding-left:14px}.head .specs div:nth-child(odd){padding-left:0;border:0}.head .specs div small{font-size:11px}.head .specs div b{font-size:13px}.drawer .bar{padding:0 12px;margin-top:0}}
 </style></head><body><div class="shell"><aside><div class="brand"><span data-icon="cloud"></span><b>CloudDeploy</b></div><div class="cap">基础设施</div><button data-go="servers"></button><button data-go="detail"></button><div class="cap">交付与自动化</div><button data-go="tasks"></button><button data-go="history"></button><small style="margin-top:auto;padding:10px">交互原型 · 模拟数据</small></aside><main><div class="row"><span class="crumb">CloudDeploy　 /　 云运维工作台</span><div class="mobile"><button data-go="tasks"></button><button data-go="detail"></button></div><small>模拟数据</small></div><div id="body" style="display:contents"></div></main></div>
-<div class="shade" hidden><div class="drawer" role="dialog" aria-modal="true" aria-label="机器详情"><div class="head"></div><div class="bar"><div class="tabs" id="views"></div><div class="tools" id="options"></div></div><div class="content"></div></div></div><dialog></dialog><script>
+<div class="shade" hidden><div class="drawer" role="dialog" aria-modal="true" aria-label="机器详情"><header class="detail-title"><h2 id="detail-name">节点详情</h2><button class="close" aria-label="关闭" data-go="servers">×</button></header><div class="head"></div><div class="bar"><div class="tabs" id="views"></div><div class="tools" id="options"></div></div><div class="content"></div></div></div><dialog></dialog><script>
 const $=s=>document.querySelector(s),icons={"server": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h.01m0 11h.01m4-11h6m-6 11h6\"/>", "cloud": "<path d=\"M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 10a4 4 0 0 1-1 8z\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2\"/>", "key": "<circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m11.5 11.5 9 9m-5-5 3-3m-6 0 3-3\"/>", "terminal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 9 3 3-3 3m6 0h4\"/>", "folder": "<path d=\"M3 8V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z\"/><path d=\"M3 9h18\"/>", "network": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"2\" y=\"16\" width=\"7\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"16\" width=\"7\" height=\"6\" rx=\"1.5\"/><path d=\"M12 8v4m-7 4v-4h14v4\"/>", "shield": "<path d=\"m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6zm-4 10 3 3 5-6\"/>", "refresh": "<path d=\"M20 7v5h-5M4 17v-5h5\"/><path d=\"M6.1 6.1A8 8 0 0 1 20 12M4 12a8 8 0 0 0 13.9 5.9\"/>", "coins": "<circle cx=\"9\" cy=\"9\" r=\"6\"/><path d=\"M15 8a6 6 0 1 1-7 7m1-9v6m-2-4h4m-4 2h4\"/>", "folderCheck": "<path d=\"M3 8V5h6l2 2h10v13H3zM8 14l3 3 5-6\"/>"};
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.server)+'</svg>';
 const pages={tasks:['定时任务','calendar'],history:['执行记录','clock'],servers:['服务器管理','server'],detail:['机器详情','activity']};
-document.querySelectorAll('[data-go]').forEach(b=>{let [name,k]=pages[b.dataset.go];b.innerHTML=icon(k)+name});$('[data-icon]').innerHTML=icon('cloud');
+document.querySelectorAll('aside [data-go],.mobile [data-go]').forEach(b=>{let [name,k]=pages[b.dataset.go];b.innerHTML=icon(k)+name});$('[data-icon]').innerHTML=icon('cloud');
 const jobs=[
 ['堡垒机自动续期','key','当前用户','每 5 分钟','执行中','14:20:00','续期中 · 3 / 5','14:25:00','运行中'],
 ['监控告警','activity','共享任务','每 10 秒','已启用','14:19:58','已检查 20 台机器','14:20:08','成功'],
@@ -51,15 +61,15 @@ $('.scroll').innerHTML='<div class="task header">'+cols.map(c=>'<div>'+c+'</div>
 $('.foot').innerHTML='<span>共 '+r.length+(hist?' 条记录':' 项任务')+'</span><button class="link" data-go="'+(hist?'tasks':'history')+'">'+(hist?'返回计划':'查看执行记录')+' →</button>';
 }
 let idx=0;
-const names=['manager','worker1','worker2','pass','proxy','pre'],views=['节点详情','Docker 运维','Swarm 集群','SSH 终端'],ip=i=>'10.0.1.'+(10+i);
+const names=['manager','worker1','worker2','pass','proxy','pre'],views=['节点详情','Docker 运维','Swarm 集群','SSH 终端'],ip=i=>i?'10.0.1.'+(10+i):'192.0.2.147';
 const meters=(v,c)=>'<div class="meter"><i style="--ink:'+c+';width:'+v+'%"></i></div>';
 function servers(){
-main.innerHTML='<div class="row"><h1>服务器管理</h1>'+refresh+'</div><h2>亚太新加坡　<small>6 台机器</small></h2><div class="scroll"><div class="servers">'+names.map((n,i)=>'<div class="server"><div class="row"><div class="label"><i>'+icon('server')+'</i><div><b>'+n+'</b><small>'+ip(i)+' · 堡垒机</small></div><span class="ring">1:4'+i+'</span></div><small>'+(42+i)+' ms</small></div><div class="row"><div class="meters">'+['CPU','内存','磁盘'].map((k,j)=>k+' '+([24,58,44][j]+i)+'%'+meters([24,58,44][j]+i,['#478bd4','#2f9f89','#9272d6'][j])).join('')+'</div><div class="actions">'+['activity','folder','network','terminal'].map((k,j)=>j===2&&i!==0&&i!==3?'':'<button data-open="'+i+'" data-v="'+j+'" title="'+views[j]+'">'+icon(k)+'</button>').join('')+'</div></div></div>').join('')+'</div></div>'
+main.innerHTML='<div class="row"><h1>服务器管理</h1>'+refresh+'</div><h2>CN · 中国大陆　<small>6 台机器</small></h2><div class="scroll"><div class="servers">'+names.map((n,i)=>'<div class="server"><div class="row"><div class="label"><i>'+icon('server')+'</i><div><b>'+n+'</b><small>'+ip(i)+' · 堡垒机</small></div><span class="ring">1:4'+i+'</span></div><small>'+(42+i)+' ms</small></div><div class="row"><div class="meters">'+['CPU','内存','磁盘'].map((k,j)=>k+' '+([24,58,44][j]+i)+'%'+meters([24,58,44][j]+i,['#478bd4','#2f9f89','#9272d6'][j])).join('')+'</div><div class="actions">'+['activity','folder','network','terminal'].map((k,j)=>j===2&&i!==0&&i!==3?'':'<button data-open="'+i+'" data-v="'+j+'" title="'+views[j]+'">'+icon(k)+'</button>').join('')+'</div></div></div>').join('')+'</div></div>'
 }
 const shade=$('.shade');
 function openDetail(i,v){
 idx=i;shade.hidden=false;
-$('.head').innerHTML='<div class="pair"><span class="device">'+icon('server')+'</span><div class="node"><b>'+names[i]+'</b> <em>'+(i===0?'M':i===3?'SW':'W')+'</em><small>亚太新加坡 · '+ip(i)+'</small></div></div><div class="specs">'+['总内存','CPU 核数','磁盘总量','服务器时区'].map((x,j)=>'<div><small>'+x+'</small><b>'+['16 GB','8 核','128 GB','UTC+8'][j]+'</b></div>').join('')+'</div><button class="close" aria-label="关闭" data-go="servers">×</button>';
+$('.head').innerHTML='<div class="pair"><span class="device">'+icon('server')+'</span><div class="node"><small>CN · 中国大陆</small><div class="identity-line"><b>'+names[i]+'</b><code>'+ip(i)+'</code></div></div></div><div class="specs">'+['总内存','CPU 核数','磁盘总量','服务器时区'].map((x,j)=>'<div><small>'+x+'</small><b>'+['15.4 GB','4 核','492.0 GB','Asia/Shanghai'][j]+'</b></div>').join('')+'</div>'; 
 $('#views').innerHTML=views.map((t,j)=>j===2&&i!==0&&i!==3?'':'<button data-v="'+j+'">'+t+'</button>').join('');
 view(v)
 }
@@ -69,17 +79,18 @@ const lines=[[24,22,31,27,39,33,35,22,23,24,32,41,53,30,26,24,22,28,24],[49,50,5
 return '<svg class="chart" viewBox="0 0 760 160" preserveAspectRatio="none">'+[0,25,50,75,100].map(x=>'<text x="0" y="'+(136-x*1.25)+'" fill="#7990aa" font-size="12">'+x+'%</text><path d="M34 '+(132-x*1.25)+'H750" stroke="#dce6ee"/>').join('')+lines.map((v,j)=>'<polyline fill="none" stroke="'+['#4389db','#29a289','#9674ca'][j]+'" stroke-width="2.2" points="'+v.map((y,x)=>(34+x*39.7)+','+(132-y*1.25)).join(' ')+'"/>').join('')+['14:05','14:10','14:15','14:20'].map((t,j)=>'<text x="'+(34+228*j)+'" y="155" fill="#627791" font-size="12">'+t+'</text>').join('')+'</svg>'
 }
 function view(v){
+$('#detail-name').textContent=views[v];
 document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));
 $('#options').innerHTML=v===3?'<span class="muted">SSH · 模拟终端</span>':'<span class="muted">Redis 实时</span><select aria-label="刷新间隔"><option>每 5 秒</option><option>每 10 秒</option><option>仅手动</option></select>'+refresh;
 const content=$('.content');
 const panel=(t,b,x='')=>'<div class="panel"><div class="row"><h2>'+t+'</h2><small>'+x+'</small></div>'+b+'</div>';
 const metric=([k,n,t,v,c])=>'<div class="metric"><small>'+k+'</small><b>'+n+'</b>'+meters(v,c)+'<small>'+t+'</small></div>';
-content.innerHTML=v===0?panel('实时状态','<div class="metrics">'+[['CPU','24%','负载 0.64',24,'#4389db'],['内存','58%','9.28 / 16 GB',58,'#29a289'],['磁盘','44%','56.32 / 128 GB',44,'#9674ca'],['网络','12.6 Mb/s','↑ 3.2　↓ 9.4 Mb/s',13,'#dc9c42']].map(metric).join('')+'</div>','运行 18 天 7 小时 · 14:20:00')+panel('资源趋势',chart(),'<span style="color:#4389db">● CPU</span>　<span style="color:#19866e">● 内存</span>　<span style="color:#9674ca">● 磁盘</span>　近 15 分钟')+panel('进程排查',mini([['进程 / PID','关联容器','CPU','内存'],['java · 6341','cloud-app','12.8%','2.2 GB'],['mysqld · 5321','cloud-db','5.4%','1.8 GB'],['dockerd · 925','—','2.1%','114 MB']])):v===1?panel('Docker 容器',mini([['容器','状态','CPU','内存'],['cloud-app',chip('运行中'),'12.8%','2.2 GB'],['cloud-db',chip('运行中'),'5.4%','1.8 GB'],['nginx',chip('运行中'),'0.7%','87 MB']]),'3 / 3 运行中'):v===2?panel('集群状态',mini([['节点','角色','状态','地址'],...names.slice(0,3).map((n,i)=>[n,i?'Worker':'Manager',chip('运行中'),ip(i)])]),'3 台节点 · 8 个服务'):'<pre class="console">ops@'+names[idx]+' ~ $ uptime\n 14:20:00 up 18 days, 7:10, 1 user\nops@'+names[idx]+' ~ $ ▌</pre>';
+content.innerHTML=v===0?panel('实时状态','<div class="metrics">'+[['CPU','24%','负载 0.64',24,'#4389db'],['内存','58%','8.93 / 15.4 GB',58,'#29a289'],['磁盘','44%','216.48 / 492 GB',44,'#9674ca'],['网络','12.6 Mb/s','↑ 3.2　↓ 9.4 Mb/s',13,'#dc9c42']].map(metric).join('')+'</div>','运行 18 天 7 小时 · 14:20:00')+panel('资源趋势',chart(),'<span style="color:#4389db">● CPU</span>　<span style="color:#19866e">● 内存</span>　<span style="color:#9674ca">● 磁盘</span>　近 15 分钟')+panel('进程排查',mini([['进程 / PID','关联容器','CPU','内存'],['java · 6341','cloud-app','12.8%','2.2 GB'],['mysqld · 5321','cloud-db','5.4%','1.8 GB'],['dockerd · 925','—','2.1%','114 MB']])):v===1?panel('Docker 容器',mini([['容器','状态','CPU','内存'],['cloud-app',chip('运行中'),'12.8%','2.2 GB'],['cloud-db',chip('运行中'),'5.4%','1.8 GB'],['nginx',chip('运行中'),'0.7%','87 MB']]),'3 / 3 运行中'):v===2?panel('集群状态',mini([['节点','角色','状态','地址'],...names.slice(0,3).map((n,i)=>[n,i?'Worker':'Manager',chip('运行中'),ip(i)])]),'3 台节点 · 8 个服务'):'<pre class="console">ops@'+names[idx]+' ~ $ uptime\n 14:20:00 up 18 days, 7:10, 1 user\nops@'+names[idx]+' ~ $ ▌</pre>';
 content.scrollTop=0
 }
 function route(){
-const page=location.hash.slice(1)||'tasks';
-document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===page));
+const page=location.hash.slice(1)||'detail';
+document.querySelectorAll('aside [data-go],.mobile [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===page));
 shade.hidden=true;
 if(page==='servers'||page==='detail'){servers();if(page==='detail')openDetail(0,0)}else tasks(page==='history')
 }
