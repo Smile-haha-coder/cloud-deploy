@@ -28,3 +28,7 @@
 
 #page-swarm.active.sf-detail-open{display:flex;flex-direction:column;height:calc(100vh - var(--tb-h,52px) - 28px);min-height:0}
 #page-swarm.sf-detail-open > .sw-wrap{height:auto;max-height:none;flex:1;min-height:0}
+
+#page-swarm.sf-drawer-open > .sf-detail-bar{display:none!important}
+#page-swarm.active.sf-drawer-open.sf-detail-open{height:100%;max-height:100%;min-height:0;overflow:hidden}
+#page-swarm.sf-drawer-open #sw-targets{display:none!important}

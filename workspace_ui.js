@@ -72,7 +72,7 @@ function workspaceIcon(name,extra=''){
   return `<svg class="ws-icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${WORKSPACE_ICONS[name]||WORKSPACE_ICONS.circle}</svg>`;
 }
 const WORKSPACE_CATEGORIES={
- resources:{label:'基础设施',pages:['servers','swarm','monitor','bastion']},
+ resources:{label:'基础设施',pages:['bastion','monitor','servers','swarm']},
  operations:{label:'监控与告警',pages:['nodeboard','monitoralerts','opsmon']},
  automation:{label:'交付与自动化',pages:['deploy','upload','scripts','scheduler']},
  system:{label:'系统管理',pages:['users','logs','external-api','config']}

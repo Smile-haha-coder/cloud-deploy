@@ -480,12 +480,12 @@ if(location.hash==='#alert-usage'){
 }
 
 // Inventory preview
-if(['#servers','#swarm','#scripts'].includes(location.hash)){
+if(['#servers','#swarm','#scripts','#visibility'].includes(location.hash)){
  const dest=location.hash.slice(1);
  window.addEventListener('load',()=>{
    let n=0;
    function visit(){
-     if(typeof nav==='function' && typeof getActiveUserId==='function' && getActiveUserId() && !document.body.classList.contains('app-booting'))nav(dest);
+     if(typeof nav==='function' && typeof getActiveUserId==='function' && getActiveUserId() && !document.body.classList.contains('app-booting')){if(dest==='visibility'){nav('config','visibility');cfgTab('visibility')}else nav(dest);}
      else if(++n<100)setTimeout(visit,100);
    }
    setTimeout(visit,450);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="app-booting">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=7029480f07df"></script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=4a96d29f36d8"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
@@ -5046,10 +5046,11 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
 <link rel="stylesheet" href="grid_layout.css?v=c55c2f9f23d1">
 <link rel="stylesheet" href="grid_ops.css?v=a12aa2d7de72">
 <link rel="stylesheet" href="grid_delivery.css?v=e1c12207ed14">
-<link rel="stylesheet" href="servers.css?v=9379d2da8568">
+<link rel="stylesheet" href="servers.css?v=e4652a30b2e9">
 <link rel="stylesheet" href="script_manager.css?v=fa69cbd0aba9">
-<link rel="stylesheet" href="server_edit.css?v=c79edd092069">
-<link rel="stylesheet" href="swarm_fleet.css?v=2ec67b469c6d">
+<link rel="stylesheet" href="server_edit.css?v=a87867b19024">
+<link rel="stylesheet" href="swarm_fleet.css?v=ef7d8c033d2d">
+<link rel="stylesheet" href="server_drawer.css?v=db0bbc462b69">
 </head>
 <body>
 
@@ -5180,10 +5181,10 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
     <div class="ws-context-nav">
       <section class="ws-menu-section" data-category="resources" aria-label="基础设施">
         <div class="ws-menu-heading">基础设施<span data-ws-icon="cloud"></span></div>
+        <button class="ni" type="button" data-nav="bastion" onclick="workspaceGo('bastion')"><span class="ni-ic" data-ws-icon="key"></span><span class="ni-copy"><span class="ni-lb">堡垒机会话</span><span class="ni-desc">会话申请与续期</span></span><span class="nb g" id="bdg-b">0</span></button>
+        <button class="ni" type="button" data-nav="monitor" onclick="workspaceGo('monitor')"><span class="ni-ic" data-ws-icon="terminal"></span><span class="ni-copy"><span class="ni-lb">SSH 终端</span><span class="ni-desc">多窗口连接与文件操作</span></span></button>
         <button class="ni" type="button" data-nav="servers" onclick="workspaceGo('servers')"><span class="ni-ic" data-ws-icon="server"></span><span class="ni-copy"><span class="ni-lb">服务器管理</span><span class="ni-desc">机器、大区与运维</span></span></button>
         <button class="ni" type="button" data-nav="swarm" onclick="workspaceGo('swarm')"><span class="ni-ic" data-ws-icon="network"></span><span class="ni-copy"><span class="ni-lb">Swarm 集群</span><span class="ni-desc">集群与工作负载</span></span></button>
-        <button class="ni" type="button" data-nav="monitor" onclick="workspaceGo('monitor')"><span class="ni-ic" data-ws-icon="terminal"></span><span class="ni-copy"><span class="ni-lb">SSH 终端</span><span class="ni-desc">多窗口连接与文件操作</span></span></button>
-        <button class="ni" type="button" data-nav="bastion" onclick="workspaceGo('bastion')"><span class="ni-ic" data-ws-icon="key"></span><span class="ni-copy"><span class="ni-lb">堡垒机会话</span><span class="ni-desc">会话申请与续期</span></span><span class="nb g" id="bdg-b">0</span></button>
       </section>
       <section class="ws-menu-section" data-category="operations" aria-label="监控与告警" hidden>
         <div class="ws-menu-heading">监控与告警<span data-ws-icon="activity"></span></div>
@@ -7634,6 +7635,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
           
           <div class="tab active" role="tab" tabindex="0" data-cfg-tab="deploy" onclick="cfgTab('deploy')">🚀 发布部署</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="ulcfg" onclick="cfgTab('ulcfg')">🗄️ 存储配置</div>
+          <div class="tab" role="tab" tabindex="0" data-cfg-tab="visibility" onclick="cfgTab('visibility')">机器可见性</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="terminal" onclick="cfgTab('terminal')">💻 终端偏好</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="global" onclick="cfgTab('global')">⚙️ 系统</div>
           <div class="tab" role="tab" tabindex="0" data-cfg-tab="machinepool" onclick="cfgTab('machinepool')"><span aria-hidden="true">🖥️</span> 机器池</div>
@@ -7781,6 +7783,17 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
       </div>
 
       <!-- UPLOAD CONFIG TAB -->
+      <div class="tc" id="tc-visibility" data-cfg-view-control>
+        <div class="sv-page">
+          <div class="sv-head"><h2>机器可见性</h2><button type="button" class="btn btn-g btn-sm" id="sv-defaults">大区默认范围</button></div>
+          <div class="sv-filters">
+            <select class="fs" id="sv-region" aria-label="筛选大区"></select>
+            <input class="fi" id="sv-search" type="search" placeholder="搜索机器或 IP" aria-label="搜索机器或 IP">
+          </div>
+          <div class="sv-table-wrap"><table class="sv-table"><thead><tr><th>机器 / IP</th><th>所属大区</th><th>配置来源</th><th>生效范围</th><th>操作</th></tr></thead><tbody id="sv-rows"></tbody></table></div>
+          <div class="sv-footer"><span id="sv-count"></span><div><button type="button" class="btn btn-g btn-sm" id="sv-prev">上一页</button><button type="button" class="btn btn-g btn-sm" id="sv-next">下一页</button></div></div>
+        </div>
+      </div>
       <div class="tc" id="tc-ulcfg">
         <div class="sh mb16">
           <div>
@@ -8409,10 +8422,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
       </div>
 
       <div id="rm-scope-note" class="xs tc3 mb8" hidden>仅可编辑可见机器，其他机器和大区配置保持不变。</div>
-      <div class="region-vis-panel">
-        <div class="region-vis-heading"><div><strong>大区可见性</strong><small>其他用户拥有的机器还需其本人授权；同属机器可按大区或机器分别设置。</small></div></div>
-        <div id="rm-region-vis-control"></div>
-      </div>
+      <div class="xs tc3 mb8">可见性在「系统设置 → 机器可见性」中管理。</div>
 
       <!-- Bastion form -->
       <div id="rm-form-bastion">
@@ -8437,13 +8447,13 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div>
             <div style="font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.05em">机器列表（每个角色唯一）</div>
-            <div class="xs tc3" style="margin-top:4px">选择大区总可见性，或按机器分别授权；提权使用当前配置的登录密码或统一 sudo 密码。</div>
+            <div class="xs tc3" style="margin-top:4px">提权使用当前配置的登录密码或统一 sudo 密码。</div>
           </div>
           <button class="btn btn-s btn-sm" type="button" onclick="addMachineRow()">+ 添加机器</button>
         </div>
         <div class="tw rm-mach-table"><table data-rm-columns="bas">
-          <colgroup><col><col><col><col><col><col></colgroup>
-          <thead><tr><th>角色名称</th><th>部署角色</th><th>IP 地址</th><th>机器 OCID</th><th>机器可见性</th><th>删除</th></tr></thead>
+          <colgroup><col><col><col><col><col></colgroup>
+          <thead><tr><th>角色名称</th><th>部署角色</th><th>IP 地址</th><th>机器 OCID</th><th>删除</th></tr></thead>
           <tbody id="rm-mch-tb-bas"></tbody>
         </table></div>
       </div>
@@ -8459,9 +8469,9 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
           <button class="btn btn-s btn-sm" type="button" onclick="addMachineRow()">+ 添加机器</button>
         </div>
         <div class="tw rm-mach-table"><table data-rm-columns="ssh">
-          <colgroup><col><col><col><col><col><col><col><col></colgroup>
+          <colgroup><col><col><col><col><col><col><col></colgroup>
           <thead><tr>
-            <th>机器名</th><th>发布角色</th><th>IP 地址</th><th>机器可见性</th>
+            <th>机器名</th><th>发布角色</th><th>IP 地址</th>
             <th>认证</th><th>用户名</th><th>密码</th><th>删除</th>
           </tr></thead>
           <tbody id="rm-mch-tb-ssh"></tbody>
@@ -11773,6 +11783,11 @@ function mchAclIdList(v){
   if(Array.isArray(v))return v.map(x=>String(x||'').trim()).filter(Boolean);
   return String(v||'').split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean);
 }
+function mchVisibilityIds(source,kind){
+  const keys=kind==='user'?['visibility_user_ids','visible_user_ids','user_ids']:['visibility_group_ids','visible_group_ids','group_ids'];
+  for(const key of keys){const ids=mchAclIdList(source?.[key]);if(ids.length)return ids}
+  return [];
+}
 function mchVisibilityLabel(v){return({public:'公共',private:'仅所属用户',user:'指定用户',group:'指定用户组'})[normalizeMchVisibility(v)]||'仅所属用户'}
 function ensureMachineCreds(){
   if(!CFG.machine_creds||typeof CFG.machine_creds!=='object')CFG.machine_creds={};
@@ -11803,7 +11818,7 @@ function canSeeMachine(m,regionCode=''){
   const regionCfg=CFG.regions?.[region]||{};
   const regionOwner=String(regionCfg.owner_user_id||regionCfg.owner||'').trim();
   const machineOwner=String(m?.owner_user_id||m?.owner||'').trim();
-  if(regionOwner&&(machineOwner===uid||(regionOwner===uid&&!machineOwner)))return true;
+  if(m?.visibility_override!==true&&regionOwner&&(machineOwner===uid||(regionOwner===uid&&!machineOwner)))return true;
   const resourceScope=user?.resource_scope;
   let resourceScopeAllows=false;
   if(resourceScope&&resourceScope.enabled===true){
@@ -11824,14 +11839,17 @@ function canSeeMachine(m,regionCode=''){
   };
   if(regionOwner&&machineOwner&&machineOwner!==regionOwner){
     const machineMode=normalizeMchVisibility(m?.visibility||m?.scope);
-    if(!allows(machineMode,machineOwner,m?.visibility_user_ids,m?.visibility_group_ids))return false;
+    if(!allows(machineMode,machineOwner,mchVisibilityIds(m,'user'),mchVisibilityIds(m,'group')))return false;
+  }
+  if(m?.visibility_override===true){
+    return allows(normalizeMchVisibility(m.visibility||m.scope),machineOwner,mchVisibilityIds(m,'user'),mchVisibilityIds(m,'group'));
   }
   const regionVisibility=normalizeRgnVisibility(regionCfg.visibility||regionCfg.scope);
-  if(regionVisibility!=='inherit')return allows(regionVisibility,regionCfg.owner_user_id||regionCfg.owner,regionCfg.visibility_user_ids,regionCfg.visibility_group_ids);
+  if(regionVisibility!=='inherit')return allows(regionVisibility,regionCfg.owner_user_id||regionCfg.owner,mchVisibilityIds(regionCfg,'user'),mchVisibilityIds(regionCfg,'group'));
   if(resourceScopeAllows)return true;
   const vis=normalizeMchVisibility(m?.visibility||m?.scope);
   const owner=String(m?.owner_user_id||m?.owner||'').trim();
-  return allows(vis,owner,m?.visibility_user_ids,m?.visibility_group_ids);
+  return allows(vis,owner,mchVisibilityIds(m,'user'),mchVisibilityIds(m,'group'));
 }
 function isMchDirect(m){return normalizeMchConnType(m?.conn_type)==='direct'}
 function getRgnTypeUi(){return normalizeRgnType(document.getElementById('rm-type')?.value)}
@@ -14370,11 +14388,12 @@ function navGroupToggle(group, ev){
   document.querySelector(`.ni-group[data-group="${group}"]`)?.classList.toggle('open');
   workspaceSaveNav();workspaceNavSync(false);
 }
-const NAV_FALLBACK_ORDER=['dashboard','servers','bastion','monitor','deploy','milestones','upload','nodeboard','monitoralerts','nodemon','dkops','swarm','scripts','opsmon','notify','scheduler','logs','users','api-test','external-api','config','xfer'];
+const NAV_FALLBACK_ORDER=['dashboard','bastion','monitor','servers','swarm','deploy','milestones','upload','nodeboard','monitoralerts','nodemon','dkops','scripts','opsmon','notify','scheduler','logs','users','api-test','external-api','config','xfer'];
 function firstAccessiblePage(){
   return NAV_FALLBACK_ORDER.find(id=>document.getElementById('page-'+id)&&canAccess(id))||'';
 }
 function nav(p,sub,options){
+  if(globalThis.serverDrawerNavigate?.(p))return;
   if(typeof requireLoginOrGate==='function'&&!requireLoginOrGate())return;
   const requestedPage=p;
   if(p==='minio'){p='upload';sub=sub||'browse'}
@@ -16438,6 +16457,7 @@ window.addEventListener('cdp-auth-expired',()=>{
   rActiveUserUI();
 });
 async function doLogout(){
+  globalThis.closeServerDrawer?.();
   const name=getActiveUserName();
   if(name)addLog('INFO','鉴权',`注销 · ${name}`,'');
   if(HAS_WEB_API||window.__CDP_WEB_MODE__){
@@ -16497,6 +16517,7 @@ function canAccessCfgTab(tab){
   if(tab==='theme')return isLoggedIn();
   if(tab==='dingtalk')return !!window.__CDP_WEB_MODE__&&isAdmin()&&canAccess('config');
   if(tab==='global'||tab==='machinepool')return isAdmin()&&canAccess('config');
+  if(tab==='visibility')return isLoggedIn()&&canAccess('config');
   if(!isLoggedIn()||!canAccess('config'))return false;
   const features=CFG_TAB_FEATURES[tab]||[];
   return features.some(id=>canAccess(id));
@@ -37171,6 +37192,7 @@ function monPickerShowErr(msg){
 }
 function monPickerClearErr(){}
 function monNewPickerTab(){
+  if(globalThis.serverDrawerTarget?.()?.view==='monitor')return;
   monPickerSeq++;
   const label=monNextPickerName();
   const tabId='picker_'+uid();
@@ -38938,7 +38960,18 @@ function dkOpsRenderInstList(){
   dkOpsRenderInstanceStatus();
 }
 function dkOpsFillInstSel(){dkOpsRenderInstList()}
+function dkOpsResetInstance(tabId){
+  monRtState.dkTabId=tabId;
+  monRtState.dkFilters=null;monRtState.dkOnlyIssues=false;
+  monRtState.selContainers={};monRtState.selImages={};monRtState.selServices={};
+  monRtState.imageAdvApplied=null;
+  monRtState.imageAdvFilter=Object.assign({},monRtState.imageAdvFilter||{},{repo:''});
+  monRtState.boardSvc='';
+  monRtState.dkOpsBusy=false;
+  monRtState.imageUsage=null;monRtState.imageUsageChecked=false;monRtState.imageUsageFilter='all';
+}
 function dkOpsSwitchInst(tabId){
+  if(globalThis.serverDrawerTarget?.()?.view==='dkops'&&globalThis.serverDrawerTarget().key!==tabId)return;
   if(monRtState.dkOpsBusy||monRtState.dkOpsRefreshRequired){toast('info','请等待刷新完成','当前镜像操作尚未完成校准');return}
   if(!opsTargetTab(tabId)){toast('warn','实例不可用','请选择配置中的实例');return}
   dkOpsRememberInstance(tabId);
@@ -38948,14 +38981,7 @@ function dkOpsSwitchInst(tabId){
     dkOpsRender();
     return;
   }
-  monRtState.dkTabId=tabId;
-  monRtState.dkFilters=null;monRtState.dkOnlyIssues=false;
-  monRtState.selContainers={};monRtState.selImages={};monRtState.selServices={};
-  monRtState.imageAdvApplied=null;
-  monRtState.imageAdvFilter=Object.assign({},monRtState.imageAdvFilter||{},{repo:''});
-  monRtState.boardSvc='';
-  monRtState.dkOpsBusy=false;
-  monRtState.imageUsage=null;monRtState.imageUsageChecked=false;monRtState.imageUsageFilter='all';
+  dkOpsResetInstance(tabId);
   dkLogWinClose();
   monRtInvalidateFetches();
   monRtResetData();
@@ -42409,6 +42435,7 @@ async function swOpsScaleDownRun(){
 }
 
 function rDkOps(skipRefresh=false){
+  const lock=globalThis.serverDrawerTarget?.();if(lock?.view==='dkops'){if(!opsTargetTab(lock.key))return globalThis.closeServerDrawer();monRtState.dkTabId=lock.key;}
   monRtState.view='dkops';
   dkOpsRestoreInterval();
   dkOpsApplySideCollapse();
@@ -43785,6 +43812,7 @@ function nmOpenNodeHistory(key){
 }
 function monPgSelectTab(target){
   const key=opsTabTargetKey(opsLookupTab(target));
+  if(globalThis.serverDrawerTarget?.()?.view==='nodemon'&&globalThis.serverDrawerTarget().key!==key)return;
   if(!key||!opsTargetTab(key))return;
   nmRememberInstance(key);
   if(key!==monRtState.nmTabId){
@@ -43857,6 +43885,7 @@ function monGoNodeMonitorFromInstance(kind,id){
   if(key)monOpenNodeMonitorPage(key);
 }
 function rNodeMon(target=''){
+  const lock=globalThis.serverDrawerTarget?.();if(lock?.view==='nodemon'){target=lock.key;if(!opsTargetTab(target))return globalThis.closeServerDrawer();}
   monRtState.view='page';
   monRtState.pageActive=true;
   nmApplySideCollapse();
@@ -48875,6 +48904,7 @@ function monTabDisconnected(connId){
   addLog('INFO','终端',`${monTabLabel(tab)} 断开`,monTabIp(tab));
 }
 function monSetActiveTab(tabId){
+  const lock=globalThis.serverDrawerTarget?.();if(lock?.view==='monitor'&&opsTabTargetKey(monTabs[tabId])!==lock.key)return;
   monActiveTabId=tabId;
   rMonTabBar();
   monUpdateMainView();
@@ -48915,6 +48945,7 @@ async function monDisconnectTab(tabId){
   addLog('INFO','终端',`断开 ${monTabLabel(tab)}`,monTabIp(tab));
 }
 function monCloseTab(tabId){
+  if(globalThis.serverDrawerTarget?.()?.view==='monitor'&&tabId===monActiveTabId)globalThis.closeServerDrawer();
   const tab=monTabs[tabId];
   if(tab&&tab.connected&&HAS_HTTP_BRIDGE){
     window.cdpBackend.ssh_disconnect(tab.connId||tabId).catch(()=>{});
@@ -50491,6 +50522,7 @@ function rConfig(){
   if(!canAccess('config')){rTheme();return}
   if(machinePoolSettingsActive())machinePoolSettingsRefresh();
   rRgnGroups();rUlCfg();rCfgDeploy();rCfgGlobal();rTheme();rCfgOpsMon();
+  if(document.getElementById('tc-visibility')?.classList.contains('active'))window.serverVisibilityRender?.();
   monFsFillTerminalMinioCfg();
   applyCfgTabPermissions();
 }
@@ -50509,6 +50541,7 @@ function cfgTab(t){
   document.querySelectorAll('#page-config .tc').forEach(c=>c.classList.remove('active'));
   const panel=document.getElementById('tc-'+t);
   if(panel)panel.classList.add('active');
+  if(t==='visibility')window.serverVisibilityRender?.();
   if(t==='ulcfg')rUlCfg();
   if(t==='terminal'){rSshHostRows();rTermCmdRows();monFsFillTerminalMinioCfg()}
   if(t==='global'){try{fillGlTimezoneSelect();syncAppTimezone();startGlTzClock()}catch(_){}}
@@ -50684,7 +50717,7 @@ function editRgn(r){
     const key_file=String((cred&&cred.key_file)||m.key_file||'').trim();
     const {sudo_password:_legacySudoPassword,...machine}=m;
     return{
-      ...machine,
+      ...machine,__origRole:role,
       visibility,owner_user_id,
       conn_type:rgnType==='ssh'?'direct':normalizeMchConnType(m.conn_type||'bastion'),
       auth_mode:normalizeMchAuthMode((cred&&cred.auth_mode)||m.auth_mode||'key'),
@@ -50708,6 +50741,7 @@ function guessOciRegion(){
 async function savRgn(){
   const before=JSON.stringify(CFG);
   const origCode=document.getElementById('rm-code-orig').value;
+  const originalRegion=origCode?CFG.regions?.[origCode]:null;
   if(origCode&&rgnEditSnapshot&&JSON.stringify(CFG.regions?.[origCode])!==rgnEditSnapshot){
     toast('warn','大区配置已变更','请关闭编辑窗口并重新打开');return;
   }
@@ -50726,18 +50760,6 @@ async function savRgn(){
   const roles=[...rgnMachineRows,...rgnHiddenMachineRows.map(x=>x.machine)].map(m=>String(m.role||'').trim()).filter(Boolean);
   if(new Set(roles).size!==roles.length){toast('err','机器角色重复','同一大区内机器角色必须唯一');return}
   const regionVisibility=normalizeRgnVisibility(rgnVisibilityDraft.visibility);
-  if(regionVisibility==='user'&&!mchAclIdList(rgnVisibilityDraft.visibility_user_ids).length){toast('warn','大区可见范围未完成','请选择至少一位用户');return}
-  if(regionVisibility==='group'&&!mchAclIdList(rgnVisibilityDraft.visibility_group_ids).length){toast('warn','大区可见范围未完成','请选择至少一个用户组');return}
-  const invalidVisibility=rgnMachineRows.find(m=>{
-    const separatelyOwned=String(m.owner_user_id||m.owner||'')&&String(rgnVisibilityDraft.owner_user_id||'')&&
-      String(m.owner_user_id||m.owner||'')!==String(rgnVisibilityDraft.owner_user_id||'');
-    if(regionVisibility!=='inherit'&&!separatelyOwned)return false;
-    const mode=normalizeMchVisibility(m.visibility||m.scope);
-    return (mode==='user'&&!mchAclIdList(m.visibility_user_ids).length)
-      ||(mode==='group'&&!mchAclIdList(m.visibility_group_ids).length);
-  });
-  if(invalidVisibility){toast('warn','机器可见范围未完成',`${invalidVisibility.role||'未命名机器'}：请在范围下拉项中至少选择一名用户或一个用户组`);return}
-
   const packVis=(m)=>{
     const visibility=normalizeMchVisibility(m.visibility||m.scope);
     let owner_user_id=String(m.owner_user_id||m.owner||'').trim();
@@ -50845,7 +50867,14 @@ async function savRgn(){
   const tzSel=document.getElementById('rm-timezone');
   // Credentials are saved in the current user's preferences, never in a new
   // shared machine record.
-  machines=machines.map(({user,ssh_user,password,key_file,auth_mode,...machine})=>machine);
+  const editedRows=rgnMachineRows.filter(m=>m.role);
+  machines=machines.map(({user,ssh_user,password,key_file,auth_mode,...machine},index)=>{
+    const row=editedRows[index],original=prevByRole[row?.__origRole||row?.role];
+    if(!original)return {...machine,visibility_override:false};
+    const {user:_u,ssh_user:_su,password:_p,key_file:_k,auth_mode:_a,sudo_password:_sp,...retained}=original;
+    for(const key of ['visibility','scope','owner_user_id','owner','visibility_user_ids','visibility_group_ids','visibility_override'])delete machine[key];
+    return {...retained,...machine};
+  });
   const timezone=(tzSel&&tzSel.value)||guessRgnTimezoneCode(code,name,document.getElementById('rm-oreg')?.value||'');
   const regionOwner=String(rgnVisibilityDraft.owner_user_id||uid);
   if(!CFG.region_creds||typeof CFG.region_creds!=='object')CFG.region_creds={};
@@ -50867,6 +50896,13 @@ async function savRgn(){
     ssh_user:rgnType==='bastion'?(document.getElementById('rm-user').value.trim()||'ubuntu'):'',
     machines
   };
+  if(originalRegion){
+    payload={...originalRegion,...payload};
+    for(const key of ['visibility','scope','owner_user_id','owner','visibility_user_ids','visibility_group_ids']){
+      if(Object.prototype.hasOwnProperty.call(originalRegion,key))payload[key]=originalRegion[key];
+      else delete payload[key];
+    }
+  }
   if(rgnHiddenMachineRows.length){
     for(const {index,machine} of rgnHiddenMachineRows)machines.splice(Math.min(index,machines.length),0,machine);
     payload={...CFG.regions[origCode],machines};
@@ -50897,7 +50933,7 @@ async function delRgn(r){
 
 // Visibility selectors use a secondary multi-select dialog for users / groups.
 function mchVisibilityButton(m,i){return renderMchVisibilityControl('machine',i)}
-const rmMachineColumnDefaults={bas:[150,225,165,330,215,70],ssh:[145,220,160,210,150,140,170,70]};
+const rmMachineColumnDefaults={bas:[150,225,165,330,70],ssh:[145,220,160,150,140,170,70]};
 function initRmMachineColumns(){
   document.querySelectorAll('#mo-rgn table[data-rm-columns]').forEach(table=>{
     if(table.dataset.resizeReady)return;
@@ -50981,7 +51017,6 @@ function rMchRows(){
       <td><select class="fs sm" style="width:170px" title="独立 Swarm 要求目标机已初始化为 Swarm Manager；独立 Docker 要求发布包包含 Compose 文件" onchange="rgnMachineRows[${i}].deploy_role=this.value">${drOpts.replace(`value="${m.deploy_role||''}"`,`value="${m.deploy_role||''}" selected`)}</select></td>
       <td><input class="fi sm" style="width:110px" value="${escH(m.ip||'')}" onchange="rgnMachineRows[${i}].ip=this.value" placeholder="10.0.0.1"></td>
       <td><input class="fi sm" style="width:100%" value="${escH(m.machine_ocid||'')}" onchange="rgnMachineRows[${i}].machine_ocid=this.value" placeholder="ocid1.instance..."></td>
-      <td>${mchVisibilityButton(m,i)}</td>
       <td><button class="btn btn-g btn-xs c-err" onclick="rgnMachineRows.splice(${i},1);rMchRows()">✕</button></td>
     </tr>`).join('');
   }
@@ -50999,7 +51034,6 @@ function rMchRows(){
         <td><input class="fi sm" style="width:84px" value="${escH(m.role||'')}" onchange="rgnMachineRows[${i}].role=this.value" placeholder="角色名"></td>
         <td><select class="fs sm" style="width:170px" title="独立 Swarm 要求目标机已初始化为 Swarm Manager；独立 Docker 要求发布包包含 Compose 文件" onchange="rgnMachineRows[${i}].deploy_role=this.value">${drOpts.replace(`value="${m.deploy_role||''}"`,`value="${m.deploy_role||''}" selected`)}</select></td>
         <td><input class="fi sm" style="width:108px" value="${escH(m.ip||'')}" onchange="rgnMachineRows[${i}].ip=this.value" placeholder="10.0.0.1"></td>
-        <td>${mchVisibilityButton(m,i)}</td>
         <td style="min-width:100px">
           <select class="fs sm" style="width:100%" onchange="rgnMachineRows[${i}].auth_mode=this.value;rMchRows()">${authOpts.replace(`value="${am}"`,`value="${am}" selected`)}</select>
           ${keyRow}
@@ -53139,7 +53173,7 @@ function initSessTimer(){
   });
 })();
 </script>
-<script src="workspace_ui.js?v=8dd7763d713a"></script>
+<script src="workspace_ui.js?v=69929871285a"></script>
 <script src="workspace_layout.js?v=3c34133b4b84"></script>
 <script src="ops_ui.js?v=255d807ee0c3"></script>
 <script src="alert_center.js?v=3e4723f45cc4"></script>
@@ -53158,8 +53192,9 @@ function initSessTimer(){
 <script src="api_test_engine.js?v=345de962fc08"></script>
 <script src="api_test_ui.js?v=c0df07fb116a"></script>
 <script src="external_api_ui.js?v=54742657ec27"></script>
-<script src="servers.js?v=f2991c492ae0"></script>
-<script src="server_edit.js?v=3e8edc774148"></script>
-<script src="swarm_fleet.js?v=a4932f3d99c4"></script>
+<script src="servers.js?v=67c76b943e49"></script>
+<script src="server_edit.js?v=b333a3441dcd"></script>
+<script src="swarm_fleet.js?v=7e1dd59dfd9c"></script>
+<script src="server_drawer.js?v=d390ac95a440"></script>
 </body>
 </html>

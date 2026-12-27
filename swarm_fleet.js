@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var state={region:'',rows:new Map(),request:0,detail:0,mode:'list',machine:null,signature:'',user:''};
+var state={region:'',rows:new Map(),request:0,detail:0,mode:'list',machine:null,signature:'',user:'',drawer:null};
 function el(id){return document.getElementById(id)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function page(){return el('page-swarm')}
@@ -84,20 +84,64 @@ async function read(manual){
   }
 }
 function render(){
+  if(state.drawer){if(drawerValid(state.drawer.machine))return false;drawerClose()}
   if(!ensure())return; if(state.user!==opsUser()){state.user=opsUser();state.rows=new Map();state.signature='';state.error=''}
   state.mode='list';state.detail++;state.machine=null;state.request++;
   page().classList.add('sf-list-open');page().classList.remove('sf-detail-open');
   if(typeof swOpsStopPoll==='function')swOpsStopPoll();
   paint();read(false);
 }
-async function open(region,role,view){
+function drawerValid(m){
+  var target=typeof window.serverDrawerTarget==='function'?window.serverDrawerTarget():null;
+  return !!(m&&page()?.classList.contains('active')&&target?.view==='swarm'&&target.key==='m:'+m.id);
+}
+function drawerClose(){
+  var saved=state.drawer;if(!saved)return false;
+  state.detail++;state.request++;
+  if(typeof swOpsStopPoll==='function')swOpsStopPoll();
+  if(typeof swOpsStopClock==='function')swOpsStopClock();
+  var seq=Math.max(Number(swOpsState.connectSeq)||0,Number(saved.sw.connectSeq)||0)+1;
+  Object.assign(swOpsState,saved.sw,{connectSeq:seq,connecting:false,busy:false,snapshotBusy:false,
+    statsBusy:false,pollTimer:null,clockTimer:null,statsQueued:null});
+  state.mode=saved.mode;state.machine=saved.previousMachine;state.drawer=null;
+  var p=page();
+  if(p){
+    p.classList.remove('sf-drawer-open','sf-list-open','sf-detail-open');
+    if(saved.listClass)p.classList.add('sf-list-open');
+    if(saved.detailClass)p.classList.add('sf-detail-open');
+  }
+  var refresh=el('sw-refresh-btn');if(refresh)refresh.onclick=saved.refresh;
+  return true;
+}
+function drawerOpen(region,role){
+  var m=managers().find(function(x){return x.region===region&&(x.role===role||x.id===role)});
+  if(!drawerValid(m))return Promise.resolve(false);
+  if(state.drawer&&state.drawer.machine.id!==m.id)drawerClose();
+  if(!state.drawer){
+    if(typeof swOpsStopPoll==='function')swOpsStopPoll();
+    if(typeof swOpsStopClock==='function')swOpsStopClock();
+    var p=page();
+    state.drawer={machine:m,sw:Object.assign({},swOpsState),mode:state.mode,previousMachine:state.machine,
+      listClass:p.classList.contains('sf-list-open'),detailClass:p.classList.contains('sf-detail-open'),
+      refresh:el('sw-refresh-btn')?.onclick||null};
+  }
+  return open(m.region,m.role,'cluster',true);
+}
+async function open(region,role,view,drawer=false){
   var m=managers().find(function(x){return x.region===region&&(x.role===role||x.id===role)});
   if(!m)return false;
-  if(!page()?.classList.contains('active')&&typeof nav==='function')nav('swarm');
+  if(drawer){if(!state.drawer||state.drawer.machine.id!==m.id||!drawerValid(m))return false}
+  else{
+    if(state.drawer)return false;
+    if(!page()?.classList.contains('active')&&typeof nav==='function')nav('swarm');
+  }
   if(!ensure())return false;
-  var ticket=++state.detail;
+  var ticket=++state.detail,user=opsUser();
+  var current=function(){return ticket===state.detail&&state.mode==='detail'&&user===opsUser()&&
+    page()?.classList.contains('active')&&(!drawer||state.drawer?.machine.id===m.id&&drawerValid(m))};
   state.mode='detail';state.machine=m;state.request++;
   page().classList.remove('sf-list-open');page().classList.add('sf-detail-open');
+  if(drawer)page().classList.add('sf-drawer-open');
   el('sf-detail-name').textContent=regionName(m.region)+' · '+(m.name||m.role)+' · '+(m.ip||'');
   if(typeof swOpsStopPoll==='function')swOpsStopPoll();
   var s=swOpsState;
@@ -105,21 +149,23 @@ async function open(region,role,view){
   s.connecting=false;s.snap=null;s.snapTs=0;s.statsTs=0;s.nodeStats={};s.nodeStatsScope='';
   s.serviceUsage=null;s.serviceUsageDetail='';s.selSvc='';s.selNodeId='';s.filterNodeId='';s.cellNodeId='';
   s.identByMach={};s.identIndex={};s.bindMap={};s.lastErr='';s.connErr='';
-  s.view=view==='services'?'workload':'cluster';s.wlTab='services';s.clusterTab='topo';s.verifiedAt=0;
+  s.view=view==='services'?'workload':view==='net'?'net':'cluster';s.wlTab='services';s.clusterTab='topo';s.verifiedAt=0;
   var cached=state.rows.get(key(m));
   if(cached?.swarm?.snapshot?.ok){
     s.snap=cached.swarm.snapshot;s.snapTs=Number(cached.swarm.collected_at)*1000||0;
   }
-  swOpsShowConnErr('');swOpsFillSelectors();swOpsRenderBody(); var refresh=el('sw-refresh-btn');if(refresh)refresh.onclick=function(){open(m.region,m.role,s.view==='workload'?'services':'cluster')};
+  swOpsShowConnErr('');swOpsFillSelectors();swOpsRenderBody(); var refresh=el('sw-refresh-btn');if(refresh)refresh.onclick=function(){
+    return open(m.region,m.role,s.view==='workload'?'services':s.view==='net'?'net':'cluster',drawer);
+  };
   // Opening a row explicitly connects only its selected Manager, never other nodes.
   try{
     var tabId=await opsEnsureNode({kind:'machine',id:m.id},false,{lane:'swarm',retry:true});
-    if(ticket!==state.detail||state.mode!=='detail'||!page()?.classList.contains('active'))return false;
+    if(!current())return false;
     var tab=opsLookupTab(tabId);
     if(!tab?.connected)throw Error('Manager 连接失败');
     s.tabId=tab.id;s.lastConnOk=true;
     var snap=await cdpApiCall('ssh_swarm_snapshot',tab.connId||tab.id,swOpsLiveCfg(tab.id));
-    if(ticket!==state.detail||state.mode!=='detail'||!page()?.classList.contains('active'))return false;
+    if(!current())return false;
     if(!snap?.ok||!snap.active||snap.local?.control===false)throw Error(snap?.error||'未检测到活跃的 Swarm Manager');
     s.snap=snap;s.snapTs=Number(snap.collected_at)*1000||Date.now();s.verifiedAt=s.snapTs;
     s.signature=opsSwarmSignature(snap);s.snapshotMs=Number(snap.duration_ms)||0;
@@ -127,12 +173,13 @@ async function open(region,role,view){
     swOpsShowConnErr('');swOpsFillSelectors();swOpsRenderBody();
     await cachedStats();
   }catch(e){
-    if(ticket===state.detail&&state.mode==='detail'){s.lastErr=String(e.message||e);swOpsShowConnErr(s.lastErr);swOpsRenderBody()}
+    if(current()){s.lastErr=String(e.message||e);swOpsShowConnErr(s.lastErr);swOpsRenderBody()}
   }
   return true;
 }
 async function cachedStats(){
-  var s=swOpsState,scope=opsSwarmScope(),nodes=s.snap?.nodes||[];
+  if(state.drawer&&!drawerValid(state.drawer.machine))return;
+  var ticket=state.detail,s=swOpsState,scope=opsSwarmScope(),nodes=s.snap?.nodes||[];
   var targets=new Map();
   nodes.forEach(function(n){
     var m=n.id===s.snap?.local?.node_id?state.machine:swOpsMatchNode(n,s.region);
@@ -141,7 +188,8 @@ async function cachedStats(){
   if(!targets.size)return;
   try{
     var rows=await opsReadMachinePool([...targets.values()].map(function(t){return {region:t.machine.region,role:t.machine.role}}),true);
-    if(state.mode!=='detail'||scope!==opsSwarmScope())return;
+    if(ticket!==state.detail||state.mode!=='detail'||scope!==opsSwarmScope()||
+      state.drawer&&!drawerValid(state.drawer.machine))return;
     var byTask=new Map(),oldest=Infinity;
     targets.forEach(function(t,id){
       var row=rows.get(key(t.machine)),stats=row&&row.stats;
@@ -164,11 +212,14 @@ async function cachedStats(){
 window.renderSwarmFleet=render;
 window.swarmFleetActive=fleetActive;
 window.openSwarmMachine=open;
+window.swarmDrawerOpen=drawerOpen;
+window.swarmDrawerClose=drawerClose;
 // Route older shortcuts through the selected Manager instead of the multi-node discovery flow.
 var legacyConnect=window.swOpsAutoConnect;
 if(typeof legacyConnect==='function')window.swOpsAutoConnect=function(){
   if(page()?.classList.contains('active')&&(page().classList.contains('sf-list-open')||page().classList.contains('sf-detail-open'))){
     var m=managers().find(function(x){return x.id===swOpsState.managerId});
+    if(state.drawer)return drawerOpen(state.drawer.machine.region,state.drawer.machine.role);
     return m?open(m.region,m.role,swOpsState.view==='workload'?'services':'cluster'):Promise.resolve(false);
   }
   return legacyConnect.apply(this,arguments);

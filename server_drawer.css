@@ -1,0 +1,18 @@
+.sd-shade{position:fixed;inset:0;z-index:850;background:rgb(12 30 50 / 36%);display:flex;justify-content:flex-end}
+.sd-panel{background:var(--bg1);color:var(--t1);width:min(1080px,96vw);min-width:0;height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 36px #091c3621;--sd-gap:var(--cd-card-gap,12px);gap:var(--sd-gap);padding:var(--sd-gap);box-sizing:border-box}
+.sd-panel>header,.sd-machine,.sd-panel>nav,.sd-message{display:flex;align-items:center;gap:12px}
+.sd-panel>header{justify-content:space-between;font-size:16px}
+.sd-panel>header>button,.sd-panel>nav>button{font:inherit;color:var(--t2);background:transparent;border:0;cursor:pointer;padding:7px 9px;white-space:nowrap}
+.sd-panel>header>button{font-size:22px;line-height:1;padding:4px 8px}
+.sd-panel>nav{border-bottom:1px solid var(--bd2);overflow:auto;scrollbar-width:none;flex:none;font-size:13px}
+.sd-panel>nav>button{border-bottom:2px solid transparent}
+.sd-panel>nav>button[aria-pressed=true]{color:var(--acc);border-color:currentColor;font-weight:650}
+.sd-panel>header>button:hover,.sd-panel>nav>button:hover{color:var(--acc);background:var(--acc-l)}
+.sd-machine{padding:12px;background:var(--bg2);border-radius:var(--cd-card-radius,9px);flex-wrap:wrap;overflow-wrap:anywhere;font-size:13px}
+.sd-machine span,.sd-machine code{color:var(--t2)}
+.sd-stage{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sd-message{justify-content:center;padding:28px;color:var(--t2)}
+.sd-message:empty,.sd-stage>.sd-pending,.sd-stage :is(#nm-side-expand,#nm-inst-switch,#nm-inst,#dkc-side-expand,#dkc-inst-switch,#dkc-inst,#nm-goto-dkops,#page-nodemon button[onclick="nav('monitor')"],#mon-toolbar,#mon-targets,#mon-welcome){display:none!important}
+.sd-stage>.page.active{height:100%!important;min-height:0!important;width:100%;margin:0!important;padding:0!important}
+@media(prefers-reduced-motion:no-preference){.sd-panel{animation:sd-slide .16s ease-out}@keyframes sd-slide{from{transform:translateX(36px);opacity:.75}}}
+@media(max-width:720px){.sd-panel{width:100vw;padding:9px;gap:8px}.sd-panel>nav{gap:2px;font-size:12px}.sd-panel>nav>button{padding:8px 6px}.sd-machine{gap:8px;padding:10px}}
