@@ -137,10 +137,10 @@ function previewConfig(){
    }
  }
  if(!previewSessions.length){
-   const sessions=params.get('ops')==='demo'?['AP','EU','NA'].flatMap(region=>['manager','worker1','worker2'].map(role=>[region,role,7200000])):[['AP','manager',7200000],['AP','worker1',900000],['EU','manager',3600000],['NA','worker1',5400000]];
+   const sessions=params.get('ops')==='demo'?['AP','EU','NA'].flatMap(region=>['manager','worker1','worker2'].map(role=>[region,role,location.hash==='#servers'?({manager:6570000,worker1:4590000,worker2:1050000})[role]:7200000])):[['AP','manager',7200000],['AP','worker1',900000],['EU','manager',3600000],['NA','worker1',5400000]];
    if(previewSwarmRouting)for(const role of ['manager','worker1','worker2'])sessions.push(['CN',role,7200000]);
    for(const [region,role,left] of sessions){
-     previewSessions.push({id:region+role,region,role,session_name:'cdp-'+region+'-'+role,bastion_config_id:region+':'+role,session_ocid:'preview-'+region+role,create_time:new Date(Date.now()-3600000).toISOString(),expire_time:new Date(Date.now()+left).toISOString(),applied_by:'demo',applied_by_id:'preview',owner_user_id:'preview',local_applied_by:'demo',local_applied_by_id:'preview',local_request_id:'bas_preview_'+region.toLowerCase()+'_'+role,ownership_verified:'created',synced_at:new Date().toISOString(),lifecycle_state:'ACTIVE',source:'oci',ip:c.regions[region].machines.find(m=>m.role===role).ip});
+     previewSessions.push({id:region+role,region,role,session_name:'cdp-'+region+'-'+role,bastion_config_id:region+':'+role,session_ocid:'preview-'+region+role,create_time:new Date(Date.now()-(location.hash==='#servers'?7200000-left:3600000)).toISOString(),expire_time:new Date(Date.now()+left).toISOString(),applied_by:'demo',applied_by_id:'preview',owner_user_id:'preview',local_applied_by:'demo',local_applied_by_id:'preview',local_request_id:'bas_preview_'+region.toLowerCase()+'_'+role,ownership_verified:'created',synced_at:new Date().toISOString(),lifecycle_state:'ACTIVE',source:'oci',ip:c.regions[region].machines.find(m=>m.role===role).ip});
    }
  }
  return c;
@@ -265,7 +265,7 @@ window.cdpBackend=new Proxy({}, {get:(_,name)=>async (...args)=>{
        {...snapshot,ok:false,active:false,error:'过期的 Swarm 状态'}:snapshot;
      return {...target,state:stale?'stale':'ok',source:'redis',reason:stale?'实时采样已过期':'',sampled_at:sampled_at-(stale?45:0),
        ...(args[3]==='docker'?{resources:{docker:previewDocker(target.role,target.region)},resources_at:sampled_at}:{}),
-       stats:{ssh_channel_ms:({AP:43,EU:167,NA:198}[target.region]||9)+ix*3,ssh_channel_at:sampled_at,cpu:20+ix,mem_total:16*1048576,mem_used:(6+ix)*1048576,disk_total:128*1048576,disk_used:64*1048576,cores:8,hostname:target.role},
+       stats:{ssh_channel_ms:({AP:43,EU:167,NA:198}[target.region]||9)+ix*3+(targets.length===1?sampled_at%7:0),ssh_channel_at:sampled_at,cpu:20+ix,mem_total:16*1048576,mem_used:(6+ix)*1048576,disk_total:128*1048576,disk_used:64*1048576,cores:8,hostname:target.role},
        swarm:{collected_at:sampled_at,snapshot:args[1]&&ix===0?redisSnapshot:undefined,usage:{node_id:'pool-'+target.role,
          tasks:ix>0?[{task_id:'pool-t'+ix,service:'cloud_api',memory_bytes:ix*1048576}]:[]}}};
    })};

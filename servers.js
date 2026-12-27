@@ -6,6 +6,9 @@
   const blank=()=>({area:'',query:'',state:'',access:'',page:1,size:20,collapsed:new Set()});
   let filter=blank(),user,generation=0,timer,clock,lastStatus='';
   const samples=new Map();
+  // Keys refreshed independently must not be overwritten by a slower page batch.
+  const refreshed=new Set();
+  const managed=n=>n.kind==='machine'&&opsUsesMachinePool(n.source);
   const labels={ready:'可连接',idle:'无会话',err:'连接失败'};
   const canEdit=(...args)=>!!window.serverCanManage?.(...args);
   const editArgs=n=>n.kind==='host'?['ssh',n.id]:['machine',n.region,n.source.role];
@@ -28,13 +31,51 @@
     return local?.stats&&(!entry?.stats||local.ts>entry.ts)?local:entry;
   }
   function timing(n){
-    const stats=samples.has(n.key)?samples.get(n.key)?.stats:sample(n)?.stats;
+    const row=samples.get(n.key)||sample(n);
+    const stats=row?.timingUnavailable?null:row?.stats;
     const ms=stats?.ssh_channel_ms, stamp=stats?.ssh_channel_at*1000;
     const age=Date.now()-stamp;
-    const fresh=Number.isFinite(ms)&&ms>=0&&age>=-30000&&age<120000&&
-      n.kind==='machine'&&opsUsesMachinePool(n.source);
-    const hint=fresh?'SSH 响应 · '+new Date(stamp).toLocaleString()+' · 机器池打开 SSH 通道至收到确认的耗时，含网络与远端处理':'暂无最近 2 分钟内的 SSH 通道采样';
-    return '<span title="'+escH(hint)+'">SSH 响应 '+(fresh?(ms<1?'&lt;1':Math.round(ms))+' ms':'—')+'</span>';
+    const fresh=Number.isFinite(ms)&&ms>=0&&age>=-30000&&age<120000&&managed(n);
+    const hint=fresh?'通道确认耗时 · '+new Date(stamp).toLocaleString():
+      managed(n)?'最近 2 分钟暂无有效采样':'未接入机器池';
+    return '<span title="'+escH(hint)+'">'+(fresh?(ms<1?'&lt;1':Math.round(ms))+' ms':'—')+'</span>';
+  }
+  function delay(n,name){
+    if(!metricsAllowed())return '';
+    const enabled=managed(n),label=enabled?'刷新 '+name+' 延迟':'未接入机器池';
+    return '<div class="srv-delay"><span class="srv-time">'+timing(n)+'</span>'+
+      '<button type="button" class="srv-icon" data-act="latency" aria-label="'+escH(label)+'" title="'+escH(label)+'"'+
+      (enabled?'':' disabled')+'>'+workspaceIcon('refresh')+'</button></div>';
+  }
+  function current(token){
+    return token===generation&&user===opsUser()&&metricsAllowed()&&root.classList.contains('active');
+  }
+  async function refreshLatency(n,button){
+    if(button.disabled||!metricsAllowed()||!managed(n))return;
+    const token=generation,card=button.closest('.srv-entry');
+    refreshed.add(n.key);
+    button.disabled=true;
+    button.setAttribute('aria-busy','true');
+    try{
+      const reading=(await nodeBoardPoolReadings([n])).get(n.key);
+      if(!current(token))return;
+      if(!reading?.stats){
+        button.title=reading?.fallbackReason||'暂无有效采样';
+        // A cache miss should not discard the previous resource values.
+        const old=sample(n);
+        samples.set(n.key,{...old,timingUnavailable:true});
+      }else{
+        button.title=button.getAttribute('aria-label');
+        samples.set(n.key,reading);
+        card.querySelector('.srv-metrics').innerHTML=metrics(n);
+      }
+      card.querySelector('.srv-time').innerHTML=timing(n);
+    }catch(_){
+      button.title='读取缓存失败，请重试';
+    }finally{
+      button.disabled=false;
+      button.removeAttribute('aria-busy');
+    }
   }
   function metrics(n){
     const row=sample(n);
@@ -46,11 +87,18 @@
         '<div><i style="width:'+v+'%;background:var(--'+(v>=90?'err':v>=75?'warn':'meter')+')"></i></div></div>';
     }).join('');
   }
-  function connection(n,status){
-    const sess=!direct(n)&&getMchBastionSess(n.source);
-    const pct=sess?basSessionLifePercent(sess):0;
-    return '<small class="srv-session '+status.tone+'">'+escH(status.tone==='ready'&&status.left?status.left:labels[status.tone])+'</small>'+
-      (sess?'<div class="srv-life" role="meter" aria-label="会话剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%;background:var(--'+(pct<=20?'warn':'acc')+')"></i></div>':'');
+  function sessionRing(n){
+    if(direct(n))return '';
+    const sess=getMchBastionSess(n.source);
+    const remaining=sess&&Date.parse(sess.expire_time)-Date.now();
+    if(!(remaining>0))return '';
+    const minutes=Math.floor(remaining/60000),h=Math.floor(minutes/60),m=minutes%60;
+    const text=h?h+':'+String(m).padStart(2,'0'):m?m+'分':'&lt;1分';
+    const label='会话剩余 '+(h?h+' 小时 ':'')+(minutes?m+' 分钟':'不足 1 分钟');
+    const pct=basSessionLifePercent(sess);
+    return '<span class="srv-ring'+(pct<20?' low':'')+'" role="img" aria-label="'+label+'" title="'+label+'">'+
+      '<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22"/>'+
+      '<circle cx="25" cy="25" r="22" pathLength="100" stroke-dasharray="'+Math.max(1,pct)+' 100"/></svg>'+text+'</span>';
   }
   function row(n,status){
     const [mark,roleName]=role(n), label=n.label||n.host, prefix=areaName(n)+' ';
@@ -69,8 +117,8 @@
       '<div class="srv-identity"><div class="srv-title">'+title+
       (mark?'<span class="srv-role role-'+escH(mark)+'" title="'+escH(roleName)+'" aria-label="'+escH(roleName)+'">'+escH(mark)+'</span>':'')+
       '</div><div class="srv-sub"><span>'+escH(n.host)+'</span><span>'+(direct(n)?'SSH 直连':'堡垒机')+'</span>'+
-      (metricsAllowed()?'<span class="srv-time">'+timing(n)+'</span>':'')+'</div></div>'+
-      '<div class="srv-connection">'+connection(n,status)+'</div></div>'+
+      (status.tone==='ready'?'':'<span class="srv-session '+status.tone+'">'+escH(labels[status.tone])+'</span>')+
+      '</div></div><div class="srv-connection">'+sessionRing(n)+'</div>'+delay(n,name)+'</div>'+
       '<div class="srv-line">'+(metricsAllowed()?'<div class="srv-metrics">'+metrics(n)+'</div>':'')+
       '<div class="srv-actions">'+actions+'</div></div></article>';
   }
@@ -84,6 +132,7 @@
   function paint(reset=false){
     if(!root.querySelector('.srv-scroll'))return;
     const token=++generation;
+    refreshed.clear();
     clearTimeout(timer);
     const rows=candidates(), counts={ready:0,idle:0,err:0};
     lastStatus=rows.map(([n,s])=>n.key+':'+s.tone).join('|');
@@ -124,17 +173,19 @@
     root.querySelector('[data-act=prev]').disabled=filter.page===1;
     root.querySelector('[data-act=next]').disabled=filter.page===max;
     if(!metricsAllowed())return;
-    const batch=page.map(([n])=>n).filter(n=>!filter.collapsed.has(areaKey(n))&&n.kind==='machine'&&opsUsesMachinePool(n.source)&&!samples.has(n.key));
+    const batch=page.map(([n])=>n).filter(n=>!filter.collapsed.has(areaKey(n))&&managed(n)&&!samples.has(n.key));
     if(!batch.length)return;
     timer=setTimeout(async()=>{
       let readings;
-      try{readings=await nodeBoardPoolReadings(batch)}catch(_){return}
-      if(token!==generation||user!==opsUser()||!metricsAllowed()||!root.classList.contains('active'))return;
-      for(const [key,item] of readings)samples.set(key,item);
+      const pending=batch.filter(n=>!refreshed.has(n.key));
+      if(!pending.length||!current(token))return;
+      try{readings=await nodeBoardPoolReadings(pending)}catch(_){return}
+      if(!current(token))return;
+      for(const [key,item] of readings)if(!refreshed.has(key))samples.set(key,item);
       const catalog=new Map(page.map(([n])=>[n.key,n]));
       root.querySelectorAll('.srv-entry').forEach(tr=>{
         const n=catalog.get(tr.dataset.key);
-        if(!n||!readings.has(n.key))return;
+        if(!n||refreshed.has(n.key)||!readings.has(n.key))return;
         tr.querySelector('.srv-metrics').innerHTML=metrics(n);
         tr.querySelector('.srv-time').innerHTML=timing(n);
       });
@@ -182,7 +233,8 @@
         if(!n){changed=true;return}
         const s=nmInstanceStatus(n);
         if(!tr.querySelector('.srv-light').classList.contains(s.tone)){changed=true;return}
-        tr.querySelector('.srv-connection').innerHTML=connection(n,s);
+        const ring=tr.querySelector('.srv-connection'),html=sessionRing(n);
+        if(ring._ring!==html){ring.innerHTML=html;ring._ring=html}
         const time=tr.querySelector('.srv-time');
         if(time&&metricsAllowed())time.innerHTML=timing(n);
       });
@@ -222,6 +274,7 @@
       window.serverManage?.(act,folder||region||undefined);return;
     }
     const n=nodeBoardCatalog().find(n=>n.key===key);if(!n){render();return}
+    if(act==='latency')return refreshLatency(n,b);
     if(act==='edit'&&canEdit(...editArgs(n))){window.serverManage?.(...editArgs(n));return}
     if(!['nodemon','dkops','swarm','monitor'].includes(act)||!canAccess(act))return;
     if(act==='swarm'&&(n.kind!=='machine'||swOpsMachineRole(n.source)!=='manager'))return;
