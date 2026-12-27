@@ -28,8 +28,26 @@ button,select,input{font:inherit;color:inherit;min-width:0}button,select{cursor:
 .node small{margin:0 0 3px}.identity-line{display:flex;align-items:baseline;gap:10px}.identity-line b{font-size:16px}.identity-line code{font:13px Consolas,monospace;color:#345474}
 @media(max-width:910px){.drawer .head{grid-template-columns:1fr;gap:12px}.head .specs div:first-child{padding-left:0;border:0}.head .node{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.node small{margin:0}.head .device{display:none}.head .specs{border-top:1px solid #dce5f2;padding-top:10px}}
 @media(max-width:550px){.detail-title{padding:8px 10px 6px 13px}.drawer .head{margin:0 10px;padding:11px 12px;gap:9px}.head .node{gap:5px 12px}.identity-line b{font-size:14px}.identity-line code{font-size:12px}.head .specs{grid-template-columns:1fr 1.2fr;gap:9px 0}.head .specs div{gap:1px;padding-left:14px}.head .specs div:nth-child(odd){padding-left:0;border:0}.head .specs div small{font-size:11px}.head .specs div b{font-size:13px}.drawer .bar{padding:0 12px;margin-top:0}}
+.drawer{position:relative;container-type:inline-size;min-width:0}
+.grip{position:absolute;z-index:3;inset:0 auto 0 -6px;width:13px;cursor:ew-resize;touch-action:none;display:grid;place-items:center}
+.grip:before{content:"";display:block;width:5px;height:48px;border-radius:8px;background:#91a8c5;box-shadow:0 0 0 3px #f4f8ff}
+.grip:hover:before,.grip:focus-visible:before,.resizing .grip:before{background:var(--blue)}
+.resizing{user-select:none;cursor:ew-resize}
+@media(min-width:821px){.drawer{width:clamp(740px,var(--drawer-width,1080px),96vw)}}
+@media(max-width:820px){.grip{display:none}.drawer{width:100%}}
+@container(max-width:870px){
+ .drawer .head{grid-template-columns:1fr;gap:10px}
+ .head .node{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .head .device{display:none}
+ .head .specs{max-width:none;border-top:1px solid var(--bd);padding-top:9px}
+ .head .specs div:first-child{padding-left:0;border:0}
+ .drawer .tabs{gap:13px}
+ .drawer .tabs button{font-size:13px}
+ .drawer .metric{padding:10px}
+}
+@container(max-width:550px){.head .node{gap:4px 10px}.drawer .tabs button{font-size:12px}}
 </style></head><body><div class="shell"><aside><div class="brand"><span data-icon="cloud"></span><b>CloudDeploy</b></div><div class="cap">基础设施</div><button data-go="servers"></button><button data-go="detail"></button><div class="cap">交付与自动化</div><button data-go="tasks"></button><button data-go="history"></button><small style="margin-top:auto;padding:10px">交互原型 · 模拟数据</small></aside><main><div class="row"><span class="crumb">CloudDeploy　 /　 云运维工作台</span><div class="mobile"><button data-go="tasks"></button><button data-go="detail"></button></div><small>模拟数据</small></div><div id="body" style="display:contents"></div></main></div>
-<div class="shade" hidden><div class="drawer" role="dialog" aria-modal="true" aria-label="机器详情"><header class="detail-title"><h2 id="detail-name">节点详情</h2><button class="close" aria-label="关闭" data-go="servers">×</button></header><div class="head"></div><div class="bar"><div class="tabs" id="views"></div><div class="tools" id="options"></div></div><div class="content"></div></div></div><dialog></dialog><script>
+<div class="shade" hidden><div class="drawer" role="dialog" aria-modal="true" aria-label="机器详情"><div class="grip" role="separator" aria-label="拖动调整详情宽度" tabindex="0" aria-orientation="vertical" title="左右拖动调整宽度，双击恢复默认"></div><header class="detail-title"><h2 id="detail-name">节点详情</h2><button class="close" aria-label="关闭" data-go="servers">×</button></header><div class="head"></div><div class="bar"><div class="tabs" id="views"></div><div class="tools" id="options"></div></div><div class="content"></div></div></div><dialog></dialog><script>
 const $=s=>document.querySelector(s),icons={"server": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h.01m0 11h.01m4-11h6m-6 11h6\"/>", "cloud": "<path d=\"M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 10a4 4 0 0 1-1 8z\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2\"/>", "key": "<circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m11.5 11.5 9 9m-5-5 3-3m-6 0 3-3\"/>", "terminal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 9 3 3-3 3m6 0h4\"/>", "folder": "<path d=\"M3 8V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z\"/><path d=\"M3 9h18\"/>", "network": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"2\" y=\"16\" width=\"7\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"16\" width=\"7\" height=\"6\" rx=\"1.5\"/><path d=\"M12 8v4m-7 4v-4h14v4\"/>", "shield": "<path d=\"m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6zm-4 10 3 3 5-6\"/>", "refresh": "<path d=\"M20 7v5h-5M4 17v-5h5\"/><path d=\"M6.1 6.1A8 8 0 0 1 20 12M4 12a8 8 0 0 0 13.9 5.9\"/>", "coins": "<circle cx=\"9\" cy=\"9\" r=\"6\"/><path d=\"M15 8a6 6 0 1 1-7 7m1-9v6m-2-4h4m-4 2h4\"/>", "folderCheck": "<path d=\"M3 8V5h6l2 2h10v13H3zM8 14l3 3 5-6\"/>"};
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.server)+'</svg>';
 const pages={tasks:['定时任务','calendar'],history:['执行记录','clock'],servers:['服务器管理','server'],detail:['机器详情','activity']};
@@ -95,8 +113,45 @@ shade.hidden=true;
 if(page==='servers'||page==='detail'){servers();if(page==='detail')openDetail(0,0)}else tasks(page==='history')
 }
 function go(p){if(location.hash==='#'+p)route();else location.hash=p}
+const drawer=$('.drawer'),grip=$('.grip'),widthKey='preview.nodeDrawer.width';
+let desired=1080,drag=null;
+try{desired=Number(localStorage.getItem(widthKey))||1080}catch{}
+function setWidth(value,save=false){
+ const max=Math.max(740,Math.floor(innerWidth*.96));
+ const width=Math.min(max,Math.max(740,Math.round(value)));
+ drawer.style.setProperty('--drawer-width',width+'px');
+ grip.setAttribute('aria-valuemin',740);grip.setAttribute('aria-valuemax',max);
+ grip.setAttribute('aria-valuenow',width);grip.setAttribute('aria-valuetext',width+' 像素');
+ if(save){desired=width;try{localStorage.setItem(widthKey,width)}catch{}}
+}
+function resetWidth(){desired=1080;try{localStorage.removeItem(widthKey)}catch{}setWidth(desired)}
+grip.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||drag||innerWidth<=820)return;
+ drag={x:e.clientX,width:drawer.getBoundingClientRect().width,id:e.pointerId};
+ grip.setPointerCapture(e.pointerId);document.body.classList.add('resizing')
+};
+grip.onpointermove=e=>{if(drag?.id===e.pointerId)setWidth(drag.width+drag.x-e.clientX)};
+function endDrag(save){
+ if(!drag)return;
+ const id=drag.id;drag=null;
+ if(grip.hasPointerCapture(id))grip.releasePointerCapture(id);
+ document.body.classList.remove('resizing');
+ setWidth(save?drawer.getBoundingClientRect().width:desired,save)
+}
+grip.onpointerup=e=>{if(drag?.id===e.pointerId)endDrag(true)};
+grip.onpointercancel=grip.onlostpointercapture=()=>endDrag(false);
+grip.ondblclick=resetWidth;
+grip.onkeydown=e=>{
+ if(e.key==='Home')resetWidth();
+ else if(['ArrowLeft','ArrowRight'].includes(e.key))setWidth(drawer.offsetWidth+(e.key==='ArrowLeft'?32:-32),true);
+ else return;
+ e.preventDefault();
+};
+window.addEventListener('resize',()=>{endDrag(false);setWidth(desired)});
+window.addEventListener('blur',()=>endDrag(false));
+setWidth(desired);
 window.onhashchange=route;
-window.onkeydown=e=>{if(e.key==='Escape'&&!shade.hidden)go('servers')};
+window.onkeydown=e=>{if(e.key==='Escape'&&!shade.hidden){if(drag)endDrag(false);else go('servers')}};
 document.onclick=e=>{
 if(e.target===shade)return go('servers');
 const b=e.target.closest('button');if(!b)return;
