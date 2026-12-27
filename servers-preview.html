@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; form-action 'none'; base-uri 'none'"><title>服务器管理与机器可见性 · CloudDeploy · 云资源运维工作台</title></head>
+<body style="margin:0"><cloud-deploy-preview style="display:block;height:100dvh"></cloud-deploy-preview>
+<template id="cd-template"><style>
+:host{display:block;isolation:isolate;contain:layout style paint}
+*{box-sizing:border-box}
+.app{--bg:#f0f3f6;--paper:#fff;--soft:#f6f8fa;--ink:#182a3a;--muted:#687b8c;--line:#dee5eb;--accent:#206d80;--red:#bd3c49;--amber:#9c6214;--green:#19805b;--tint:color-mix(in srgb,var(--accent) 9%,var(--paper));--bd:var(--line);--t1:var(--ink);--t2:var(--ink);--t3:var(--muted);--acc:var(--accent);--bg1:var(--paper);--bg2:var(--soft);height:100%;display:grid;grid-template-columns:208px minmax(0,1fr);background:var(--bg);color:var(--ink);font:13px/1.55 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;position:relative;overflow:hidden;color-scheme:light}
+.app.dark{--bg:#121a22;--paper:#1b2631;--soft:#202e3b;--ink:#e8f0f6;--muted:#9db1c1;--line:#334453;--accent:#70c3d3;--green:#69d5ab;--amber:#efbc75;--red:#ff8b95;color-scheme:dark}
+h1,h2,h3,h4,p,pre{margin:0}h1{font-size:21px;letter-spacing:-.4px}h2{font-size:17px}h3{font-size:14px}small,.muted{color:var(--muted);font-size:12px}button,input,select,textarea{font:inherit;border-radius:6px;padding:6px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);max-width:100%;min-width:0}button,select,summary{cursor:pointer}button{white-space:nowrap;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,button.active{background:var(--tint);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 36%,var(--line))}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}input[type=checkbox]{accent-color:var(--accent)}button.primary{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:600}button.link,.bare{border:0;background:transparent;color:var(--accent);padding:4px 6px}button.danger{color:var(--red)}.ico{width:17px;height:17px;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.row,.bar,.tabs,.top,.pagehead,.cardhead,.pager,.brand,.navitem,.account,.doc-tabs,.drawer-title{display:flex;align-items:center;gap:10px}.row,.bar,.pagehead{flex-wrap:wrap}.push{margin-left:auto}.pad{padding:16px}.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.split,.grid24,.stats{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:14px}.split>*,.grid24>*,.stats>*{min-width:0;grid-column:span 12}.grid24>.big{grid-column:span 15}.grid24>.small{grid-column:span 9}.stats>*{grid-column:span var(--span,6)}.stat,.card,.box,.rail{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}.card{overflow:hidden}.stat{padding:15px 17px;position:relative;overflow:hidden}.stat strong{display:block;font-size:26px;letter-spacing:-.5px;line-height:1.4;margin:4px 0}.stat .ico{position:absolute;right:15px;top:16px;color:var(--accent);width:20px;height:20px}.cardhead,.drawer-title{padding:13px 16px;min-height:49px;border-bottom:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}.cardhead:empty{display:none}.cardhead h3{font-weight:650}.cardhead button{font-size:12px}.bar{padding:11px 14px;border-bottom:1px solid var(--line)}.tabs{flex:none;gap:22px;border-bottom:1px solid var(--line);overflow:auto;min-height:38px}.tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);border-radius:0;padding:8px 1px}.tabs button.active{border-bottom-color:var(--accent);color:var(--accent);font-weight:650}.card .tabs{padding:0 14px}.scroll{overflow:auto;min-height:0}.tablewrap{overflow:auto;min-width:0;max-width:100%;min-height:0}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:13px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{position:sticky;top:0;z-index:2;background:var(--soft);font-size:12px;font-weight:550;color:var(--muted)}td button{font-size:12px;padding:4px 9px}td small{display:block;margin-top:2px}tbody tr:last-child td{border:0}tbody tr:hover{background:var(--soft)}tr[data-act]{cursor:pointer}.badge{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:550;background:color-mix(in srgb,currentColor 9%,transparent)}.badge:before,.dot{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}.red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}.blue{color:var(--accent)}.gray{color:var(--muted)}.mono,code,pre,.console{font:12px/1.7 Consolas,monospace}.console,pre{overflow:auto;white-space:pre-wrap;word-break:break-word;background:#11202d;color:#daebf2;border-radius:7px;padding:16px;margin:0}.console{min-height:175px}details{padding:10px 0}summary{color:var(--accent)}
+.sidebar{min-height:0;display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line);z-index:12;overflow:hidden}.brand{padding:20px 17px;line-height:1.25}.brand strong{font-size:17px;letter-spacing:-.6px}.brand small{display:block;font-size:10px;letter-spacing:1px;margin-top:4px}.logo{display:grid;place-items:center;min-width:33px;height:33px;border-radius:10px;background:var(--accent);color:var(--paper)}.logo .ico{width:23px;height:23px}.find{display:flex;align-items:center;margin:0 12px 9px;background:var(--soft);color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:7px;gap:6px}.find input{background:transparent;border:0;padding:0;width:100%;font-size:12px;outline:none}.find small{font-size:10px;white-space:nowrap}.menu{flex:1;min-height:0;overflow:auto;padding:0 10px 14px}.navitem,.navgroup{width:100%;background:none;border:0;justify-content:flex-start;text-align:left;padding:8px 11px;gap:11px;margin:1px 0}.navitem{color:color-mix(in srgb,var(--ink) 84%,var(--muted))}.navitem.active{font-weight:650;background:var(--tint);color:var(--accent)}.navgroup{font-size:11px;color:var(--muted);margin-top:10px;font-weight:600}.navgroup .ico{width:13px}.count{margin-left:auto;padding:1px 6px;border-radius:8px;background:var(--tint);font-size:10px;color:var(--accent)}.account{padding:11px 16px;border-top:1px solid var(--line);flex:none}.avatar{display:grid;place-items:center;border-radius:50%;height:31px;width:31px;background:var(--tint);color:var(--accent);font-weight:650}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}.top{padding:0 18px;height:52px;flex:none;background:var(--paper);border-bottom:1px solid var(--line)}.top .bare,.account .bare{color:var(--muted)}.doc-tabs{padding:6px 18px;gap:6px;overflow:auto;flex:none;border-bottom:1px solid var(--line);background:var(--soft)}.doc-tabs button{font-size:12px;padding:4px 10px;border-color:transparent;background:none;color:var(--muted)}.doc-tabs .active{color:var(--accent);background:var(--paper);border-color:var(--line);font-weight:600}.doc-tabs .ico{width:14px;height:14px}.doc-tabs span{font-size:15px;line-height:15px;padding:0 1px;color:var(--muted)}.content{padding:16px 20px;overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:14px;scrollbar-gutter:stable}.content>*{flex-shrink:0}.pagehead{justify-content:space-between}.content>.fill{flex:1;min-height:320px;overflow:hidden}.pager{padding:9px 12px;border-top:1px solid var(--line);flex:none}.pager button,.pager select{padding:4px 8px}.panel{display:flex;flex-direction:column;min-height:0}.panel>.tablewrap{flex:1}.rail{grid-column:span 4;overflow:auto;padding:12px}.rail+.panel{grid-column:span 20}.rail button{width:100%;border:0;justify-content:space-between;background:transparent;padding:9px 10px;gap:7px}.rail button.active,.rail button:hover{color:var(--accent);background:var(--tint)}.rail h3{font-size:13px;padding:6px 10px}.rail hr{border:0;border-top:1px solid var(--line);margin:12px 0}.layer,.scrim{position:absolute;inset:0;background:rgb(13 30 45/.36);z-index:50;display:flex;justify-content:flex-end}.layer:empty,.scrim{display:none}.drawer{width:min(760px,94%);height:100%;display:flex;flex-direction:column;background:var(--bg);box-shadow:-8px 0 36px #0002;animation:slide .2s ease-out}.drawer-title{background:var(--paper);flex:none}.drawerbody{overflow:auto;flex:1;padding:16px}.drawerbody>.card+.card{margin-top:12px}.drawerbody .split{grid-template-columns:minmax(0,1fr)}.drawerbody .split>*{grid-column:1/-1}.drawerbody .stats{gap:8px}.drawerbody .stat{padding:11px}.drawerbody .stat strong{font-size:20px}.drawerbody .stat .ico{display:none}.tracks{height:5px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.tracks i{display:block;height:100%;background:currentColor;border-radius:6px}.chart{width:100%;height:auto;display:block;max-height:210px}.machine{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) 28% 14%;gap:8px;align-items:center;text-align:left;padding:10px 12px;background:var(--soft);margin-top:8px}.machine b{overflow:hidden;text-overflow:ellipsis}.machine strong{text-align:right}.machine i{display:grid;place-items:center;font-style:normal;background:var(--paper);border-radius:50%;width:24px;height:24px}.sk{background:linear-gradient(90deg,var(--line) 33%,var(--paper) 50%,var(--line) 67%);background-size:230% 100%;display:block;min-width:52px;height:11px;border-radius:5px;animation:sweep 1.3s linear infinite}.sk+.sk{margin-top:7px;width:76%}.hint{border-radius:7px;background:var(--tint);padding:11px 14px;color:var(--accent);line-height:1.75}.info{width:18px;height:18px;border-radius:50%;padding:0;border-color:var(--accent);color:var(--accent);font:bold 13px Georgia}.tip{max-width:min(345px,90%);padding:15px;line-height:1.75;position:absolute;border:1px solid var(--line);border-radius:9px;background:var(--paper);box-shadow:0 8px 30px #0002;z-index:60}.login{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,var(--tint),transparent 60%),var(--bg);z-index:100;padding:18px}.login .card{width:min(395px,100%);padding:28px}.login .brand{padding:0 0 20px}.login input{width:100%}.login label{display:grid;gap:6px}
+@keyframes slide{from{transform:translateX(100%)}}@keyframes sweep{from{background-position:100%}to{background-position:0%}}
+.app.fold{grid-template-columns:0 minmax(0,1fr)}.fold .sidebar{visibility:hidden}
+@media(max-width:1100px){.app{grid-template-columns:185px minmax(0,1fr)}.content{padding:13px}.grid24>.big,.grid24>.small{grid-column:span 24}.rail{grid-column:span 5}.rail+.panel{grid-column:span 19}.stats,.split,.grid24{gap:10px}.stat{padding:12px}.stat .ico{display:none}}
+@media(max-width:860px){.app,.app.fold{grid-template-columns:minmax(0,1fr)}.sidebar{position:absolute;inset:0 auto 0 0;width:225px;visibility:hidden}.app.mobile .sidebar{visibility:visible}.app.mobile .scrim{display:block;z-index:11}.rail,.rail+.panel,.split>*{grid-column:span 24}.rail{display:flex;overflow:auto;padding:5px;flex:none}.rail button{width:auto}.rail h3,.rail hr,.rail .region{display:none}.grid24.fill{display:flex;flex-direction:column}.rail+.panel{flex:1}.doc-tabs{padding:5px 10px}.top{padding:0 10px;gap:6px}.top .crumb{display:none}.content{padding:10px;gap:10px;scrollbar-gutter:auto}.stat{padding:10px}.stat strong{font-size:21px}.bar input{max-width:160px}}
+@media(max-width:600px){.stats>*{grid-column:span 12}.app .hide-sm{display:none}.top{height:46px}.pagehead h1{font-size:18px}.bar,.pad,.cardhead,.drawerbody{padding:10px}.pager{gap:5px;padding:7px;flex-wrap:wrap}.bar,.row{gap:6px}.tabs{gap:16px}.drawer{width:97%}.machine{grid-template-columns:20px minmax(0,1fr) 31% 16%;font-size:11px;padding:9px 5px;gap:4px}.machine code{font-size:10px}.machine i{width:19px;height:19px}.app input,.app select{min-width:0}.bar input{flex:1;min-width:100px}.app .content>.fill{min-height:360px}td,th{padding:9px 10px}.stats,.split,.grid24{gap:8px}.top .badge{font-size:10px}.drawer-title{padding:10px}.app .pager select{max-width:72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.recent{width:100%;border:0;border-radius:0;padding:14px 16px;border-bottom:1px solid var(--line);justify-content:flex-start;text-align:left;gap:11px;white-space:normal}.recent:last-child{border:0}.recent small{display:block}.regiongrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.regionbox{display:grid;text-align:left;justify-content:stretch;gap:8px;padding:11px 13px}.regionbox i{height:6px;flex:1;border-radius:3px;background:currentColor}.regionbox .row{gap:5px}.dly-primary{background:var(--accent);color:var(--paper)}.card>.row,.card>.stack{padding:12px 15px}.card>.row+.row{padding-top:0}.card>.console{margin:12px}.card>.row input{max-width:100%}.card>.row>.btn{flex-shrink:0}.card>p{padding:12px 16px}.drawerbody>.stack>.row{flex-wrap:wrap}.card>.chart{padding:12px}.app .grid24.fill{grid-template-rows:minmax(0,1fr)}.content>.grid24:not(.fill)>.small>.card{height:100%}.content>.grid24:not(.fill)>.small>.card>.recent{min-height:68px}.app .rail{grid-column:span 4}.app .rail+.panel{grid-column:span 20}.app .rail button{min-height:34px}.content>.grid24>.small{min-width:0}.drawerbody .card>div.stack{padding:14px}.content .card>.pad{overflow:auto}@media(max-width:1100px){.app .rail{grid-column:span 5}.app .rail+.panel{grid-column:span 19}}@media(max-width:600px){.regiongrid{gap:8px}.regionbox{padding:8px}.app .rail{flex-shrink:0}.recent{padding:10px}.app .recent{gap:6px}.row .mono{overflow-wrap:anywhere}.app .card>.row{padding:10px}} .machine{height:auto;white-space:normal;grid-template-columns:24px minmax(0,1fr) auto auto}.resources{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.resources span{display:grid;gap:3px;border-left:1px solid var(--line);padding-left:9px}.resources b{font-size:15px}.resources small{font-size:11px}.boxes{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.boxes article{display:grid;gap:8px;border:1px solid var(--line);padding:12px;border-radius:8px;background:var(--soft)}@media(max-width:650px){.resources{grid-template-columns:repeat(3,1fr)}.boxes{grid-template-columns:1fr}.resources b{font-size:12px}.resources small{font-size:10px}} .drawerbody>.stack{gap:12px}.drawerbody .machine{margin:0}.drawerbody .machine+.machine{margin-top:10px}
+.drawerbody .meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-size:12px;color:var(--ink)}
+.meta>span{display:flex;align-items:center;gap:8px;padding:0 14px;line-height:1.3}
+.meta>span+span{border-left:1px solid var(--line)}.meta>span:first-child{padding-left:0}
+.drawerbody .meta small{color:var(--muted);font-size:12px}
+.ev-heading{display:flex;align-items:stretch;gap:22px;padding:0 15px;border-bottom:1px solid var(--line)}
+.ev-heading button{border:0;background:transparent;color:var(--muted);padding:12px 0 10px;border-radius:0;border-bottom:2px solid transparent;font-weight:600}
+.ev-heading button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.ev-heading button:hover{color:var(--accent)}.ev-pane[hidden]{display:none}.ev-high{color:var(--accent)}
+.ev-pane th,.ev-pane td{padding:10px 12px;font-size:12px}.ev-pane .tablewrap{max-height:290px}
+.drawerbody .ev-pane td:first-child,.drawerbody .ev-pane th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line)}
+.drawerbody .ev-pane th:first-child{background:var(--soft);z-index:3}
+.drawerbody .ev-pane td:first-child{z-index:1}.drawerbody .ev-pane td:last-child,.drawerbody .ev-pane th:last-child{text-align:right}
+.drawerbody .ev-pane td small{font-size:11px}.drawerbody .chart{height:124px}.drawerbody .card>.chart{padding:4px 12px}
+.drawerbody .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.drawerbody .stat{grid-column:auto;border:none;border-radius:0;padding:2px 12px}
+.drawerbody .stat+.stat{border-left:1px solid var(--line)}.drawerbody .stat:first-child{padding-left:0}.drawerbody .stat strong{font-size:18px;margin:3px 0}
+.drawerbody .stat small:empty{display:none}.drawerbody .card.pad.stack{gap:9px}
+@media(max-width:660px){.drawerbody .meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}.meta>span,.meta>span+span{padding:0;border:0}.meta>span:nth-child(2){grid-column:1/-1;grid-row:2}.meta>span:last-child{grid-column:1/-1}.ev-heading{gap:14px;padding:0 10px}.ev-heading button{font-size:12px}.drawerbody .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.drawerbody .stat:nth-child(3){border:0;padding-left:0}.ev-pane th,.ev-pane td{padding:9px}.drawerbody .meta>span:first-child{grid-column:1/-1}}
+.app .doc-tabs>button,.app .tabs>button{flex:none}
+.app *{scrollbar-width:none}.app *::-webkit-scrollbar{display:none}
+.fhead,.fbar,.variants,.farea,.farea button,.fops,.fcounts,.fbar label{display:flex;gap:10px;align-items:center}
+.fhead,.fbar{flex-wrap:wrap}.fhead{gap:12px}.variants{padding:3px;background:var(--paper);border:1px solid var(--line);gap:3px;border-radius:9px}
+.variants button{font-size:12px;padding:5px 11px;border:0;color:var(--muted)}.variants button.active{background:var(--tint);color:var(--accent);font-weight:650}
+.fleet{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fleet .flist,#frows{flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
+#frows .tablewrap{flex:1;overscroll-behavior:contain}
+.fleet .fbar{padding:12px 15px;border-bottom:1px solid var(--line)}
+.fbar label{border-radius:7px;border:1px solid var(--line);padding:0 10px;color:var(--muted);max-width:100%}.fbar label input{border:0;background:none;outline:none;width:190px;padding-left:0}.fbar label:focus-within{border-color:var(--accent)}
+.fcounts{margin-left:auto;gap:17px;font-size:12px}.fcounts b{font-size:15px}
+.farea{flex:none;overflow:auto;gap:5px}.farea button{padding:7px 13px;color:var(--muted);background:transparent;border:1px solid transparent}
+.farea button.active{background:var(--paper);color:var(--accent);border-color:var(--line);font-weight:650}
+.farea small{font-size:11px;color:inherit;opacity:.85}
+.tree{display:grid;grid-template-columns:174px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.tree .farea{flex-direction:column;align-items:stretch;background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:10px}
+.tree h3{padding:9px}.tree .farea button{justify-content:space-between}.tree .farea .active{background:var(--tint);border-color:transparent}
+.fleet td,.fleet th{padding:10px 13px;font-size:12px}.fleet table{border-collapse:separate}.fleet td:first-child,.fleet th:first-child{position:sticky;left:0;background:var(--paper);z-index:2;box-shadow:1px 0 var(--line)}
+.fleet th:first-child{z-index:4;background:var(--soft)}
+.fleet tr:hover td{background:var(--soft)}.fleet .hostName{color:var(--ink);padding:0;font-size:13px}.hostName:hover{color:var(--accent)}
+.lamp{width:8px;height:8px;border-radius:50%;background:#9babbc;box-shadow:0 0 0 3px #9babbc1a;margin:0 3px}
+.lamp.ready{background:#378ded;box-shadow:0 0 0 3px #378ded1a}.lamp.bad{background:#d64455;box-shadow:0 0 0 3px #d644551a}
+.fleet .scope{color:var(--muted);padding:3px 0}.fleet .scope:hover{color:var(--accent)}
+.fcell{display:grid;gap:5px;min-width:46px}.fcell b{font-weight:550}.fcell i{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.fcell i span{display:block;height:100%;background:var(--green)}
+.fcell.hot i span{background:var(--red)}.fcell.warm i span{background:var(--amber)}
+.fops{gap:6px}.fops button{padding:5px 4px}.fleet td:last-child{width:1%}
+.fedit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}.fedit label{display:grid;gap:7px;font-weight:600}.fedit .row{grid-column:1/-1}.fedit input,.fedit select{font-weight:400;width:100%}
+@media(max-width:1000px){.tree{display:flex}.tree .farea{padding:4px;flex-direction:row}.tree h3{display:none}.fleet td,.fleet th{padding:9px}.fcounts{margin:0}}
+@media(max-width:640px){.fhead{gap:8px}.variants{margin-left:auto}.variants button{font-size:11px;padding:4px 7px}.fhead .row{margin:0}.fedit{grid-template-columns:minmax(0,1fr)}.fleet .fbar{padding:9px;gap:8px}.fbar label{flex:1;min-width:110px}.fbar input{min-width:0}.fcounts{gap:12px}.fleet .farea button{padding:5px 8px}.fleet .fops{display:grid;grid-template-columns:auto auto;gap:0}.fleet th:nth-child(n+4):not(:last-child),.fleet td:nth-child(n+4):not(:last-child){display:none}.fleet td,.fleet th{padding:8px 6px;font-size:11px}.fleet .hostName,.fops button{font-size:11px}.fleet td:first-child small{font-size:10px}.fleet td:first-child{max-width:110px;white-space:normal;overflow-wrap:anywhere}.fleet .hostName{white-space:normal;overflow-wrap:anywhere}.fleet .fops button{padding:4px}.fleet .pager{font-size:11px}}
+.narrowHealth{display:none}@media(min-width:641px){.fleet td .narrowHealth{display:none}}@media(max-width:640px){.fleet td .narrowHealth{display:block}} @media(max-width:640px){
+.fleet .fops{display:flex;flex-wrap:nowrap;gap:3px;min-width:max-content}
+.fleet .fops button:is([data-act=fleetNode],[data-act=fleetSsh],[data-act=fleetCluster]){display:none}
+.fleet td:last-child,.fleet th:last-child{width:auto;text-align:right}
+.fleet .fops{justify-content:flex-end}.fleet .fops button{flex:none}
+.fleet .hostName{font-weight:650;color:var(--accent)}
+.fleet td:nth-child(3) small{font-size:10px}
+}
+@media(max-width:355px){.fleet td:nth-child(3),.fleet th:nth-child(3){display:none}}
+</style>
+<div class="app">
+<aside class="sidebar"><div class="brand"></div><label class="find"><span></span><input type="search" placeholder="搜索功能" aria-label="搜索功能"><small>Ctrl K</small></label><nav class="menu"></nav><div class="account"></div></aside>
+<div class="scrim" data-act="menu"></div>
+<div class="stage"><header class="top"></header><div class="doc-tabs"></div><main class="content"></main></div><div class="layer"></div>
+</div></template>
+<script>
+(()=>{'use strict';
+const root=document.querySelector('cloud-deploy-preview').attachShadow({mode:'open'});
+root.append(document.querySelector('#cd-template').content.cloneNode(true));
+const pick=s=>root.querySelector(s),app=pick('.app'),actions=Object.create(null),ui={page:'dashboard',tab:0,open:['dashboard','servers','swarm'],closed:new Set()};
+const names={dashboard:'工作台',bastion:'堡垒机会话',monitor:'SSH 终端',deploy:'应用部署',milestones:'版本里程碑',upload:'文件与存储',xfer:'传输记录',terminal:'命令终端',nodeboard:'节点大看板',monitoralerts:'监控告警',nodemon:'节点监控',dkops:'Docker 运维',swarm:'Swarm 集群',scripts:'脚本管理',opsmon:'预警中心',notify:'通知设置',scheduler:'定时任务',logs:'操作日志',users:'用户与权限','api-test':'接口测试','external-api':'接口管理','api-docs':'接口文档',config:'系统设置',login:'登录'};
+const groups={'基础设施':['bastion','monitor','servers','swarm'],'监控与告警':['nodeboard','monitoralerts','opsmon'],'交付与自动化':['deploy','upload','scripts','scheduler'],'系统管理':['users','logs','external-api','config']};
+const paths={cloud:'M6 18a4 4 0 1 1 1-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1-1 7Z',dashboard:'M3 10l9-7 9 7v11H3ZM9 21v-8h6v8',bastion:'M14 4a5 5 0 1 0 6 8 5 5 0 0 0-6-8ZM12 12l-9 9m3-3 2 2m1-5 2 2',monitor:'M2 4h20v16H2ZM6 9l3 3-3 3m6 0h5',terminal:'M4 6l6 6-6 6m9 0h7',deploy:'M3 12 21 3l-7 18-3-7ZM11 14 21 3',milestones:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',upload:'M2 5h8l2 3h10v12H2Z',xfer:'M3 8h17l-4-4M21 16H4l4 4',nodeboard:'M3 4h18v14H3ZM8 21h8M5 12h4l2-5 3 8 2-4h3',monitoralerts:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4ZM10 20q2 3 4 0',nodemon:'M3 3v18h18M7 16l4-7 4 4 6-8',dkops:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10',swarm:'M9 3h6v5H9ZM2 16h6v5H2ZM16 16h6v5h-6ZM12 8v4M5 16v-4h14v4',scripts:'M5 2h10l4 4v16H5ZM9 10l-2 3 2 3m6-6 2 3-2 3',opsmon:'M12 2l10 18H2ZM12 9v4m0 3v.5',notify:'M2 5h20v14H2ZM2 5l10 8L22 5',scheduler:'M3 5h18v16H3ZM7 3v5m10-5v5M3 10h18M8 15h3',logs:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',users:'M9 3a4 4 0 1 0 .1 0M2 21v-2a7 6 0 0 1 14 0v2M16 4q6 3 0 6m2 4q4 1 4 6','api-test':'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18','external-api':'M13 4h7v7m0-7L10 14M10 6H4v14h14v-6','api-docs':'M12 5Q7 2 2 4v16q5-2 10 0 5-2 10 0V4q-5-2-10 1v15',config:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8Zm6 6h4v4h-4ZM6 16h4v4H6Z',login:'M11 3h10v18H11M3 12h12m-5-5 5 5-5 5',menu:'M3 6h18M3 12h18M3 18h18',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',refresh:'M20 5v6h-6M4 19v-6h6M20 11A8 8 0 0 0 5 8m-1 5a8 8 0 0 0 15 3',theme:'M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z',search:'M10 3a7 7 0 1 0 .1 0M15 15l6 6'};
+const icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]||paths.dashboard}"/></svg>`;
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+function badge(text,color='gray'){return `<span class="badge ${color}">${esc(text)}</span>`}
+function btn(text,act,kind=''){return `<button type="button" class="${kind}" data-act="${esc(act)}">${text}</button>`}
+function jump(page,text=names[page]){return `<button class="link" data-go="${page}">${text} →</button>`}
+function tabs(items){return '<div class="tabs">'+items.map((x,i)=>`<button class="${ui.tab===i?'active':''}" data-tab="${i}">${x}</button>`).join('')+'</div>'}
+function card(title,body,extra=''){return `<section class="card">${title||extra?`<div class="cardhead"><h3>${title}</h3>${extra}</div>`:''}${body}</section>`}
+function table(columns,rows){return `<div class="tablewrap"><table><thead><tr>${columns.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>').join('')||`<tr><td colspan="${columns.length}" class="muted">暂无匹配记录</td></tr>`}</tbody></table></div>`}
+function stats(items){return `<div class="stats" style="--span:${Math.floor(24/items.length)}">${items.map(([k,v,h],i)=>`<div class="stat"><span class="muted">${k}</span>${icon(['nodeboard','bastion','monitoralerts','deploy'][i])}<strong>${v}</strong><small>${h||''}</small></div>`).join('')}</div>`}
+function chart(data){const hi=Math.max(1,...data),lo=Math.min(...data)*.8;const d=data.map((x,i)=>(i?'L':'M')+(13+i*570/Math.max(1,data.length-1))+' '+(136-(x-lo)*116/(hi-lo))).join(' ');return `<svg class="chart" viewBox="0 0 600 165"><path d="M13 20H583M13 58H583M13 97H583M13 136H583" stroke="var(--line)" stroke-dasharray="4 3"/><path d="${d}V136H13Z" fill="var(--accent)" opacity=".09"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><text x="13" y="158" fill="var(--muted)" font-size="11">−15 min</text><text x="555" y="158" fill="var(--muted)" font-size="11">当前</text></svg>`}
+const logo=`<span class="logo">${icon('cloud')}</span><div><strong>CloudDeploy</strong><small>云资源运维工作台</small></div>`;
+pick('.brand').innerHTML=logo;pick('.find span').innerHTML=icon('search');
+pick('.account').innerHTML=`<span class="avatar">林</span><div><b>林运维</b><br><small>系统管理员</small></div><button class="bare push" title="退出至登录页" data-go="login">${icon('login')}</button>`;
+function drawMenu(q=''){
+ const link=k=>`<button data-go="${k}" class="navitem ${k===ui.page?'active':''}">${icon(k)}${names[k]}${k==='monitoralerts'?'<span class="count">'+alerts.filter(a=>a.state===1).length+'</span>':''}</button>`;
+ const show=k=>(names[k]+k+(k==='servers'?'机器 大区 Docker 节点详情 可见性':k==='deploy'?'版本里程碑':k==='monitoralerts'?'通知设置':k==='external-api'?'接口测试 接口文档':k==='upload'?'传输记录':'')).toLowerCase().includes(q.toLowerCase());
+ pick('.menu').innerHTML=(show('dashboard')?link('dashboard'):'')+Object.entries(groups).map(([label,keys])=>{const list=keys.filter(show),hide=!q&&ui.closed.has(label);return list.length?`<button class="navgroup" data-group="${label}">${label}<span class="push">${icon(hide?'right':'down')}</span></button>`+(hide?'':list.map(link).join('')):''}).join('');
+}
+function closeDrawer(){pick('.layer').replaceChildren();pick('.stage').inert=false;pick('.sidebar').inert=false}
+function drawer(title,html){pick('.layer').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true"><div class="drawer-title"><h2>${title}</h2>${btn('关闭 ×','close')}</div><div class="drawerbody">${html}</div></aside>`;pick('.stage').inert=true;pick('.sidebar').inert=true;pick('.drawer-title button').focus()}
+function go(page){if(page!==ui.page&&['swarm','servers'].includes(page)){fleet.state='';fleet.q='';fleet.page=1}if(page==='nodemon'||page==='dkops')page='servers';if(!Object.hasOwn(names,page))return;closeDrawer();app.classList.remove('mobile');pick('.find input').value='';ui.page=page;ui.tab=0;ui.closed.delete(Object.keys(groups).find(g=>groups[g].includes(page)));if(!ui.open.includes(page)&&page!=='login')ui.open.push(page);render();pick('.content').scrollTop=0;pick('.doc-tabs .active')?.scrollIntoView({inline:'nearest',block:'nearest'})}
+function render(){
+ pick('.tip')?.remove();pick('.login')?.remove();drawMenu(pick('.find input').value);
+ const p=ui.page,area=Object.keys(groups).find(k=>groups[k].includes(p))||'CloudDeploy';
+ pick('.top').innerHTML=btn(icon('menu'),'menu','bare')+`<span class="crumb muted">${area}　/</span><b>${names[p]}</b><span class="push"></span>${badge('模拟环境','blue')}${btn(icon('refresh')+'<span class="hide-sm">刷新</span>','refresh')}<button title="切换明暗主题" data-act="theme" class="bare">${icon('theme')}</button><button title="告警记录" class="bare" data-go="monitoralerts">${icon('monitoralerts')}</button>`;
+ pick('.doc-tabs').innerHTML=ui.open.map(k=>`<button data-go="${k}" class="${k===p?'active':''}">${icon(k)}${names[k]}${k==='dashboard'?'':`<span data-remove="${k}" title="关闭标签">×</span>`}</button>`).join('');
+ const body=pick('.content');
+ if(p==='login'){body.innerHTML='';app.insertAdjacentHTML('beforeend',`<div class="login"><div class="card stack"><div class="brand">${logo}</div><h1>登录工作台</h1><label>账号<input readonly value="demo.admin"></label><label>密码<input type="password" readonly value="prototype"></label>${btn('进入演示环境','enter','primary')}<small>离线原型 · 仅使用模拟账号</small></div></div>`);return}
+ if(p==='scripts'){body.innerHTML=jobPage();return}if(p==='servers'){body.innerHTML=rackPage();return}
+ if(p==='config'&&rightsTab){body.innerHTML=aclPage();return}
+ if(p==='swarm'){body.innerHTML=fleetPage();return}
+ const quick={deploy:['milestones'],upload:['xfer'],monitor:['terminal','xfer'],monitoralerts:['notify'],'external-api':['api-test','api-docs'],opsmon:['notify']};
+ const links=(quick[p]||[]).map(k=>jump(k)).join('');
+ const pageBody=p==='dashboard'?home():p==='nodeboard'?board():p==='monitoralerts'?alertPage():['opsmon','notify','scheduler'].includes(p)?automation(p):['monitor','terminal','bastion','xfer','milestones','upload','deploy'].includes(p)?delivery(p):['nodemon','dkops','swarm','scripts','logs'].includes(p)?ops(p):admin(p);
+ body.innerHTML=(p==='config'?btn('机器可见性','rightList'):'')+(p==='dashboard'?'':`<div class="pagehead"><h1>${names[p]}</h1><div class="push row">${links}</div>${p==='nodeboard'?'<small>20 个节点 · 15:42:08</small>':''}</div>`)+pageBody
+}
+actions.enter=()=>go('dashboard');actions.close=closeDrawer;actions.theme=()=>app.classList.toggle('dark');actions.menu=()=>app.classList.toggle(innerWidth<=860?'mobile':'fold');
+actions.refresh=()=>{render();const list=Array.from(root.querySelectorAll('.content tbody tr'));if(!list.length){const cards=root.querySelectorAll('.content .stat strong');cards.forEach((el,i)=>sweep(el,i));return}
+ list.forEach((tr,i)=>{if(ui.page==='nodeboard'&&i%3===0)return;Array.from(tr.cells).forEach((el,j)=>{if(!el.querySelector('button,input,select')&&(ui.page!=='nodeboard'||j>0&&j<5))sweep(el,i)})})}
+function sweep(el,i){const old=el.innerHTML;el.style.height=el.offsetHeight+'px';el.style.width=el.offsetWidth+'px';el.innerHTML='<span class="sk"></span>'+(ui.page==='nodeboard'?'<span class="sk"></span>':'');setTimeout(()=>{if(el.isConnected){el.innerHTML=old;el.style.height='';el.style.width=''}},ui.page==='nodeboard'?650+(i*653)%4050:400+i%6*110)}
+const regions=['中国大陆','亚太','北美','开发'],machines=Array.from({length:20},(_,i)=>({name:['manager','worker-01','worker-02','pass','dns-boss'][i%5],ip:'10.'+Math.floor(i/5)+'.0.'+(20+i%5),area:regions[Math.floor(i/5)],cpu:(11+i*13)%86,mem:[93.6,89.1,85.4][i]||(38+i*9)%79,disk:i===5?91.2:(26+i*7)%74}));
+const metrics=['内存使用率过高','数据盘容量告警','Swarm 服务副本不足','节点心跳超时','CPU 使用率过高','Docker 容器离线'],categories=['系统资源','系统资源','Swarm','节点断联','系统资源','Docker'],levels=['','待处理','已确认','已恢复','静默 / 抑制'],colors=['','red','amber','green','blue'],vals=['93.6%','91.2%','1 / 3','128 秒','97.4%','未运行'],limits=['80%','85%','3 / 3','60 秒','90%','运行中'];
+const alerts=Array.from({length:48},(_,id)=>({id,k:id%6,state:[1,1,2,1,3,4,1,3][id%8],time:new Date(Date.UTC(2026,11,26,15,42-id*8)).toISOString().slice(11,19),nodes:id?[machines[(id*5+Math.floor(id/4))%20]]:machines.slice(0,3)}));
+const filters={status:0,q:'',area:'',kind:'',size:20,page:1},alRules=metrics.map((m,i)=>[m,categories[i],limits[i],'全部大区',true]),policies=[['节点断联降噪','节点心跳超时','Docker 采集失败','同一机器',true],['集群采集异常','节点心跳超时','Swarm 采集失败','同一机器',true]],windows=[['亚太存储扩容','亚太 · worker-01','16:00 — 17:00','数据卷扩容',true],['网关升级','北美 · manager','15:00 — 16:00','服务升级',true]];
+const options=(items,value)=>items.map(x=>`<option ${value===x?'selected':''}>${esc(x)}</option>`).join('');
+const meter=v=>`<div class="row"><b>${v}%</b></div><div class="tracks" style="min-width:92px"><i class="${v>=90?'red':v>=75?'amber':'green'}" style="width:${v}%"></i></div>`;
+const actBtn=(name,act,value,style='link')=>`<button class="${style}" data-act="${act}" data-key="${esc(value)}">${name}</button>`;
+function home(){
+ const recent=alerts.slice(0,6).map(a=>`<button data-act="incident" data-key="${a.id}" class="recent"><span class="dot ${colors[a.state]}"></span><div><b>${metrics[a.k]}</b><small>${a.nodes[0].area} · ${a.nodes.length>1?'3 台机器':a.nodes[0].name}</small></div><strong class="push ${colors[a.state]}">${vals[a.k]}</strong><small>${a.time.slice(0,5)}</small></button>`).join('');
+ const regionsHTML=regions.map((region,i)=>`<button class="regionbox" data-act="regional" data-key="${region}"><span class="row"><b>${region}</b><small class="push">5 台</small></span><span class="row">${machines.slice(i*5,i*5+5).map(m=>`<i class="${m.mem>=85||m.disk>=85?'amber':'green'}"></i>`).join('')}</span></button>`).join('');
+ return `<div class="pagehead"><h1>运维概览</h1><div class="row"><small class="hide-sm">12 月 26 日　15:42:08</small>${btn(icon('terminal')+' SSH 终端','shell')}${btn(icon('deploy')+' 应用部署','publish','primary')}</div></div>`+
+ stats([['监控节点','20','4 个大区 · 20 台在线'],['堡垒机会话','12','2 个即将到期'],['待处理告警',`<span class="red">${alerts.filter(a=>a.state===1).length}</span>`,'最近 24 小时'],['今日部署','8 次','8 次成功 · 0 次回滚']])+
+ `<div class="grid24"><div class="stack big">${card('节点资源趋势',`<div class="pad"><div class="row"><i class="dot blue"></i>CPU 均值 <b>32.8%</b><span class="muted push">最近 15 分钟</span></div>${chart([19,24,21,28,23,35,32,28,34,38,33,39,29,28,34,32.8])}</div>`,navButton('节点详情','Node',machines.indexOf(m)))}${card('大区概览',`<div class="pad regiongrid">${regionsHTML}</div>`,jump('nodeboard','全部节点'))}</div><div class="small">${card('最近告警',recent,jump('monitoralerts','全部告警'))}</div></div>`+
+ card('最近部署',table(['服务','大区','版本','状态','发布时间','操作'],['cloud-app','cloud-boss','cloud-dns'].map((x,i)=>[x,regions[i],'v2.8.'+(17-i),badge('已完成','green'),['15:30','14:51','12:20'][i],jump('milestones','版本记录')])),jump('deploy','部署中心'))
+}
+actions.shell=()=>go('monitor');actions.publish=()=>go('deploy');
+let boardArea='';
+actions.regional=e=>{boardArea=e.dataset.key;go('nodeboard')};
+function board(){const list=machines.filter(m=>!boardArea||boardArea===m.area);
+ return `<section class="panel card fill"><div class="bar">${['',...regions].map(x=>actBtn(x||'全部节点','regional',x,x===boardArea?'active':'')).join('')}<small class="push">${list.length} 个节点</small></div>`+table(['大区 / 机器','CPU','内存','磁盘','采样时间','操作'],list.map(m=>[`<b>${m.area} · ${m.name}</b><small>${m.ip}</small>`,meter(m.cpu),meter(m.mem),meter(m.disk),'15:42:08',actBtn('实时详情','machine',machines.indexOf(m))]))+'</section>'}
+actions.machine=e=>{const m=machines[e.dataset.key];drawer(m.area+' · '+m.name,`<div class="stack"><div class="row"><b>${m.ip}</b>${badge('在线','green')}<span class="push">${navButton('节点详情','Node',machines.indexOf(m))}</span></div>${stats([['CPU',m.cpu+'%'],['内存',m.mem+'%'],['磁盘',m.disk+'%']])}${card('内存趋势',chart([40,45,36,51,57,51,59,63,m.mem]))}${card('进程排查',table(['进程','PID','关联容器','RSS'],[['java',633341,'cloud-app','1.2 GB'],['mysqld',631115,'mysql','1.0 GB'],['dockerd',1701,'—','146 MB']]))}</div>`)};
+function alertPage(){
+ let nav=tabs(['告警记录','告警规则','告警抑制','维护窗口']);
+ if(ui.tab){
+ const n=ui.tab,title=['','告警规则','告警抑制','维护窗口'][n],rows=[null,alRules,policies,windows][n];
+ return nav+`<div class="pagehead"><div class="row"><h1>${title}</h1>${n>1?btn('i','help','info'):''}</div>${btn('＋ 新建'+['','规则','抑制策略','维护窗口'][n],'newPolicy','primary')}</div>`+card('',table([[],['规则名称','类型','阈值','范围','状态','操作'],['策略名称','根因规则','被抑制规则','匹配范围','状态','操作'],['计划','范围','时间窗口','原因','状态','操作']][n],rows.map((r,i)=>[...r.slice(0,4).map(esc),badge(r[4]?'已启用':'已停用',r[4]?'green':'gray'),actBtn(r[4]?'停用':'启用','togglePolicy',i)+actBtn('编辑','editPolicy',i)])))}
+ const f=filters,base=alerts.filter(a=>(!f.area||a.nodes[0].area===f.area)&&(!f.kind||categories[a.k]===f.kind)&&[metrics[a.k],...a.nodes.flatMap(m=>[m.name,m.ip,m.area])].join(' ').toLowerCase().includes(f.q.toLowerCase())),list=base.filter(a=>!f.status||a.state===f.status);
+ const pages=Math.max(1,Math.ceil(list.length/f.size));f.page=Math.min(f.page,pages);
+ const rail=`<div class="rail"><h3>事件状态</h3>${levels.map((label,i)=>actBtn((label||'全部')+`<b class="${colors[i]}">${base.filter(a=>!i||a.state===i).length}</b>`,'statusFilter',i,i===f.status?'active':'')).join('')}<hr><h3>大区</h3>${['',...regions].map(x=>actBtn(x||'全部大区','areaFilter',x,'region '+(x===f.area?'active':''))).join('')}</div>`;
+ return nav+`<div class="grid24 fill">${rail}<section class="card panel"><div class="bar"><input type="search" id="aq" placeholder="搜索告警、机器、IP" value="${esc(f.q)}"><select id="ar">${options(['全部大区',...regions],f.area)}</select><select id="ak">${options(['全部类型',...new Set(categories)],f.kind)}</select>${btn('重置','reset','link')}<small class="push hide-sm">首次触发 ↓</small></div>`+
+ table(['告警事件','状态','大区 / 机器','触发值','阈值','首次触发','持续时间','操作'],list.slice((f.page-1)*f.size,f.page*f.size).map(a=>[`<i class="dot ${a.id%3?'amber':'red'}"></i> <b>${metrics[a.k]}</b><small>${categories[a.k]} · ALT-${1020-a.id}</small>`,badge(levels[a.state],colors[a.state]),`${a.nodes[0].area} · ${a.nodes.length>1?'3 台机器':a.nodes[0].name}<small>${a.nodes.length>1?a.nodes.map(m=>m.name).join('、'):a.nodes[0].ip}</small>`,`<b class="${a.state===3?'green':'red'}">${vals[a.k]}</b>`,limits[a.k],a.time,(a.id+3)+' 分 18 秒',actBtn('详情 →','incident',a.id)]))+
+ `<div class="pager">共 ${list.length} 条<select id="asize">${[10,20,50].map(n=>`<option value="${n}" ${f.size===n?'selected':''}>${n} / 页</option>`).join('')}</select><span class="push"></span>${btn('上一页','prev')} ${f.page} / ${pages} ${btn('下一页','next')}</div></section></div>`
+}
+actions.statusFilter=e=>{filters.status=+e.dataset.key;filters.page=1;render()};actions.areaFilter=e=>{filters.area=e.dataset.key;filters.page=1;render()};actions.reset=()=>{Object.assign(filters,{area:'',status:0,kind:'',q:'',page:1});render()};actions.prev=()=>{filters.page=Math.max(1,filters.page-1);render()};actions.next=()=>{filters.page++;render()};
+actions.help=e=>{const r=e.getBoundingClientRect(),b=app.getBoundingClientRect();app.insertAdjacentHTML('beforeend',`<div class="tip" style="left:${Math.max(8,Math.min(r.left-b.left,b.width-360))}px;top:${r.bottom-b.top+8}px">${ui.tab===2?'<h3>告警抑制</h3>根因告警触发时，暂停同一机器上关联规则的通知，仍保留记录。例如节点断联时，避免 Docker 和 Swarm 同时重复告警。':'<h3>维护窗口</h3>在指定时间内暂停所选机器和规则的通知，继续采集并保留记录。聚合告警需所有受影响机器均在维护范围内。'}</div>`)};
+let editing=-1;
+function policyForm(i){editing=i;const r=[null,alRules,policies,windows][ui.tab][i]||['','','',''],fields=[[],['规则名称','类型','阈值','范围'],['策略名称','根因规则','被抑制规则','匹配范围'],['计划','范围','时间窗口','原因']][ui.tab];drawer(i<0?'新建配置':'编辑配置',`<div class="card pad stack">${fields.map((x,j)=>`<label>${x}<input style="width:100%" class="pol" required value="${esc(r[j])}"></label>`).join('')}${btn('保存','savePolicy','primary')}</div>`)}
+actions.newPolicy=()=>policyForm(-1);actions.editPolicy=e=>policyForm(+e.dataset.key);actions.togglePolicy=e=>{let row=[null,alRules,policies,windows][ui.tab][e.dataset.key];row[4]=!row[4];render()};actions.savePolicy=()=>{const r=[null,alRules,policies,windows][ui.tab],fields=[...root.querySelectorAll('.pol')];if(fields.some(e=>!e.reportValidity()))return;r[editing<0?r.length:editing]=[...fields.map(x=>x.value),r[editing]?.[4]??true];closeDrawer();render()};
+let aid=0,part=0,who=0;
+function evidencePanel(title,views,selected){
+ const buttons=views.map(([name],i)=>`<button type="button" data-act="switchEvidence" data-index="${i}" aria-pressed="${i===selected}">${name}</button>`).join('');
+ return `<section class="card ev"><div class="ev-heading" role="group" aria-label="${title}">${buttons}</div>${views.map(([name,body],i)=>'<div class="ev-pane" aria-label="'+name+'" '+(selected===i?'':'hidden')+'>'+body+'</div>').join('')}</section>`;
+}
+actions.switchEvidence=button=>{
+ const host=button.closest('.ev'),i=+button.dataset.index;
+ host.querySelectorAll('.ev-heading button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ host.querySelectorAll('.ev-pane').forEach((p,j)=>p.hidden=i!==j);
+};
+function resourcePanels(m,k){
+ const offset=machines.indexOf(m)*100;
+ const procs=[['java',3412,'cloud-app',8.2,53.8,'8.6 GB'],['mysqld',2218,'mysql',14.7,18.8,'3.0 GB'],['nginx',1704,'nginx',1.6,0.5,'73 MB'],['dockerd',982,'—',2.8,1.2,'196 MB']];
+ function processList(idx){
+  const col=idx===4?'内存':'CPU';
+  return table(['进程','PID','关联容器',col+' ↓',idx===4?'CPU':'内存','RSS'],[...procs].sort((a,b)=>b[idx]-a[idx]).map(p=>['<b>'+p[0]+'</b>',p[1]+offset,p[2],'<b class="ev-high">'+p[idx]+'%</b>',p[7-idx]+'%',p[5]]));
+ }
+ const docker=table(['Docker 容器','运行状态 / 时长','CPU','内存 / 限额','容器占比','系统占比'],[
+ ['<b>cloud-app</b><small>cloud-app:2.8.17</small>',k===5?badge('退出 · 137','red'):badge('运行 2 天','green'),k===5?'—':'8.2%',k===5?'—':'8.6 GB / 10 GB',k===5?'—':'86% ',k===5?'—':'53.8%'],
+ ['<b>mysql</b><small>mysql:8.0</small>',badge('运行 18 天','green'),'14.7%','3 GB / 6 GB','50%','18.8%'],
+ ['<b>nginx</b><small>nginx:1.24</small>',badge('运行 8 天','green'),'1.6%','73 MB / 1 GB','7.1%','0.5%']]);
+ const usage=evidencePanel('资源占用',[['内存占用进程',processList(4)],['CPU 占用进程',processList(3)],['容器占用',docker]],k===4?1:k===2||k===5?2:0);
+ const pct=k===1?91.2:m.disk;
+ const disks=table(['挂载点','设备','文件系统','已用 / 总量','使用率','Inode'],[['<b>/</b>','/dev/vda1','ext4',(pct*2).toFixed(1)+' GB / 200 GB', '<b class="'+(pct>85?'red':'ev-high')+'">'+pct+'%</b>','23%'],['<b>/data</b>','/dev/vdb1','xfs','70 GB / 500 GB','14%','7%']]);
+ const logs=table(['容器名称','日志路径','占用 ↓'],[['cloud-app','/var/lib/docker/containers/…/app-json.log','8.2 GB'],['nginx','/var/lib/docker/containers/…/nginx-json.log','2.4 GB'],['mysql','/var/lib/docker/containers/…/mysql-json.log','812 MB']]);
+ const storage=evidencePanel('磁盘分析',[['磁盘挂载',disks],['容器日志占用',logs]],0);
+ return k===1?storage+usage:usage+storage;
+}
+function showIncident(){
+ const a=alerts[aid],m=a.nodes[who],k=a.k;
+ const info=`<article class="card pad stack"><div class="row">${badge(aid%3?'重要':'紧急',aid%3?'amber':'red')}${badge(levels[a.state],colors[a.state])}<small class="push">12/26　${a.time}</small></div><h1>${metrics[k]}</h1>${stats([['触发值','<span class="red">'+vals[k]+'</span>'],['阈值',limits[k]],['影响机器',a.nodes.length+' 台'],['持续时间',(aid+3)+'分18秒']])}<div class="row">${a.state===1?btn('确认告警','ack','primary'):''}${a.state!==3?btn(a.state===4?'解除静默':'静默告警','silence'):''}${navButton('节点详情','Node',machines.indexOf(m))}</div></article>`;
+ const nodes=card(a.nodes[0].area,'<div class="pad">'+a.nodes.map((n,i)=>{
+ const mem=k===0&&aid?93.6:n.mem,cpu=k===4?97.4:n.cpu,disk=k===1?91.2:n.disk;
+ return actBtn(`<i>${i+1}</i><b>${n.name}</b><code>${n.ip}</code><small>${a.time}</small><span class="resources">${[['CPU',cpu+'%','8 核'],['内存',mem+'%',(mem*.16).toFixed(1)+' / 16 GB'],['磁盘',disk+'%',(disk*2)+' / 200 GB'],['网络','↑ 10 KB/s','↓ 100 KB/s'],['Swap','15%','0.3 / 2 GB']].map(([label,v,t],idx)=>`<span><small>${label}</small><b class="${[4,0,1][idx]===k?'red':''}">${v}</b><small>${t}</small></span>`).join('')}</span><span class="meta"><span><small>运行时间</small>18 天 6 小时</span><span><small>负载</small>1.02 / 1.64 / 1.65</span><span><small>系统版本</small>Linux 5.15 · x86_64</span></span>`,'chooseNode',i,'machine '+(i===who?'active':''))
+ }).join('')+'</div>',a.nodes.length+' 台机器');
+ const facts=[['进程','关联容器','RSS','java','cloud-app','8.6 GB'],['目录','类型','占用','/var/lib/docker','容器日志','91.2 GB'],['服务','期望','运行','qc_cloud-app',3,1],['连接','原因','时长','堡垒机','会话申请失败','128 秒'],['进程','关联容器','CPU','java','cloud-app','76%'],['容器','状态','退出码','cloud-app','Exited','137']][k];
+ const focus=[0,1,4].includes(k)?card(metrics[k].replace('过高','').replace('告警','')+' · '+m.name,chart([39,42,37,54,56,62,68,70,72,76,79,82,83,aid===0?m.mem:parseFloat(vals[k])]),'<small>近 15 分钟 · 阈值 '+limits[k]+'</small>'):card('异常明细',table(facts.slice(0,3),[facts.slice(3)]));
+ const detail=part===0?focus+resourcePanels(m,k):part===1?card('事件时间线',table(['时间','事件'],[[a.time,'首次触发 · '+vals[k]],['15:42:08',levels[a.state]]])):card('通知记录',table(['渠道','发送时间','结果'],[['邮件',a.time,badge('已发送','green')],['站内信',a.time,badge('已送达','green')]]));
+ drawer('告警详情　<small>ALT-'+(1020-aid)+'</small>',`<div class="stack">${info}${nodes}<div class="tabs">${['诊断与快照','事件时间线','通知记录'].map((x,i)=>actBtn(x,'incidentTab',i,part===i?'active':'')).join('')}</div>${detail}</div>`)
+}
+actions.incident=e=>{aid=+e.dataset.key;part=who=0;showIncident()};actions.chooseNode=e=>{who=+e.dataset.key;part=0;showIncident()};actions.incidentTab=e=>{part=+e.dataset.key;showIncident()};actions.ack=()=>{alerts[aid].state=2;render();showIncident()};actions.silence=()=>{alerts[aid].state=alerts[aid].state===4?1:4;render();showIncident()};
+
+
+const adD={
+ users:[['admin','系统管理员','管理员','启用'],['smile','Smile','运维工程师','启用'],['observer','观察者','只读用户','启用']],
+ roles:[['管理员','全部菜单','全部操作'],['运维工程师','节点监控、SSH、告警','查看、编辑'],['只读用户','工作台、监控','查看']],
+ groups:[['平台运维','3 人','中国生产、亚太生产'],['研发团队','5 人','中国预发']],
+ regions:[['中国生产','CN','3 台','启用'],['亚太生产','AP','2 台','启用'],['中国预发','PRE','2 台','启用']],
+ apps:[['监控平台','app-monitor','告警、节点','启用'],['发布平台','app-release','部署、版本','启用']],
+ projects:['Cloud Boss','运维接口'],project:0,op:0,doc:-1,response:'',url:'/users',method:'GET',body:'{}',settings:{},
+ ops:[['GET','/users','查询用户','用户管理'],['GET','/users/{id}','用户详情','用户管理'],['POST','/users','新增用户','用户管理'],['GET','/nodes','节点列表','节点管理'],['GET','/alerts','告警记录','告警管理']]
+};
+function adB(label,act,val='',kind=''){return '<button type="button" class="btn '+(kind==='primary'?'primary':'')+'" data-act="'+act+'" data-val="'+esc(val)+'">'+label+'</button>'}
+function adInput(label,name,val='',type='text'){return '<label class="stack"><span>'+esc(label)+'</span><input name="'+esc(name)+'" type="'+type+'" value="'+esc(val)+'"></label>'}
+function adTable(head,rows,mode){return table([...head,'操作'],rows.map((r,i)=>[...r.map((v,j)=>v==='启用'?badge(v,'green'):j===0?'<strong>'+esc(v)+'</strong>':esc(v)),adB('编辑','ad-edit',i)+adB('删除','ad-delete',i)]))}
+function adRows(){return ui.page==='users'?[adD.users,adD.roles,adD.groups][ui.tab]||adD.users:ui.page==='config'?adD.regions:adD.apps}
+function adTitle(title,sub,buttons=''){return '<header class="row"><div><h2>'+title+'</h2><p class="muted">'+sub+'</p></div><div class="row push">'+buttons+'</div></header>'}
+function adSelectOp(i){adD.op=i;adD.method=adD.ops[i][0];adD.url=adD.ops[i][1];adD.response='';render()}
+function admin(page){
+ let html='',d=adD;
+ if(page==='users'){
+  let tabsList=['账号','角色','用户组'],i=ui.tab||0,rows=[d.users,d.roles,d.groups][i]||d.users;
+  html=adTitle('用户与权限','账号、角色与资源范围',adB('+ 新增'+tabsList[i],'ad-new','','primary'))+
+   stats([['账号',d.users.length,'平台账号'],['角色',d.roles.length,'权限角色'],['用户组',d.groups.length,'资源范围']])+
+   card('权限管理',tabs(tabsList)+adTable([['账号','姓名','角色','状态'],['角色','菜单范围','操作权限'],['用户组','成员','资源范围']][i],rows));
+ }else if(page==='config'){
+  let i=ui.tab+1,labels=['部署配置','对象存储','外观设置'];
+  let body='<div class="split pad">'+
+   (i===1?adInput('镜像仓库','registry',d.settings.registry||'registry.example.com')+adInput('默认副本数','replicas',d.settings.replicas||'2','number')+adInput('健康检查路径','health',d.settings.health||'/monitor/health'):
+    i===2?adInput('服务地址','storage',d.settings.storage||'https://storage.example.com')+adInput('默认 Bucket','bucket',d.settings.bucket||'cloud-deploy'):
+    adInput('主题','theme',d.settings.theme||'浅色')+adInput('界面字号','font',d.settings.font||'14','number'))+'</div>';
+  html=adTitle('系统设置','部署、存储与外观',adB('保存配置','ad-config-save','','primary'))+
+   card('系统配置',tabs(labels)+body);
+ }else if(page==='api-test'){
+  let o=d.ops[d.op],tree=d.ops.map((x,i)=>'<div class="row"><span>'+badge(x[0],x[0]==='GET'?'green':'blue')+'</span>'+adB(esc(x[2]),'ad-op',i)+'</div><small class="muted mono">'+esc(x[1])+'</small>').join('');
+  html=adTitle('接口测试','Swagger 文档与请求调试',adB('+ 导入文档','ad-import','','primary'))+
+   '<div class="split">'+card('接口目录','<div class="pad stack"><span class="muted">项目 · '+esc(d.projects[d.project])+'</span><div class="row">'+d.projects.map((p,i)=>adB(esc(p),'ad-project',i)).join('')+'</div>'+tree+'</div>')+
+   card(esc(o[2]),'<div class="pad stack"><div class="row">'+adB(d.method,'ad-method')+'<input class="push mono" name="ad-url" value="'+esc(d.url)+'">'+adB('发送','ad-send','','primary')+'</div>'+
+    '<h3>请求参数</h3>'+adInput('Query 参数','ad-query',d.query||'')+adInput('鉴权方式','ad-auth',d.auth||'Bearer Token')+
+    '<label class="stack">JSON 正文<textarea name="ad-body" rows="5">'+esc(d.body)+'</textarea></label><h3>响应结果</h3>'+
+    (d.response?badge('200 OK','green'):'<span class="muted">等待发送</span>')+'<pre class="console">'+esc(d.response||'发送后显示模拟响应')+'</pre></div>')+'</div>';
+ }else if(page==='external-api'){
+  html=adTitle('接口管理','外部应用授权与调用记录',adB('接口文档','ad-docs')+adB('+ 添加应用','ad-new','','primary'))+
+   card('接入管理',tabs(['接入应用','调用日志'])+((ui.tab||0)===0?adTable(['应用名称','Client ID','授权范围','状态'],d.apps):
+   table(['时间','应用','接口','结果'],[['10:32:16','监控平台','GET /alerts',badge('200','green')],['10:30:08','发布平台','GET /nodes',badge('200','green')]])));
+ }else if(page==='api-docs'){
+  let groups=[...new Set(d.ops.map(o=>o[3]))];
+  html=adTitle('接口文档','CloudDeploy External API · OpenAPI 3.0',adB('返回接口管理','ad-external'))+
+   groups.map(g=>card(g,d.ops.map((o,i)=>o[3]===g?'<div class="pad stack"><div class="row">'+badge(o[0],o[0]==='GET'?'green':'blue')+
+    '<strong class="mono">'+esc(o[1])+'</strong><span class="muted">'+esc(o[2])+'</span><span class="push">'+adB(d.doc===i?'收起':'展开','ad-doc',i)+'</span></div>'+
+    (d.doc===i?adInput('请求路径','ad-doc-url',o[1])+adB('试运行','ad-try',i,'primary')+'<pre class="console">'+esc(d.response||'等待试运行')+'</pre>':'')+'</div>':'').join(''))).join('');
+ }
+ return '<div class="stack">'+html+'</div>';
+}
+function adForm(title,labels,values){
+ drawer(title,'<div class="stack pad">'+labels.map((x,i)=>adInput(x,'ad-f'+i,values[i]||'')).join('')+
+ '<div class="row">'+adB('取消','ad-close')+adB('保存','ad-save','','primary')+'</div></div>');
+}
+actions['ad-new']=()=>{adD.edit=-1;adD.labels=ui.page==='users'?[['账号','姓名','角色','状态'],['角色','菜单范围','操作权限'],['用户组','成员','资源范围']][ui.tab||0]:ui.page==='config'?['大区','编码','机器','状态']:['应用名称','Client ID','授权范围','状态'];adForm('新增',adD.labels,[])};
+actions['ad-edit']=el=>{let i=+el.dataset.val;adD.edit=i;adD.labels=ui.page==='users'?[['账号','姓名','角色','状态'],['角色','菜单范围','操作权限'],['用户组','成员','资源范围']][ui.tab||0]:ui.page==='config'?['大区','编码','机器','状态']:['应用名称','Client ID','授权范围','状态'];adForm('编辑',adD.labels,adRows()[i])};
+actions['ad-delete']=el=>{adD.edit=+el.dataset.val;drawer('确认删除','<div class="pad stack"><p>删除当前模拟记录？</p><div class="row">'+adB('取消','ad-close')+adB('确认删除','ad-confirm-delete','','primary')+'</div></div>')};
+actions['ad-confirm-delete']=()=>{adRows().splice(adD.edit,1);closeDrawer();render()};
+actions['ad-save']=()=>{let values=adD.labels.map((_,i)=>root.querySelector('[name="ad-f'+i+'"]')?.value||'');if(!values[0].trim())return;if(adD.edit<0)adRows().push(values);else adRows()[adD.edit]=values;closeDrawer();render()};
+actions['ad-close']=()=>closeDrawer();
+actions['ad-config-save']=()=>{root.querySelectorAll('input[name]').forEach(el=>adD.settings[el.name]=el.value);drawer('配置已保存','<div class="pad">'+badge('已保存','green')+'</div>')};
+actions['ad-op']=el=>adSelectOp(+el.dataset.val);
+actions['ad-project']=el=>{adD.project=+el.dataset.val;adD.op=0;adD.url=adD.ops[0][1];adD.method=adD.ops[0][0];adD.response='';render()};
+actions['ad-method']=()=>drawer('选择请求方法','<div class="pad row">'+['GET','POST','PUT','DELETE','PATCH'].map(m=>adB(m,'ad-set-method',m)).join('')+'</div>');
+actions['ad-set-method']=el=>{adD.method=el.dataset.val;closeDrawer();render()};
+actions['ad-send']=()=>{adD.url=root.querySelector('[name="ad-url"]')?.value||adD.url;adD.body=root.querySelector('[name="ad-body"]')?.value||'{}';adD.query=root.querySelector('[name="ad-query"]')?.value||'';adD.auth=root.querySelector('[name="ad-auth"]')?.value||'';adD.response=JSON.stringify({code:200,message:'模拟响应',data:[{id:1,status:'active'}]},null,2);render()};
+actions['ad-import']=()=>{drawer('导入 Swagger 文档','<div class="stack pad">'+adInput('文档地址','ad-import-url','https://apis.example.com/cloud-boss/swagger-ui.html')+adB('模拟导入','ad-import-save','','primary')+'</div>')};
+actions['ad-import-save']=()=>{adD.projects.push('模拟导入项目');adD.project=adD.projects.length-1;closeDrawer();render()};
+actions['ad-docs']=()=>go('api-docs');
+actions['ad-external']=()=>go('external-api');
+actions['ad-doc']=el=>{let i=+el.dataset.val;adD.doc=adD.doc===i?-1:i;adD.response='';render()};
+actions['ad-try']=()=>{adD.response=JSON.stringify({code:200,message:'模拟响应',data:[]},null,2);render()};
+
+
+const dly = {
+  machines: [
+    {name:'生产 Manager',ip:'10.0.0.234',area:'中国生产',type:'堡垒机',state:'有效',left:'42 分钟'},
+    {name:'worker-01',ip:'10.0.0.179',area:'中国生产',type:'堡垒机',state:'即将过期',left:'8 分钟'},
+    {name:'开发 禅道',ip:'10.10.0.6',area:'开发',type:'SSH 直连',state:'可连接',left:'—'},
+    {name:'海外 pass',ip:'192.0.2.106',area:'海外',type:'堡垒机',state:'无会话',left:'—'}
+  ],
+  jobs:[
+    {name:'cloud-app',area:'中国生产',version:'2.4.1',state:'已完成',time:'14:32'},
+    {name:'cloud-device',area:'海外',version:'2.3.8',state:'执行中',time:'14:28'},
+    {name:'cloud-boss',area:'开发',version:'2.4.0',state:'已完成',time:'13:46'}
+  ],
+  transfers:[
+    {name:'cloud-app-2.4.1.tar',machine:'生产 Manager',state:'传输中',size:'128 MB',progress:68},
+    {name:'access.log',machine:'开发 禅道',state:'已完成',size:'47.1 MB',progress:100}
+  ],
+  selected:0, terminal:[], logs:[], connected:false, keep:false, filter:'', file:'', logMode:'本地日志'
+};
+function dlyButton(label,action,id='',primary=false){
+  return '<button class="dly-btn '+(primary?'dly-primary':'')+'" data-act="'+esc(action)+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+}
+function dlyTone(s){return ['有效','可连接','已完成','运行中'].includes(s)?'green':['即将过期','执行中','传输中','等待'].includes(s)?'amber':['失败','已失效'].includes(s)?'red':'gray'}
+function dlyMachineTable(){
+  return table(['机器','大区','连接方式','会话状态','剩余时间','操作'],dly.machines.map((m,i)=>[
+    '<b>'+esc(m.name)+'</b><br><small class="mono muted">'+esc(m.ip)+'</small>',esc(m.area),esc(m.type),
+    badge(m.state,dlyTone(m.state)),esc(m.left),dlyButton(m.state==='无会话'?'申请会话':'打开终端',m.state==='无会话'?'dlyApply':'dlyConnect',String(i))
+  ]));
+}
+function dlyTerminal(){
+  const m=dly.machines[dly.selected];
+  return card('SSH 终端','<div class="pad stack"><div class="row">'+badge(dly.connected?'已连接':'未连接',dly.connected?'green':'gray')+
+    '<b>'+esc(m.name)+'</b><span class="muted mono">'+esc(m.ip)+'</span><span class="push">'+
+    dlyButton(dly.connected?'断开':'连接',dly.connected?'dlyDisconnect':'dlyReconnect','',!dly.connected)+'</span></div>'+
+    '<pre class="console" style="min-height:230px">'+esc(dly.connected?['Connected to '+m.ip,'root@'+m.name+':~$ ls -lah','total 48K','drwxr-xr-x  logs','-rw-r--r--  app.log',...dly.terminal].join('\n'):'选择机器后连接终端')+'</pre>'+
+    '<div class="row"><input class="dly-input mono" id="dly-command" placeholder="输入命令，按回车执行" '+(dly.connected?'':'disabled')+'><button data-act="dlyCommand" '+(dly.connected?'':'disabled')+'>执行</button>'+
+    dlyButton('清屏','dlyClear')+'</div></div>',dlyButton('传输记录','dlyXfer'));
+}
+function dlyFiles(){
+  return card('文件浏览','<div class="pad stack"><div class="row"><span class="mono">/opt/app/logs</span><span class="push">'+dlyButton('上传','dlyUpload')+' '+dlyButton('刷新','dlyFileRefresh')+'</span></div>'+
+    table(['文件名','大小','操作'],[['📁 archive','—',dlyButton('打开','dlyFolder')],['app.log','12.4 MB',dlyButton('下载','dlyDownload','app.log')],['gc.log','2.1 MB',dlyButton('下载','dlyDownload','gc.log')]])+'</div>');
+}
+function dlyLogs(){
+  return card('日志查询','<div class="pad stack"><div class="row">'+badge(dly.logMode,'blue')+
+    dlyButton('本地日志','dlyLogLocal')+dlyButton('Docker 日志','dlyLogDocker')+'</div>'+
+    '<div class="row"><input class="dly-input" id="dly-key" placeholder="关键词"><select id="dly-lines"><option>100 条</option><option>500 条</option><option>1000 条</option></select>'+
+    dlyButton('查询','dlyQuery','',true)+dlyButton('停止','dlyStop')+'</div>'+
+    '<pre class="console" style="min-height:180px">'+esc(dly.logs.length?dly.logs.join('\n'):'等待查询')+'</pre></div>');
+}
+function delivery(page){
+  if(page==='bastion')return '<div class="stack"><div class="row"><h2>堡垒机会话</h2><span class="push">'+dlyButton(dly.keep?'关闭自动续期':'开启自动续期','dlyKeep')+' '+dlyButton('申请记录','dlyApplyHistory')+'</span></div>'+
+    stats([['有效会话','1','剩余 42 分钟'],['即将过期','1','需要关注'],['无会话','1','可申请']])+card('机器会话',dlyMachineTable())+'</div>';
+  if(page==='monitor')return '<div class="stack"><div class="row"><h2>SSH 终端</h2><span class="push">'+dlyButton('新建标签','dlyPicker','',true)+'</span></div>'+
+    '<div class="row">'+dly.machines.map((m,i)=>dlyButton(m.name,'dlyConnect',String(i))).join('')+'</div>'+
+    dlyTerminal()+dlyFiles()+dlyLogs()+'</div>';
+  if(page==='terminal')return '<div class="stack"><div class="row"><h2>独立终端</h2><span class="push">'+dlyButton('选择连接','dlyPicker','',true)+'</span></div>'+dlyTerminal()+
+    card('快捷命令','<div class="pad row">'+['pwd','ls -lah','docker ps'].map(c=>dlyButton(c,'dlyQuick',c)).join('')+'</div>')+'</div>';
+  if(page==='deploy')return '<div class="stack"><div class="row"><h2>应用部署</h2><span class="push">'+dlyButton('新建部署','dlyNewDeploy','',true)+'</span></div>'+
+    stats([['部署任务',String(dly.jobs.length),'今日'],['执行中','1','区域串行'],['已完成','2','最近任务']])+
+    card('部署任务',table(['服务','大区','版本','状态','时间','操作'],dly.jobs.map((j,i)=>[esc(j.name),esc(j.area),esc(j.version),badge(j.state,dlyTone(j.state)),esc(j.time),dlyButton('详情','dlyJob',String(i))])))+'</div>';
+  if(page==='milestones')return '<div class="stack"><div class="row"><h2>版本里程碑</h2><span class="push">'+dlyButton('发布历史','dlyMilestoneHistory')+'</span></div>'+
+    card('服务版本',table(['服务','当前版本','上一版本','状态','操作'],dly.jobs.map((j,i)=>[esc(j.name),esc(j.version),esc('2.3.7'),badge(j.state,dlyTone(j.state)),dlyButton('查看历史','dlyJob',String(i))])))+'</div>';
+  if(page==='upload')return '<div class="stack"><h2>文件与存储</h2>'+card('成果物文件', '<div class="pad stack"><div class="row"><b>香港 MinIO</b>'+badge('可用','green')+'<span class="push">'+dlyButton('上传文件','dlyUpload','',true)+'</span></div>'+
+    table(['文件','大小','更新时间','操作'],[['cloud-app-2.4.1.tar','128 MB','今天 14:20',dlyButton('下载','dlyDownload','cloud-app-2.4.1.tar')],['cloud-boss-2.4.0.tar','96 MB','今天 13:40',dlyButton('下载','dlyDownload','cloud-boss-2.4.0.tar')]])+'</div>')+'</div>';
+  if(page==='xfer')return '<div class="stack"><div class="row"><h2>传输记录</h2><span class="push">'+dlyButton('清空已完成','dlyClearDone')+'</span></div>'+
+    card('文件传输',table(['文件','机器','状态','大小','进度','操作'],dly.transfers.map((t,i)=>[esc(t.name),esc(t.machine),badge(t.state,dlyTone(t.state)),esc(t.size),t.progress+'%',dlyButton(t.state==='传输中'?'停止':'详情',t.state==='传输中'?'dlyStopTransfer':'dlyTransfer',String(i))])))+'</div>';
+  return '';
+}
+actions.dlyKeep=()=>{dly.keep=!dly.keep;render()};
+actions.dlyApply=(el)=>{
+  const i=Number(el.dataset.id),m=dly.machines[i];
+  drawer('申请堡垒机会话','<div class="pad stack"><b>'+esc(m.name)+'</b><span class="muted mono">'+esc(m.ip)+'</span>'+
+    dlyButton('确认申请','dlyApplyConfirm',String(i),true)+'</div>');
+};
+actions.dlyApplyConfirm=(el)=>{
+  const m=dly.machines[Number(el.dataset.id)];m.state='有效';m.left='60 分钟';closeDrawer();render();
+};
+actions.dlyApplyHistory=()=>drawer('申请记录','<div class="pad">'+table(['机器','来源','时间','结果'],[
+  ['生产 Manager','自动续期','14:12',badge('有效','green')],['worker-01','手动申请','14:05',badge('有效','green')],
+  ['海外 pass','自动续期','13:58',badge('失败','red')]])+'</div>');
+actions.dlyConnect=(el)=>{
+  dly.selected=Number(el.dataset.id);dly.connected=true;dly.terminal=[];dly.logs=[];
+  closeDrawer();go('monitor');
+};
+actions.dlyPicker=()=>drawer('选择连接','<div class="pad">'+dlyMachineTable()+'</div>');
+actions.dlyDisconnect=()=>{dly.connected=false;render()};
+actions.dlyReconnect=()=>{dly.connected=true;render()};
+actions.dlyClear=()=>{dly.terminal=[];render()};
+function dlyRunCommand(command){
+  if(!dly.connected || !command.trim())return;
+  const m=dly.machines[dly.selected],cmd=command.trim();
+  const output=cmd==='pwd'?'/opt/app':cmd==='docker ps'?'CONTAINER       STATUS\ncloud-app       Up 2 days':
+    cmd==='ls'||cmd==='ls -lah'?'logs/  app.log  config.yml':'命令已在模拟终端执行';
+  dly.terminal.push('root@'+m.name+':~$ '+cmd,output);render();
+}
+actions.dlyCommand=()=>dlyRunCommand(root.querySelector('#dly-command')?.value||'');
+actions.dlyQuick=(el)=>dlyRunCommand(el.dataset.id||'');
+actions.dlyXfer=()=>go('xfer');
+actions.dlyUpload=()=>drawer('上传文件','<div class="pad stack"><label>选择文件 <input type="file" id="dly-upload-file"></label>'+
+  dlyButton('开始上传','dlyUploadConfirm','',true)+'</div>');
+actions.dlyUploadConfirm=()=>{
+  const file=root.querySelector('#dly-upload-file')?.files?.[0];
+  dly.transfers.unshift({name:file?.name||'sample.tar',machine:dly.machines[dly.selected].name,state:'已完成',
+    size:file?Math.max(1,Math.round(file.size/1024))+' KB':'1 MB',progress:100});
+  closeDrawer();render();
+};
+actions.dlyDownload=(el)=>{
+  dly.transfers.unshift({name:el.dataset.id,machine:dly.machines[dly.selected].name,state:'已完成',size:'12.4 MB',progress:100});
+  drawer('下载记录','<div class="pad">'+badge('已完成','green')+' <b>'+esc(el.dataset.id)+'</b><p>'+dlyButton('查看传输记录','dlyXfer')+'</p></div>');
+};
+actions.dlyFolder=()=>drawer('归档目录','<div class="pad">'+table(['文件','大小'],[['2026-12-22.log.gz','8.2 MB']])+'</div>');
+actions.dlyFileRefresh=()=>drawer('文件浏览','<div class="pad">'+badge('目录已刷新','green')+'</div>');
+actions.dlyLogLocal=()=>{dly.logMode='本地日志';dly.logs=[];render()};
+actions.dlyLogDocker=()=>{dly.logMode='Docker 日志';dly.logs=[];render()};
+actions.dlyQuery=()=>{
+  const key=(root.querySelector('#dly-key')?.value||'').trim();
+  const source=['14:32:01 INFO application started','14:32:04 WARN retry connection','14:32:09 INFO request completed'];
+  dly.logs=key?source.filter(l=>l.toLowerCase().includes(key.toLowerCase())):source;render();
+};
+actions.dlyStop=()=>{dly.logs.push('监听已停止');render()};
+actions.dlyNewDeploy=()=>drawer('新建部署','<div class="pad stack"><label>服务 <select id="dly-service"><option>cloud-app</option><option>cloud-device</option><option>cloud-boss</option></select></label>'+
+  '<label>大区 <select id="dly-area"><option>中国生产</option><option>开发</option><option>海外</option></select></label>'+
+  '<label>版本 <input id="dly-version" value="2.4.2"></label>'+dlyButton('创建任务','dlyDeployConfirm','',true)+'</div>');
+actions.dlyDeployConfirm=()=>{
+  dly.jobs.unshift({name:root.querySelector('#dly-service')?.value||'cloud-app',
+    area:root.querySelector('#dly-area')?.value||'中国生产',version:root.querySelector('#dly-version')?.value||'2.4.2',state:'执行中',time:'现在'});
+  closeDrawer();render();
+};
+actions.dlyJob=(el)=>{
+  const j=dly.jobs[Number(el.dataset.id)];
+  drawer('部署详情','<div class="pad stack"><h3>'+esc(j.name)+'</h3><div class="row">'+badge(j.state,dlyTone(j.state))+
+    '<span>'+esc(j.area)+' · '+esc(j.version)+'</span></div><pre class="console">准备成果物\n分发镜像\n更新服务\n健康检查</pre>'+
+    dlyButton('模拟回滚','dlyRollback',el.dataset.id)+'</div>');
+};
+actions.dlyRollback=(el)=>{
+  const j=dly.jobs[Number(el.dataset.id)];j.state='执行中';j.version='上一版本';closeDrawer();render();
+};
+actions.dlyMilestoneHistory=()=>drawer('发布历史','<div class="pad">'+table(['服务','版本','时间'],dly.jobs.map(j=>[esc(j.name),esc(j.version),esc(j.time)]))+'</div>');
+actions.dlyStopTransfer=(el)=>{dly.transfers[Number(el.dataset.id)].state='已停止';render()};
+actions.dlyTransfer=(el)=>{
+  const t=dly.transfers[Number(el.dataset.id)];
+  drawer('传输详情','<div class="pad stack"><h3>'+esc(t.name)+'</h3>'+badge(t.state,dlyTone(t.state))+
+    '<p>'+esc(t.machine)+' · '+esc(t.size)+' · '+t.progress+'%</p></div>');
+};
+actions.dlyClearDone=()=>{dly.transfers=dly.transfers.filter(t=>t.state!=='已完成');render()};
+root.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && e.target.id==='dly-command'){e.preventDefault();dlyRunCommand(e.target.value)}
+});
+
+
+// Operations pages, with local demonstration data only.
+const opmNodes=[
+ {name:'中国大陆 manager',role:'Manager',ip:'10.0.0.234',cpu:7,mem:58.4,disk:44.2,region:'中国大陆'},
+ {name:'中国大陆 worker1',role:'Worker',ip:'10.0.0.179',cpu:4.3,mem:74,disk:28.1,region:'中国大陆'},
+ {name:'中国大陆 worker2',role:'Worker',ip:'10.0.0.109',cpu:7.4,mem:56.7,disk:55.6,region:'中国大陆'},
+ {name:'中国大陆 预发中国',role:'独立节点',ip:'10.0.0.70',cpu:37.2,mem:77.8,disk:68.4,region:'中国大陆'},
+ {name:'中国大陆 pass',role:'独立 Swarm',ip:'10.0.0.125',cpu:6.9,mem:53.7,disk:14.5,region:'中国大陆'},
+ {name:'香港 DNS',role:'Worker',ip:'10.1.0.12',cpu:13.2,mem:61.5,disk:32.1,region:'香港'}
+];
+const opmContainers=[
+ ['cloud-app','cloud-app:1.0.5','运行中',23.6,'519 MiB'],
+ ['cloud-app-594147bd423e','cloud-app:1.0.5','运行中',12.8,'438 MiB'],
+ ['qc_dns-boss.1.k7n2','dns-boss:2.4','运行中',3.2,'228 MiB'],
+ ['mysql','mysql:8.0.11','运行中',14.4,'1.06 GiB'],
+ ['redis','redis:7','运行中',0.2,'16 MiB'],
+ ['nginx','nginx:1.26','运行中',1.1,'32 MiB'],
+ ['cloud-app-old','cloud-app:1.0.4','已停止',0,'—']
+];
+const opmServices=[['qc_cloud-app','3 / 3','正常','replicated','cloud-app:1.0.5'],['qc_dns-boss','2 / 2','正常','replicated','dns-boss:2.4'],['qc_kafka','1 / 2','副本不足','replicated','kafka:3.7'],['qc_redis','1 / 1','正常','replicated','redis:7']];
+const opmScripts=[['磁盘使用排查','Shell','只读','最近运行 14:30'],['容器状态检查','Shell','只读','最近运行 14:25'],['服务健康检查','Shell','只读','最近运行 13:10'],['日志归档检查','Python','只读','尚未运行']];
+const opmLines=[
+ '2026-12-26 14:45:12.031 INFO  [main] Application started in 3.21s',
+ '2026-12-26 14:45:13.284 INFO  [http-nio-8080] GET /monitor/health 200 12ms',
+ '2026-12-26 14:45:15.410 WARN  [pool-2] Connection pool usage 78%',
+ '2026-12-26 14:45:16.081 INFO  [worker-1] Task completed successfully',
+ '2026-12-26 14:45:17.902 ERROR [worker-2] Request timeout after 3000ms',
+ '2026-12-26 14:45:18.133 INFO  [worker-2] Retry completed'
+];
+const opmState={node:0,container:0,service:2,script:0,filter:'全部',logType:'Docker 日志',logSource:'cloud-app',live:false,lines:opmLines.slice(),interval:null,run:0};
+function opmNode(){return opmNodes[opmState.node]||opmNodes[0]}
+function opmActBtn(label,action,primary=false){return btn(label,action,primary?'primary':'')}
+function opmPick(title,items,actionPrefix){drawer(title,card('选择',items.map((x,i)=>'<div class="row">'+esc(x)+' <span class="push">'+opmActBtn('选择',actionPrefix+i)+'</span></div>').join('')))}
+function opmMeter(label,value){return '<div class="stack"><div class="row">'+esc(label)+' <b class="push mono">'+value.toFixed(1)+'%</b></div><div style="height:6px;background:var(--soft);border-radius:5px;overflow:hidden"><div style="height:100%;width:'+value+'%;background:'+(value>=75?'var(--amber)':'var(--green)')+';border-radius:5px"></div></div></div>'}
+function opmNodeHead(){return '<div class="row">'+badge('● 可连接','blue')+' <b>'+esc(opmNode().name)+'</b> <span class="muted mono">'+esc(opmNode().ip)+'</span><span class="push">'+opmActBtn('选择实例','opm-nodes')+'</span></div>'}
+function opmNodeDetail(){
+ const n=opmNode();
+ if(ui.tab===1)return table(['进程','PID','关联容器','CPU','内存','RSS'],[
+ ['java','633341','cloud-app','23.6%','5.2%','519 MiB'],['mysqld','631115','mysql','14.4%','10.1%','1.06 GiB'],['dockerd','348465','—','3.7%','0.3%','109 MiB']]);
+ if(ui.tab===2)return '<div class="pad">'+chart([12,18,15,23,21,28,n.cpu])+'<div class="muted">最近 15 分钟 · CPU 使用率</div></div>';
+ return '<div class="stack">'+stats([['CPU',n.cpu+'%','20 核'],['内存',n.mem+'%','10.7 GB / 31 GB'],['磁盘',n.disk+'%','240.9 GB / 747 GB']])+
+ card('实时资源','<div class="stack">'+opmMeter('CPU',n.cpu)+opmMeter('内存',n.mem)+opmMeter('磁盘 /',n.disk)+'</div>')+
+ card('系统信息',table(['项目','值'],[['系统','Linux 5.15.0 x86_64'],['负载','1.02 / 1.64 / 1.65'],['运行时间','2 月 18 天'],['TCP 连接','60']]))+'</div>';
+}
+function ops(page){
+ const n=opmNode();
+ if(page==='nodemon')return '<div class="stack">'+card('节点监控',opmNodeHead())+
+ tabs(['实时状态','进程排查','资源趋势'])+opmNodeDetail()+'</div>';
+ if(page==='dkops'){
+  const shown=opmContainers.map((v,i)=>({v,i})).filter(x=>opmState.filter==='全部'||x.v[2]===opmState.filter);
+  return '<div class="stack">'+card('Docker 运维',opmNodeHead())+
+  stats([['容器总数',String(opmContainers.length),'当前实例'],['运行中','6','容器'],['已停止','1','容器']])+
+  card('容器列表','<div class="row">'+['全部','运行中','已停止'].map((f,i)=>opmActBtn(f,'opm-filter'+i,opmState.filter===f)).join('')+'</div>'+
+  table(['名称','镜像','状态','CPU','内存','操作'],shown.map(({v,i})=>[esc(v[0]),esc(v[1]),badge(v[2],v[2]==='运行中'?'green':'gray'),v[2]==='运行中'?v[3]+'%':'—',esc(v[4]),opmActBtn('详情','opm-container'+i)])))+'</div>';
+ }
+ if(page==='swarm'){
+  const lists=[
+   table(['服务','运行 / 期望','状态','模式','镜像','操作'],opmServices.map((s,i)=>[esc(s[0]),s[1],badge(s[2],s[2]==='正常'?'green':'red'),s[3],esc(s[4]),opmActBtn('详情','opm-service'+i)])),
+   table(['节点','角色','地址','状态','操作'],opmNodes.map((v,i)=>[esc(v.name),v.role,v.ip,badge('Ready','green'),opmActBtn('详情','opm-node'+i)])),
+   table(['任务','节点','状态','更新时间'],[['qc_kafka.2','worker2',badge('Rejected','red'),'14:43:20'],['qc_cloud-app.1','worker1',badge('Running','green'),'14:40:12']])
+  ];
+  return '<div class="stack">'+stats([['服务','4','1 项副本不足'],['节点','6','Ready'],['运行副本','7','期望 8']])+tabs(['服务','节点','任务'])+card(['服务列表','节点列表','任务列表'][ui.tab]||'服务列表',lists[ui.tab]||lists[0])+'</div>';
+ }
+ if(page==='scripts')return '<div class="stack">'+card('脚本管理',opmNodeHead())+tabs(['脚本库','执行记录','定时任务'])+
+ card(['脚本库','执行记录','定时任务'][ui.tab]||'脚本库',ui.tab===1?
+ table(['脚本','状态','时间','操作'],[['磁盘使用排查',badge('成功','green'),'14:30',opmActBtn('输出','opm-output')]]):
+ ui.tab===2?table(['任务','表达式','状态'],[['容器状态检查','*/5 * * * *',badge('启用','green')]]):
+ table(['脚本','类型','权限','最近运行','操作'],opmScripts.map((s,i)=>[esc(s[0]),s[1],badge(s[2],'gray'),esc(s[3]),opmActBtn('运行','opm-script'+i,true)])))+'</div>';
+ if(page==='logs'){
+  return '<div class="stack">'+card('日志查询',opmNodeHead()+'<div class="row">'+['本地日志','Docker 日志'].map((v,i)=>opmActBtn(v,'opm-logtype'+i,opmState.logType===v)).join('')+
+  '<span class="muted">'+esc(opmState.logSource)+'</span>'+opmActBtn('选择日志','opm-logsource')+'</div><div class="row">'+opmActBtn('查询','opm-query',true)+opmActBtn(opmState.live?'停止监听':'实时监听','opm-live')+'</div>')+
+  card('日志控制台','<div class="row">'+badge(opmState.live?'监听中':'已停止',opmState.live?'green':'gray')+' <span class="muted">已查询 '+opmState.lines.length+' 条</span><span class="push">'+opmActBtn('清屏','opm-clear')+'</span></div><pre class="console">'+esc(opmState.lines.join('\n'))+'</pre>')+'</div>';
+ }
+ return '';
+}
+actions['opm-nodes']=()=>opmPick('选择机器实例',opmNodes.map(n=>n.name+' · '+n.ip),'opm-node');
+opmNodes.forEach((n,i)=>{actions['opm-node'+i]=()=>{opmState.node=i;closeDrawer();render()}});
+['全部','运行中','已停止'].forEach((f,i)=>{actions['opm-filter'+i]=()=>{opmState.filter=f;render()}});
+opmContainers.forEach((v,i)=>{actions['opm-container'+i]=()=>{opmState.container=i;drawer('容器详情',card(esc(v[0]),table(['项目','值'],[['镜像',esc(v[1])],['状态',badge(v[2],v[2]==='运行中'?'green':'gray')],['CPU',v[3]+'%'],['内存',esc(v[4])]]))+opmActBtn('查看日志','opm-container-logs',true))}});
+actions['opm-container-logs']=()=>{opmState.logType='Docker 日志';opmState.logSource=opmContainers[opmState.container][0];closeDrawer();go('logs')};
+opmServices.forEach((s,i)=>{actions['opm-service'+i]=()=>{opmState.service=i;drawer('Swarm 服务详情',card(esc(s[0]),table(['项目','值'],[['副本',s[1]],['状态',badge(s[2],i===2?'red':'green')],['镜像',esc(s[4])],['模式',s[3]]])))}});
+opmScripts.forEach((s,i)=>{actions['opm-script'+i]=()=>{opmState.script=i;drawer('运行脚本',card(esc(s[0]),'<div class="muted">目标 '+esc(opmNode().name)+'</div>'+opmActBtn('执行模拟','opm-execute',true)))}});
+actions['opm-execute']=()=>{opmState.run++;drawer('执行结果',card('模拟输出',badge('成功','green')+'<pre class="console">检查目标 '+esc(opmNode().ip)+'\n检查完成，未发现异常\n退出码 0</pre>'))};
+actions['opm-output']=()=>actions['opm-execute']();
+['本地日志','Docker 日志'].forEach((v,i)=>{actions['opm-logtype'+i]=()=>{opmState.logType=v;opmState.logSource=i?'cloud-app':'cloud-dns';render()}});
+actions['opm-logsource']=()=>opmPick('选择日志来源',opmState.logType==='Docker 日志'?opmContainers.map(c=>c[0]):['cloud-dns','cloud-app','nginx'],'opm-logsrc');
+opmContainers.forEach((v,i)=>{actions['opm-logsrc'+i]=()=>{opmState.logSource=opmState.logType==='Docker 日志'?v[0]:['cloud-dns','cloud-app','nginx'][i]||'cloud-dns';closeDrawer();render()}});
+actions['opm-query']=()=>{opmState.lines=opmLines.slice();render()};
+actions['opm-clear']=()=>{opmState.lines=[];render()};
+actions['opm-live']=()=>{opmState.live=!opmState.live;if(opmState.interval){clearInterval(opmState.interval);opmState.interval=null}
+ if(opmState.live)opmState.interval=setInterval(()=>{if(ui.page!=='logs'){clearInterval(opmState.interval);opmState.interval=null;opmState.live=false;return}
+ opmState.lines.push('2026-12-26 14:45:'+String(20+opmState.lines.length%40).padStart(2,'0')+'.120 INFO  [worker] Heartbeat OK');opmState.lines=opmState.lines.slice(-100);render()},2000);render()};
+
+
+const autoItems=[
+[[['中国大陆','¥ 2,846.30','¥ 500','正常'],['亚太','¥ 416.20','¥ 500','余额偏低'],['北美','¥ 1,920.00','¥ 500','正常']],[['*.cloud.example','2027-05-14','139 天','正常'],['gateway.example','2027-01-09','14 天','即将到期'],['console.example','2027-04-05','100 天','正常']]],
+[[['运维邮件','SMTP','告警组','已启用'],['发布通知','钉钉','交付组','已启用'],['值班中心','Webhook','监控组','未启用']],[['资源阈值告警','邮件','资源告警','已启用'],['服务恢复','站内信','恢复通知','已启用'],['应用发布','钉钉','部署通知','已启用']],[['15:42:08','资源阈值告警','邮件','已发送'],['15:34:15','应用发布','钉钉','已发送'],['15:27:23','服务恢复','站内信','已发送']]],
+[[['节点资源检查','每 1 分钟','15:42:00','运行中'],['堡垒机会话续期','每 5 分钟','15:40:00','运行中'],['证书有效期检查','每天 09:00','09:00:00','已完成'],['费用余额预警','每 30 分钟','15:30:00','运行中'],['归档清理','每天 03:00','03:00:00','已停用']]]];
+const autoTitles=[['费用余额','SSL 证书'],['通知账号','通知模板','发送记录'],['任务列表']],autoCols=[[['大区','可用余额','提醒阈值','状态'],['证书域名','过期日期','剩余时间','状态']],[['名称','渠道','接收对象','状态'],['名称','渠道','用途','状态'],['时间','通知','渠道','结果']],[['任务名称','执行周期','上次执行','状态']]];
+function autoTable(i,j){return card(autoTitles[i][j],table([...autoCols[i][j],'操作'],autoItems[i][j].map((x,k)=>[...x.slice(0,3).map(esc),badge(x[3],['正常','已启用','运行中','已完成','已发送'].includes(x[3])?'green':'amber'),actBtn('查看','autoShow',[i,j,k].join('-'))])))}
+function automation(p){
+ const i=['opsmon','notify','scheduler'].indexOf(p);
+ if(i===0)return tabs(['预警总览',...autoTitles[0]])+(ui.tab?autoTable(0,ui.tab-1):stats([['费用账户','3','3 个大区'],['余额偏低','1','亚太'],['即将到期','1','14 天后'],['下次检查','16:00','自动检查']])+autoTable(0,0)+autoTable(0,1));
+ if(i===1)return tabs(autoTitles[1])+autoTable(1,ui.tab);
+ return stats([['全部任务','5'],['运行中',autoItems[2][0].filter(x=>x[3]==='运行中').length],['已停用',autoItems[2][0].filter(x=>x[3]==='已停用').length],['最近执行','15:42']])+autoTable(2,0)
+}
+actions.autoShow=e=>{const [i,j,k]=e.dataset.key.split('-').map(Number),r=autoItems[i][j][k],read=i===1&&j===2;
+drawer(autoTitles[i][j],card(esc(r[0]),'<div class="pad stack">'+r.map((x,n)=>'<label class="stack">'+autoCols[i][j][n]+'<input '+(read||n===0?'readonly':'')+' value="'+esc(x)+'" class="au-field"></label>').join('')+(read?'<p>模拟消息已送达。</p>':actBtn('保存','autoSave',e.dataset.key,'primary'))+'</div>'))};
+actions.autoSave=e=>{const [i,j,k]=e.dataset.key.split('-').map(Number);autoItems[i][j][k]=Array.from(root.querySelectorAll('.au-field'),x=>x.value);closeDrawer();render()};
+root.addEventListener('click',e=>{
+ let el=e.target.closest('[data-act],[data-go],[data-tab],[data-remove],[data-group]');
+ if(!e.target.closest('.tip'))pick('.tip')?.remove();
+ if(e.target===pick('.layer'))return closeDrawer();
+ if(!el){const incident=e.target.closest('tbody tr')?.querySelector('[data-act="incident"]');if(incident)actions.incident(incident);return}
+ const d=el.dataset;
+ if(d.remove){ui.open=ui.open.filter(x=>x!==d.remove);if(ui.page===d.remove)go(ui.open.at(-1));else render();return}
+ if(d.group){if(ui.closed.has(d.group))ui.closed.delete(d.group);else ui.closed.add(d.group);drawMenu();return}
+ if(d.go){go(d.go);if(d.go==='nodeboard')actions.refresh();return}
+ if(d.tab!==undefined){ui.tab=+d.tab;render();return}
+ if(d.act&&typeof actions[d.act]==='function')actions[d.act](el)
+});
+root.addEventListener('input',e=>{const el=e.target;if(el.matches('.find input'))drawMenu(el.value);if(el.id==='aq'){filters.q=el.value;filters.page=1;const at=el.selectionStart;render();pick('#aq').focus();pick('#aq').setSelectionRange(at,at)}});
+root.addEventListener('change',e=>{const el=e.target;if(!['ar','ak','asize'].includes(el.id))return;filters[({ar:'area',ak:'kind',asize:'size'})[el.id]]=el.id==='asize'?+el.value:el.selectedIndex?el.value:'';filters.page=1;render()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){pick('.tip')?.remove();closeDrawer();app.classList.remove('mobile')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();app.classList.remove('fold');app.classList.add('mobile');pick('.find input').focus()}});
+names.servers='服务器管理';paths.servers='M3 3h18v7H3ZM3 14h18v7H3ZM6 6.5h2M6 17.5h2';
+const sites=regions.map((name,i)=>({name,code:['CN','AP','NA','DEV'][i],scope:['全部用户','用户组 · 海外运维','用户组 · 海外运维','用户组 · 开发'][i]}));
+const hosts=machines.map((m,i)=>({...m,area:Math.floor(i/5),id:i,role:['Manager','Worker','Worker','独立 Swarm','普通节点'][i%5],access:i%5===4||i>=15?'SSH':'堡垒机',session:![6,7,10].includes(i),fail:i===13,scope:i===3?'指定用户 · 林运维':i===1?'用户组 · 运维组':'继承大区',docker:i===9?0:4+(i*7)%13}));
+const fleet={tree:location.hash==='#tree',area:-1,q:'',state:'',page:1,size:10};
+const navButton=(title,key,id,style='link')=>actBtn(title,'fleet'+key,id,style);
+const choices=(items,value)=>items.map(([v,t])=>'<option value="'+esc(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(t)+'</option>').join('');
+const siteOptions=()=>sites.map((s,i)=>[i,s.name]);
+const managers=()=>hosts.filter(h=>/Manager|Swarm/.test(h.role));
+const status=h=>h.fail?'连接失败':h.access==='堡垒机'&&!h.session?'无会话':'可连接';
+const health=h=>h.fail||status(h)!=='可连接'?'待采集':h.id===5?'副本不足':'正常';
+const lamp=h=>'<span class="lamp '+(h.fail?'bad':status(h)==='可连接'?'ready':'')+'"></span>';
+const head=h=>'<b>'+esc(sites[h.area].name)+'　/　'+esc(h.name)+'</b>　<code>'+esc(h.ip)+'</code>';
+function cell(v){return '<span class="fcell '+(v>=85?'hot':v>=70?'warm':'')+'"><b>'+v+'%</b><i><span style="width:'+v+'%"></span></i></span>'}
+function fleetPage(){
+ const cluster=ui.page==='swarm',data=cluster?managers():hosts;
+ const siteLink=(i,title)=>navButton(esc(title)+'<small>'+data.filter(h=>i===-1||i===h.area).length+'</small>','Area',i,i===fleet.area?'active':'bare');
+ const areas=siteLink(-1,'全部大区')+sites.map((s,i)=>siteLink(i,s.name)).join('');
+ const flags=cluster?['正常','副本不足','待采集']:['可连接','无会话','连接失败'];
+ const variants=['A　平铺列表','B　大区导航'].map((s,i)=>navButton(s,'Variant',i,Number(fleet.tree)===i?'active':'bare')).join('');
+ const bar='<div class="fbar"><label>'+icon('search')+'<input id="fquery" placeholder="名称、IP、角色" value="'+esc(fleet.q)+'"></label><select aria-label="状态" id="fstate">'+choices([['','全部状态'],...flags.map(k=>[k,k])],fleet.state)+'</select><div class="fcounts">'+flags.map((k,i)=>'<span class="'+(i===0?'green':i===1?'amber':'red')+'">'+k+' <b>'+data.filter(h=>(fleet.area===-1||h.area===fleet.area)&&(cluster?health(h):status(h))===k).length+'</b></span>').join('')+'</div></div>';
+ return '<div class="fhead"><h1>'+names[ui.page]+'</h1>'+''+'<div class="row push">'+(cluster?jump('servers','服务器管理'):btn('大区管理','fleetSites')+btn('＋ 添加机器','fleetNew','primary'))+'</div></div>'+
+ '<div class="fleet fill '+(fleet.tree?'tree':'flat')+'"><div class="farea">'+(fleet.tree?'<h3>大区</h3>':'')+areas+'</div><section class="card flist">'+bar+'<div id="frows">'+fleetRows()+'</div></section></div>';
+}
+function fleetRows(){
+ const cluster=ui.page==='swarm',data=cluster?managers():hosts;
+ const rows=data.filter(h=>(fleet.area===-1||fleet.area===h.area)&&(!fleet.state||(cluster?health(h):status(h))===fleet.state)&&[h.name,h.ip,h.role,sites[h.area].name,h.access].join(' ').toLowerCase().includes(fleet.q.toLowerCase()));
+ const max=Math.max(1,Math.ceil(rows.length/fleet.size));fleet.page=Math.min(max,Math.max(1,fleet.page));
+ const cols=cluster?['Manager / IP','大区','集群','Swarm 状态','节点就绪','服务','运行副本','操作']:['机器 / IP','大区','连接方式','角色','CPU','内存','磁盘','可见性','操作'];
+ const body=rows.slice((fleet.page-1)*fleet.size,fleet.page*fleet.size).map(h=>{
+ const standalone=h.role==='独立 Swarm',pending=health(h)==='待采集',count=standalone?1:hosts.filter(x=>x.area===h.area&&['Manager','Worker'].includes(x.role)).length;
+ const machine=navButton((cluster?'':lamp(h))+'<b>'+esc(h.name)+'</b>','Open',h.id,'hostName bare')+'<small class="mono">'+esc(h.ip)+'</small>';
+ const area=esc(sites[h.area].name);
+ const ops='<div class="fops">'+(cluster?actionIcon(h,'Cluster','swarm','集群详情')+navButton('服务','Services',h.id):actionIcon(h,'Node','nodemon','节点详情')+actionIcon(h,'Docker','dkops','Docker 运维')+(/Manager|Swarm/.test(h.role)?actionIcon(h,'Cluster','swarm','Swarm 集群'):'')+navButton('SSH','Ssh',h.id)+navButton('管理','Edit',h.id))+'</div>';
+ if(cluster)return [machine,area+'<small class="narrowHealth">'+health(h)+'</small>',esc(sites[h.area].code)+'-'+(standalone?'pass':'core')+'<small>'+h.role+'</small>',badge(health(h),pending?'gray':h.id===5?'amber':'green'),pending?'—':count+' / '+count,pending?'—':standalone?4:12,pending?'—':standalone?'4 / 4':h.id===5?'<b class="amber">23 / 24</b>':'24 / 24',ops];
+ return [machine,area,h.access+timeBar(h),h.role,...[h.cpu,h.mem,h.disk].map(v=>pending?'—':cell(v)),navButton(esc(h.scope),'Edit',h.id,'scope bare'),ops];
+ });
+ return table(cols,body)+'<footer class="pager"><span>共 '+rows.length+' 条</span><select id="fsize" aria-label="每页条数">'+choices([5,10,20,50].map(i=>[i,i+' / 页']),fleet.size)+'</select><span class="push"></span>'+navButton('‹','Page',-1,'')+fleet.page+' / '+max+navButton('›','Page',1,'')+'</footer>';
+}
+function resetList(){fleet.page=1;render()}
+function paintRows(){pick('#frows').innerHTML=fleetRows()}
+actions.fleetVariant=e=>{fleet.tree=e.dataset.key==='1';render()};
+actions.fleetArea=e=>{fleet.area=+e.dataset.key;resetList()};
+actions.fleetPage=e=>{fleet.page+=+e.dataset.key;paintRows()};
+root.addEventListener('input',e=>{if(e.target.id==='fquery'){fleet.q=e.target.value;fleet.page=1;paintRows()}});
+root.addEventListener('change',e=>{if(e.target.id==='fstate'||e.target.id==='fsize'){if(e.target.id==='fstate')fleet.state=e.target.value;else fleet.size=+e.target.value;fleet.page=1;paintRows()}});
+const hostOf=e=>hosts.find(h=>h.id===+e.dataset.key);
+actions.fleetOpen=e=>ui.page==='swarm'?actions.fleetCluster(e):actions.fleetNode(e);
+for(const key of ['Ssh','Node','Docker','Cluster','Services'])actions['fleet'+key]=e=>openHost(hostOf(e),key);
+function openHost(h,key){
+ const swarm=['Cluster','Services'].includes(key),standalone=h.role==='独立 Swarm';
+ const tabs=[['Node','节点详情'],['Docker','Docker 运维'],['Ssh','SSH 终端'],...(/Manager|Swarm/.test(h.role)?[['Cluster','集群节点'],['Services','服务']]:[])];
+ const nav='<div class="tabs">'+tabs.map(([v,label])=>navButton(label,v,h.id,v===key?'active':'')).join('')+'</div>';
+ let content='';
+ if(status(h)!=='可连接')content=card('连接状态','<div class="pad row">'+badge(status(h),h.fail?'red':'gray')+navButton(h.fail?'重试连接':'申请会话','Retry',h.id+':'+key,'primary')+'</div>');
+ else if(key==='Node')content=stats([['CPU',h.cpu+'%','8 核'],['内存',h.mem+'%','16 GB'],['磁盘',h.disk+'%','200 GB']])+card('资源趋势 · 15 分钟',chart([12,22,16,27,42,32,46,32,18,27,h.cpu]))+card('进程排查',table(['进程','PID','关联容器','CPU','RSS'],[['java',3214,'cloud-api','6.1%','2.4 GB'],['nginx',1768,'gateway','1.7%','86 MB']]))+card('机器信息',table(['系统','运行时间'],[['Linux 5.15','18 天 6 小时']]));
+ else if(key==='Docker')content=card('容器列表',table(['容器','运行状态','CPU','内存','操作'],Array.from({length:h.docker},(_,i)=>[i===0?'cloud-api':'web-'+i,badge('运行中','green'),(1+i*.6).toFixed(1)+'%',(110+i*73)+' MB',navButton('日志','Log',h.id+':'+i)])),h.docker+' 个')+(h.docker?'':'<div class="pad">当前机器没有容器</div>');
+ else if(key==='Ssh')content='<pre class="console">demo@'+esc(h.name)+'　~ $ hostname\n'+esc(h.name)+'\ndemo@'+esc(h.name)+'　~ $ uptime\nup 18 days, 6:20\ndemo@'+esc(h.name)+'　~ $ ▍</pre><div class="row">'+jump('monitor','多标签终端')+jump('xfer','传输记录')+'</div>';
+ else if(swarm){
+ const nodes=standalone?[h]:hosts.filter(x=>x.area===h.area&&['Manager','Worker'].includes(x.role));
+ content=stats([['集群状态',health(h)],['节点',nodes.length+' 台'],['服务',standalone?'4':'12']])+(key==='Cluster'?card('集群节点',table(['名称','IP','角色','状态'],nodes.map(x=>[esc(x.name),esc(x.ip),x.role,badge('Ready','green')]))):card('服务副本',table(['服务','模式','运行 / 期望','状态'],Array.from({length:standalone?4:12},(_,i)=>[i?'web-'+i:'cloud-api','replicated',standalone?'1 / 1':i===0&&h.id===5?'1 / 2':'2 / 2',i===0&&h.id===5?badge('副本不足','amber'):badge('正常','green')]))));
+ }
+ drawer(({Node:'节点详情',Docker:'Docker 运维',Cluster:'Swarm 集群',Services:'Swarm 服务',Ssh:'SSH 终端'})[key], '<div class="stack"><div class="row machine-anchor">'+lamp(h)+head(h)+'</div>'+nav+content+'</div>');
+}
+actions.fleetLog=e=>{const [i,n]=e.dataset.key.split(':').map(Number);drawer('容器日志 · '+(n?'web-'+n:'cloud-api'),'<div class="stack"><div>'+head(hosts.find(x=>x.id===i))+'</div><pre class="console">15:42:01 INFO  Started\n15:42:03 INFO  GET /health 200 OK\n15:42:08 INFO  Ready</pre>'+navButton('返回容器列表','Docker',i)+'</div>')};
+actions.fleetRetry=e=>{const [i,k]=e.dataset.key.split(':');const h=hosts.find(x=>x.id===+i);h.session=true;h.fail=false;render();openHost(hosts.find(h=>h.id===+i),k)};
+const field=(title,name,input)=>'<label>'+title+input.replace('<input','<input name="'+name+'"').replace('<select','<select name="'+name+'"')+'</label>';
+const accessOptions=['全部用户','用户组 · 运维组','用户组 · 开发','用户组 · 海外运维','指定用户 · 林运维','仅本人'];
+const optionList=(list,value)=>'<select>'+choices(list.map(v=>[v,v]),value)+'</select>';
+function editHost(h){
+ const f=h||{area:Math.max(fleet.area,0),role:'普通节点',access:'SSH',scope:'继承大区',name:'',ip:''};
+ drawer(h?'管理机器':'添加机器','<form class="fedit" id="hostEdit" data-index="'+(h?h.id:-1)+'">'+
+ field('所属大区','area','<select>'+choices(siteOptions(),f.area)+'</select>')+field('机器名称','name','<input required maxlength="32" value="'+esc(f.name)+'">')+
+ field('IP 地址','ip','<input required maxlength="46" value="'+esc(f.ip)+'">')+field('角色','role',optionList(['普通节点','Manager','Worker','独立 Swarm'],f.role))+
+ field('连接方式','access',optionList(['SSH','堡垒机'],f.access))+
+ '<div class="row"><button class="primary">保存</button>'+btn('取消','close')+'</div></form>');
+}
+actions.fleetNew=()=>editHost();actions.fleetEdit=e=>editHost(hostOf(e));
+actions.fleetSites=()=>drawer('大区管理','<div class="stack"><div class="row">'+navButton('＋ 添加大区','SiteEdit',-1,'primary')+'</div>'+card('',table(['大区','编码','机器','操作'],sites.map((s,i)=>[esc(s.name),esc(s.code),hosts.filter(h=>h.area===i).length,navButton('编辑','SiteEdit',i)])))+'</div>');
+actions.fleetSiteEdit=e=>{const i=+e.dataset.key,s=sites[i]||{name:'',code:'',scope:'仅本人'};drawer(i<0?'添加大区':'编辑大区','<form id="siteEdit" class="fedit" data-index="'+i+'">'+field('大区名称','name','<input required maxlength="24" value="'+esc(s.name)+'">')+field('大区编码','code','<input required maxlength="12" value="'+esc(s.code)+'">')+'<div class="row"><button class="primary">保存</button>'+btn('返回','fleetSites')+'</div></form>')};
+root.addEventListener('submit',e=>{
+ const form=e.target;if(!['siteEdit','hostEdit'].includes(form.id))return;e.preventDefault();
+ const v=Object.fromEntries(new FormData(form)),i=+form.dataset.index;
+ if(form.id==='siteEdit'){if(i<0)sites.push({...v,scope:'仅本人'});else Object.assign(sites[i],v);render();actions.fleetSites();return}
+ v.area=+v.area;
+ if(i<0)hosts.unshift({...v,scope:'继承大区',id:hosts.length,cpu:0,mem:0,disk:0,docker:0,session:false});
+ else Object.assign(hosts.find(x=>x.id===i),v);
+ fleet.q='';fleet.state='';fleet.area=-1;fleet.page=1;Object.assign(rack,{area:-1,query:'',filter:'',access:'',page:1});go('servers')
+});
+const extraStyles=document.createElement("style");extraStyles.textContent=`
+.jdrawer [hidden]{display:none!important}.jdrawer label{display:grid;gap:6px}.jdrawer pre,.jdrawer code{white-space:pre-wrap;overflow-wrap:anywhere}.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.jgrid button{text-align:left;background:var(--bg);padding:14px}.jred{background:#fff2f2!important;border:1px solid #edb2b2!important;color:#b62e3e!important}.jconsole{background:#132437;color:#bae5df;padding:18px;line-height:2;border-radius:8px}.jdiff{background:#dbf4e6;color:#216446}.jobs small{display:block;margin-top:5px}.jobs{min-height:0;overflow:auto}.jobs td{padding-block:16px}.jobs .row{flex-wrap:nowrap}.jobs>.row{flex-wrap:wrap}.fops .si{display:inline-flex!important;align-items:center;justify-content:center;border:1px solid var(--line);width:30px;height:30px;padding:0;color:var(--accent);background:var(--paper)}.fops .si svg{width:17px;height:17px}.session-track{background:var(--line);height:4px;width:78px;border-radius:4px;margin-top:4px}.session-track i{display:block;border-radius:4px;height:100%}.jdrawer button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.jobs input{min-width:0;width:100%}.jobs table,.jobs tbody{display:block}.jobs thead{display:none}.jobs tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8px;border-bottom:1px solid var(--line)}.jobs tr td{padding:5px!important;white-space:normal;border:0}.jobs td:nth-child(even){text-align:right}.jobs td .row{justify-content:end}.jobs td button{padding:4px}}
+`;root.append(extraStyles);
+const jobs=[
+ ['订单库每日备份','数据库脚本','mysql-prod · worker1','每天 02:00','成功','02:00:42','一致','orders-1227.sql.gz','428 MB'],
+ ['网关日志归档','Shell','gateway · manager','每天 03:30','运行中','03:30:00','一致','archive.tar.gz','86 MB'],
+ ['账单汇总','Python','billing · worker2','仅手动','成功','01:58:12','有差异','billing.csv','2.7 MB'],
+ ['报表库备份','数据库脚本','mariadb · worker2','周日 01:00','失败','01:00:06','一致'],
+ ['清理缓存','Shell','cache · worker1','每 6 小时','已暂停','昨天 18:00','仅远端'],
+ ['巡检磁盘','Python','ops · manager','仅手动','未执行','—','待同步'],
+ ['会员库归档','数据库脚本','mysql-user · worker1','每天 00:30','成功','00:31:20','一致','member.sql.gz','160 MB']
+].map(([name,type,target,plan,state,time,sync,file,size],i)=>({id:i,name,type,target,plan,state,time,sync,file,size,remote:true}));
+const jf={type:'',q:'',state:''};
+const jb=(j,act,label,cls='link')=>actBtn(label,'job'+act,j.id,cls);
+const jobOf=e=>jobs.find(j=>j.id===+e.dataset.key);
+const jtypes=['数据库脚本','Shell','Python'];
+const jtone=s=>({'成功':'green','运行中':'blue','失败':'red','有差异':'amber','待同步':'amber','一致':'green'}[s]||'gray');
+const actionIcon=(h,key,k,label)=>'<button class="si" aria-label="'+label+'" title="'+label+'" data-act="fleet'+key+'" data-key="'+h.id+'">'+icon(k)+'</button>';
+const timeBar=h=>h.access==='堡垒机'&&status(h)==='可连接'?'<small>剩余 '+(h.id===1?8:36+h.id)+' 分钟</small><div class="session-track"><i style="width:'+(h.id===1?13:60+h.id)+'%;background:'+(h.id===1?'#da8520':'#3383dd')+'"></i></div>':'<small>'+status(h)+'</small>';
+function jobTable(){
+ const rows=jobs.filter(j=>(!jf.type||j.type===jf.type)&&(!jf.state||j.state===jf.state)&&[j.name,j.target].join(' ').toLowerCase().includes(jf.q.toLowerCase()));
+ return table(['脚本名称','类型','执行目标','执行计划','运行状态','最近执行','同步状态','操作'],rows.map(j=>[
+  jb(j,'View','<b>'+esc(j.name)+'</b>'),esc(j.type),esc(j.target),esc(j.plan),badge(j.state,jtone(j.state)),j.time,
+  jb(j,'Diff',badge(j.sync,jtone(j.sync)),'bare'),
+  '<div class="row">'+(j.state==='运行中'?jb(j,'Log','查看进度'):j.remote?jb(j,'Run','执行一次'):jb(j,'Delete','清理配置'))+jb(j,'More','更多 ▾','')+'</div>'
+ ]))+'<div class="pager">共 '+rows.length+' 条</div>';
+}
+function jobPage(){
+ return '<div class="pagehead"><h1>脚本管理</h1><span class="push"></span>'+jump('servers','服务器管理')+btn('＋ 新建脚本','jobNew','primary')+'</div>'+
+ '<section class="card jobs"><div class="row pad"><input type="search" placeholder="搜索名称、执行目标" id="jobq" value="'+esc(jf.q)+'"><select aria-label="脚本类型" id="jobtype">'+choices([['','全部类型'],...jtypes.map(k=>[k,k])],jf.type)+'</select><select aria-label="运行状态" id="jobstate">'+choices([['','全部状态'],...['运行中','成功','失败','已暂停','未执行'].map(k=>[k,k])],jf.state)+'</select><span class="push"></span>'+badge('运行中 '+jobs.filter(j=>j.state==='运行中').length,'blue')+badge('失败 '+jobs.filter(j=>j.state==='失败').length,'red')+'</div><div id="jlist">'+jobTable()+'</div></section>';
+}
+root.addEventListener('input',e=>{
+ const key={jobq:'q',jobtype:'type',jobstate:'state'}[e.target.id];
+ if(key){jf[key]=e.target.value;pick('#jlist').innerHTML=jobTable()}
+});
+function jd(j,title,content){
+ drawer(title,'<section class="stack jdrawer"><div class="row"><b>'+esc(j.name)+'</b>'+badge(j.type,'blue')+badge(j.state,jtone(j.state))+'</div><code>'+esc(j.target)+'</code>'+content+'</section>');
+}
+actions.jobMore=e=>{
+ const j=jobOf(e);
+ jd(j,'更多操作',card('执行', '<div class="jgrid">'+jb(j,'View','脚本详情')+jb(j,'Plan','定时执行')+jb(j,'Log','运行日志')+jb(j,'File','成果物')+'</div>')+
+ card('版本管理','<div class="jgrid">'+jb(j,'Diff','脚本比对')+jb(j,'Diff','脚本同步')+'</div>')+jb(j,'Delete','删除脚本','jred'));
+};
+const jsource=j=>j.type==='数据库脚本'?'mysqldump --single-transaction --routines':j.type==='Shell'?'tar -czf archive.tar.gz logs/':'export_report(days=7)';
+actions.jobView=e=>{
+ const j=jobOf(e);
+ jd(j,'脚本详情',card('执行计划','<div class="pad row">'+esc(j.plan)+'<span class="push"></span>'+jb(j,'Plan','设置')+'</div>')+card('脚本内容','<pre class="pad">'+esc(jsource(j))+'</pre>')+'<div class="row">'+jb(j,'Log','运行日志')+jb(j,'File','成果物')+jb(j,'More','更多操作')+'</div>');
+};
+actions.jobPlan=e=>{
+ const j=jobOf(e);
+ jd(j,'定时执行','<label class="stack">执行计划<select id="jfreq">'+choices(['每天','周日','每 6 小时','仅手动'].map(k=>[k,k]),j.plan.split(' ')[0])+'</select></label><label class="stack">服务器时间<input type="time" id="jtime" value="'+(j.plan.match(/\d\d:\d\d/)?.[0]||'02:00')+'"></label><div class="row">'+jb(j,'Set','保存计划','primary')+jb(j,'Pause','暂停计划')+'</div>');
+};
+actions.jobSet=e=>{const j=jobOf(e),f=pick('#jfreq').value;j.plan=f+(['每天','周日'].includes(f)?' '+pick('#jtime').value:'');if(j.state==='已暂停')j.state='未执行';closeDrawer();render()};
+actions.jobPause=e=>{jobOf(e).state='已暂停';closeDrawer();render()};
+actions.jobRun=e=>{
+ const j=jobOf(e);
+ jd(j,'执行一次',j.sync==='一致'?'<p>将使用服务器当前版本执行一次，定时计划保持不变。</p>'+jb(j,'Start','确认执行','primary'):'<p>请先比对并同步脚本。</p>'+jb(j,'Diff','查看差异','primary'));
+};
+actions.jobStart=e=>{
+ const j=jobOf(e);j.state='运行中';j.time=new Date().toTimeString().slice(0,8);render();actions.jobLog(e);
+ setTimeout(()=>{j.state='成功';j.file=j.file||'result.txt';j.size=j.size||'12 KB';if(ui.page==='scripts'){render();if(pick('#joblog'+j.id))actions.jobLog(e)}},2600);
+};
+actions.jobLog=e=>{
+ const j=jobOf(e);
+ jd(j,'运行日志','<pre id="joblog'+j.id+'" class="jconsole">'+(j.state==='未执行'?'暂无执行记录':esc(j.time)+'  '+esc(j.name)+'\n'+(j.state==='失败'?'ERROR  备份目录空间不足\n退出码 1':j.state==='运行中'?'正在执行 …':'执行完成\n退出码 0'))+'</pre>'+jb(j,'File','查看成果物'));
+};
+actions.jobFile=e=>{
+ const j=jobOf(e);jd(j,'成果物',j.file&&j.state!=='运行中'?card('最近一次执行','<div class="row pad"><b>'+esc(j.file)+'</b>'+j.size+'<a class="push" download="artifact-demo.txt" href="data:text/plain;charset=utf-8,'+encodeURIComponent('模拟成果物清单 '+j.file+' '+j.size)+'">下载模拟清单</a></div>'):'暂无成果物');
+};
+actions.jobDiff=e=>{
+ const j=jobOf(e),source=jsource(j);
+ jd(j,'脚本比对与同步',badge(j.sync,jtone(j.sync))+card('系统版本','<pre class="pad">'+(j.sync==='仅远端'?'—':esc(source))+'</pre>')+card('服务器版本','<pre class="pad '+(j.sync==='有差异'?'jdiff':'')+'">'+(!j.remote||j.sync==='待同步'?'—':esc(j.sync==='有差异'?source.replace('7','30'):source))+'</pre>')+
+ (j.sync==='一致'?'':'<div class="row">'+(j.sync==='仅远端'?'':jb(j,'Push','系统 → 服务器','primary'))+(j.sync==='待同步'?'':jb(j,'Pull','服务器 → 系统'))+'</div>'));
+};
+for(const dir of ['Push','Pull'])actions['job'+dir]=e=>{
+ const j=jobOf(e);
+ jd(j,'确认同步','<p>将覆盖'+(dir==='Push'?'服务器':'系统')+'上的脚本内容，执行计划保持不变。</p>'+jb(j,'Sync','确认同步','primary')+jb(j,'Diff','返回比对'));
+};
+actions.jobSync=e=>{const j=jobOf(e);j.sync='一致';j.remote=true;render();actions.jobDiff(e)};
+
+actions.jobDelete=e=>{
+ const j=jobOf(e);
+ jd(j,'删除脚本',j.state==='运行中'?'<p>脚本正在执行，结束后才能删除。</p>'+jb(j,'Log','查看进度'):j.remote?
+ '<div class="stack">'+badge('第 1 步 · 服务器','amber')+'<p>先移除定时任务和服务器上的托管脚本。保留源文件、历史日志与成果物。</p><code>'+esc(j.target)+'</code>'+jb(j,'Remote','确认删除服务器脚本','jred')+jb(j,'Fail','模拟服务器不可达')+'<button disabled>删除本系统配置</button></div>':
+ '<div class="stack">'+badge('第 2 步 · 已核验远端清理完成','green')+'<p>确认删除本系统中的脚本配置？</p>'+jb(j,'Forget','确认删除本系统配置','jred')+'</div>');
+};
+actions.jobFail=e=>jd(jobOf(e),'无法核验删除结果','<p class="red">服务器不可达，已保留系统配置。</p>'+jb(jobOf(e),'Delete','重新检查')+'<button disabled>删除本系统配置</button>');
+actions.jobRemote=e=>{
+ const j=jobOf(e);if(j.state==='运行中')return;
+ jd(j,'核验中','<p>检查服务器脚本与定时任务…</p><button disabled>删除本系统配置</button>');
+ setTimeout(()=>{j.remote=false;j.plan='已移除';j.state='已暂停';j.sync='远端已清理';render();if(pick('.drawer-title h2')?.textContent==='核验中')actions.jobDelete(e)},700);
+};
+actions.jobForget=e=>{const j=jobOf(e);if(j&&!j.remote){jobs.splice(jobs.indexOf(j),1);closeDrawer();render()}};
+actions.jobNew=()=>drawer('新建脚本','<div class="stack jdrawer"><label>脚本名称<input id="jn" value="新建备份任务"></label><label>脚本类型<select id="jt">'+choices(jtypes.map(k=>[k,k]),jtypes[0])+'</select></label><label>执行目标<select id="jtgt"><option>worker1</option><option>worker2</option><option>构建服务器 · SSH</option></select></label><div id="jdb" class="stack"><label>任务<select id="jmode"><option>全量备份</option><option>执行 SQL</option></select></label><label>数据库<input value="orders"></label><label>来源<select><option>自动识别</option><option>本机</option><option>Docker · mysql</option></select></label><label id="jdir">备份目录<input value="/var/lib/clouddeploy/database-backups"></label></div><textarea hidden rows="6" id="jbody" placeholder="脚本内容"></textarea><label>执行方式<select id="jwhen"><option>仅手动</option><option>每天 02:00</option></select></label>'+btn('保存草稿','jobSave','primary')+'</div>');
+root.addEventListener('change',e=>{
+ if(!['jt','jmode'].includes(e.target.id))return;
+ const db=pick('#jt').value==='数据库脚本',backup=pick('#jmode').value==='全量备份';
+ pick('#jdb').hidden=!db;pick('#jdir').hidden=!backup;pick('#jbody').hidden=db&&backup;
+});
+let jobNext=100;
+actions.jobSave=()=>{
+ if(!pick('#jn').value.trim())return;
+ jobs.unshift({id:jobNext++,name:pick('#jn').value,type:pick('#jt').value,target:pick('#jtgt').value,plan:pick('#jwhen').value,state:'未执行',sync:'待同步',time:'—',remote:true});
+ Object.assign(jf,{type:'',q:'',state:''});closeDrawer();render();
+};
+const roleMark={'Manager':'M','Worker':'W','独立 Swarm':'SW','普通节点':'—'};
+const roleName={'Manager':'Swarm Manager','Worker':'Swarm Worker','独立 Swarm':'独立 Swarm','普通节点':'普通节点'};
+const whale='<svg width="24" height="20" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M2 12h23c-1-2-1-4 0-6 2 1 3 2.5 3.4 4.2 1.2-.3 2.5-.2 3.6.4-.8 2-2.7 3-5.1 3C25 20 19 23 12 23 5 23 1 19 1 12z"/><path d="M3 8h4v3H3zm5 0h4v3H8zm5 0h4v3h-4zm5 0h4v3h-4zM8 4h4v3H8zm5 0h4v3h-4zm0-4h4v3h-4z"/><circle cx="7" cy="15.5" r="1.1" fill="white"/></svg>';
+const rack={area:-1,query:'',filter:'',access:'',collapsed:new Set(),size:20,page:1};
+const rights={filter:-1,query:''};
+function tool(h,key,title,shape){
+ return '<button class="ro '+key+'" data-act="fleet'+key+'" data-key="'+h.id+'" aria-label="'+title+' · '+esc(h.name)+'" title="'+title+'">'+(key==='Docker'?whale:icon(shape))+'</button>';
+}
+function drawServer(h){
+ const ready=status(h)==='可连接',isSSH=h.access==='SSH',manager=/Manager|Swarm/.test(h.role);
+ const life=!isSSH&&ready?timeBar(h):'<small>'+status(h)+'</small>';
+ const primary=tool(h,'Node','节点详情','nodemon')+tool(h,'Docker','Docker 运维')+(manager?tool(h,'Cluster','Swarm 集群','swarm'):'')+tool(h,'Ssh','SSH 终端','monitor')+tool(h,'Edit','管理机器','config');
+ return '<tr class="entry"><td><div class="rid">'+lamp(h)+navButton(esc(h.name),'Node',h.id,'rname bare')+'<span tabindex="0" class="rm r'+roleMark[h.role]+'" title="'+roleName[h.role]+'" aria-label="'+roleName[h.role]+'">'+roleMark[h.role]+'</span></div></td><td><code>'+esc(h.ip)+'</code></td><td class="conn"><div>'+ (isSSH?'SSH 直连':'堡垒机')+life+'</div></td>'+[h.cpu,h.mem,h.disk].map((v,i)=>'<td data-label="'+['CPU','内存','磁盘'][i]+'">'+(ready?cell(v):'—')+'</td>').join('')+'<td><div class="rtools">'+primary+'</div></td></tr>';
+}
+function rackRows(){
+ const rows=hosts.filter(h=>(rack.area<0||h.area===rack.area)&&(!rack.access||h.access===rack.access)&&(!rack.filter||status(h)===rack.filter)&&[h.name,h.ip,h.role,sites[h.area].name].join(' ').toLowerCase().includes(rack.query.toLowerCase()));
+ const max=Math.max(1,Math.ceil(rows.length/rack.size));rack.page=Math.min(max,Math.max(1,rack.page));
+ const page=rows.slice((rack.page-1)*rack.size,rack.page*rack.size);
+ const grouped=sites.map((s,i)=>{
+  const group=page.filter(h=>h.area===i);if(!group.length)return '';
+  const count=rows.filter(h=>h.area===i),hidden=rack.collapsed.has(i);
+  return '<tbody><tr class="rgroup"><td colspan="7"><button class="bare" data-act="rackFold" data-key="'+i+'" aria-expanded="'+!hidden+'"><span>'+(hidden?'▸':'▾')+'</span><strong>'+esc(s.code)+'</strong>'+esc(s.name)+'<small class="push">'+count.length+' 台机器 · '+count.filter(h=>status(h)==='可连接').length+' 台可连接</small></button></td></tr>'+(hidden?'':group.map(drawServer).join(''))+'</tbody>';
+ }).join('');
+ return '<div class="rscroll"><table><thead><tr>'+['机器','目标 IP','连接 / 会话','CPU','内存','磁盘','操作'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead>'+grouped+'</table>'+(!rows.length?'<div class="pad muted">没有匹配的机器</div>':'')+'</div><footer class="pager">共 '+rows.length+' 台<select id="rackSize" aria-label="每页条数">'+choices([10,20,50].map(n=>[n,n+' / 页']),rack.size)+'</select><span class="push"></span>'+actBtn('上一页','rackStep',-1,'')+rack.page+' / '+max+actBtn('下一页','rackStep',1,'')+'</footer>';
+}
+function rackPage(){
+ const flags=['','可连接','无会话','连接失败'];
+ return '<div class="frack"><div class="row"><h1>服务器管理</h1><div class="row push">'+btn('大区管理','fleetSites')+btn('终端文件夹','rackFolders')+btn('＋ 添加','rackCreate','primary')+'</div></div>'+
+ '<div class="row"><div class="rswitch">'+flags.map(f=>actBtn((f||'全部机器')+' <b>'+hosts.filter(h=>!f||status(h)===f).length+'</b>','rackFilter',f,rack.filter===f?'on':'bare')).join('')+'</div><input class="push" id="rackQ" type="search" placeholder="搜索机器、IP 或角色" value="'+esc(rack.query)+'"></div>'+
+ '<div class="row"><select id="rackArea" aria-label="大区">'+choices([[-1,'全部大区'],...siteOptions()],rack.area)+'</select><select id="rackAccess" aria-label="连接方式">'+choices([['','全部连接方式'],['SSH','SSH 直连'],['堡垒机','堡垒机']],rack.access)+'</select><small class="push muted">'+hosts.length+' 台 · '+sites.length+' 大区</small>'+btn(icon('refresh')+' 刷新','refresh','bare')+'</div><section class="card rbox" id="rbody">'+rackRows()+'</section></div>';
+}
+function rackPaint(reset=true){
+ const el=pick('#rbody');if(!el)return;
+ const y=el.querySelector('.rscroll')?.scrollTop||0;
+ if(reset)rack.page=1;el.innerHTML=rackRows();
+ if(!reset)el.querySelector('.rscroll').scrollTop=y;
+}
+actions.rackFold=e=>{const i=+e.dataset.key;if(rack.collapsed.has(i))rack.collapsed.delete(i);else rack.collapsed.add(i);rackPaint(false)};
+actions.rackStep=e=>{rack.page+=+e.dataset.key;rackPaint(false);pick('.rscroll').scrollTop=0};
+actions.rackFilter=e=>{rack.filter=e.dataset.key;rack.page=1;render()};
+actions.rackCreate=()=>drawer('添加设备','<div class="jgrid">'+navButton('堡垒机大区','SiteEdit',-1,'')+btn('大区机器','fleetNew')+btn('SSH 直连','rackDirect')+btn('终端文件夹','rackFolders')+'</div>');
+actions.rackDirect=()=>{editHost();pick('#hostEdit [name=access]').value='SSH'};
+actions.rackFolders=()=>drawer('终端文件夹',card('发布环境','<div class="pad">'+btn('添加 SSH','rackDirect')+'</div>'));
+function aclTable(){
+ const rows=hosts.filter(h=>(rights.filter<0||rights.filter===h.area)&&[h.ip,h.name,sites[h.area].name].join(' ').toLowerCase().includes(rights.query.toLowerCase()));
+ return table(['机器 / IP','所属大区','配置来源','生效范围','操作'],rows.map(h=>[esc(h.name)+'<small>'+esc(h.ip)+'</small>',esc(sites[h.area].name),badge(h.scope==='继承大区'?'继承大区':'单独指定',h.scope==='继承大区'?'gray':'blue'),esc(h.scope==='继承大区'?sites[h.area].scope:h.scope),actBtn('修改','rightEdit',h.id)]));
+}
+function aclPage(){
+ return '<div class="frack"><div class="row"><h1>系统设置</h1></div><div class="tabs">'+btn('常规设置','rightGeneral','bare')+'<button class="active">机器可见性</button></div><div class="row"><select id="rightArea">'+choices([[-1,'全部大区'],...siteOptions()],rights.filter)+'</select><input type="search" id="rightQ" placeholder="搜索机器或 IP" value="'+esc(rights.query)+'"><span class="push"></span>'+btn('大区默认范围','rightDefault')+'</div><div id="rightTable" class="card">'+aclTable()+'</div></div>';
+}
+let rightsTab=true;
+actions.rightGeneral=()=>{rightsTab=false;render()};
+actions.rightList=()=>{rightsTab=true;render()};
+actions.rightDefault=()=>drawer('大区默认可见性','<form id="rightScopes" class="stack">'+sites.map((s,i)=>field(esc(s.name),'site'+i,optionList(accessOptions,s.scope))).join('')+'<button class="primary">保存</button></form>');
+actions.rightEdit=e=>{
+ const h=hostOf(e);
+ drawer('修改机器可见性','<form class="stack" id="rightForm" data-key="'+h.id+'">'+head(h)+field('可见范围','scope',optionList(['继承大区',...accessOptions],h.scope))+'<small class="muted">大区默认范围　'+esc(sites[h.area].scope)+'</small><button class="primary">保存</button></form>');
+};
+root.addEventListener('submit',e=>{
+ const f=e.target;if(!['rightScopes','rightForm'].includes(f.id))return;
+ e.preventDefault();const v=new FormData(f);
+ if(f.id==='rightScopes')sites.forEach((s,i)=>s.scope=v.get('site'+i));else hostOf(f).scope=v.get('scope');
+ closeDrawer();render();
+});
+root.addEventListener('input',e=>{
+ if(e.target.id==='rackQ'){rack.query=e.target.value;rackPaint()}
+ if(e.target.id==='rightQ'){rights.query=e.target.value;pick('#rightTable').innerHTML=aclTable()}
+});
+root.addEventListener('change',e=>{
+ const k=e.target.id;
+ if(k==='rightArea'){rights.filter=+e.target.value;pick('#rightTable').innerHTML=aclTable()}
+ if(!['rackSize','rackArea','rackAccess'].includes(k))return;
+ rack[k==='rackSize'?'size':k==='rackArea'?'area':'access']=k==='rackAccess'?e.target.value:+e.target.value;rackPaint();
+});
+
+const skin=document.createElement('style');skin.textContent=`.rscroll tbody{--tint:#3281af}.rtools .Node{grid-column:1}.rtools .Docker{grid-column:2}.rtools .Cluster{grid-column:3}.rtools .Ssh{grid-column:4}.rtools .Edit{grid-column:5}.frack .rtools{display:grid;grid-template-columns:repeat(5,31px)}.frack{display:flex;flex-direction:column;flex:1;gap:16px;min-height:0;overflow:hidden}.frack h1{font-size:19px}.rswitch,.rtools,.rid,.conn>div,.rgroup button{display:flex;align-items:center;gap:7px}.rswitch{gap:2px;border-radius:9px;background:color-mix(in srgb,var(--muted) 10%,transparent);padding:4px}.rswitch button{font-size:12px;padding:6px 10px;border:none;background:transparent;color:var(--muted)}.rswitch button.on{background:var(--paper);color:var(--accent);box-shadow:0 1px 4px #1231}.rswitch button:nth-child(2) b{color:#138568}.rswitch button:nth-child(4) b{color:#cd4457}#rackQ{width:min(320px,40%)}.rbox{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0 12px}.rscroll,#rightTable{overflow:auto;min-height:0;flex:1}.rscroll table{width:100%;min-width:0}.rscroll :is(td,th){padding:10px 12px;white-space:nowrap;font-size:12.5px}.rscroll th{position:sticky;top:0;z-index:1;background:var(--paper)}.rscroll .rgroup td{padding:0;background:color-mix(in srgb,var(--tint,#3983d9) 6%,var(--paper));border-left:3px solid color-mix(in srgb,var(--tint,#3983d9) 50%,var(--paper))}.rscroll tbody:nth-of-type(2n){--tint:#8966ca}.rscroll tbody:nth-of-type(3n){--tint:#199573}.rgroup button{width:100%;font-size:13px;padding:8px 10px}.rgroup strong{background:var(--paper);font-size:11px;border:1px solid var(--line);padding:3px 8px;border-radius:4px}.rgroup small{font-weight:400;color:var(--muted)}.rid .rname{padding:0;font-weight:650}.rm{font:700 10px system-ui;border-radius:5px;padding:3px;min-width:21px;display:inline-grid;place-items:center;background:#eaf1fc;color:#3563a5;cursor:help}.rm.rW{background:#e1f4ee;color:#177357}.rm.rSW{background:#eee8ff;color:#6850a8}.conn>div{max-width:174px;flex-wrap:wrap;gap:4px 9px}.conn small{font-size:11px;color:var(--muted)}.conn .session-track{margin-top:1px;width:100%;height:4px}.rscroll .fcell{width:clamp(48px,5vw,100px)}.rtools{gap:5px;justify-content:end}.rtools .ro{display:grid;place-items:center;padding:0;width:31px;height:31px;box-shadow:none;border:1px solid var(--line);background:var(--paper);border-radius:7px}.rtools .ro:hover{background:color-mix(in srgb,var(--muted) 10%,var(--paper));color:var(--accent)}.ro.Docker{color:#1683ce}.ro .ico{width:17px;height:17px}.rscroll th:last-child{text-align:right;padding-right:16px}.rbox footer{flex:none}#rightTable small{display:block;font:12px monospace;color:var(--muted);margin-top:4px}.drawer:has(.machine-anchor){width:min(860px,96vw)}.machine-anchor{border-radius:9px;background:color-mix(in srgb,var(--muted) 8%,var(--paper));padding:14px}.drawerbody .tabs{overflow:auto;flex-wrap:nowrap}.drawerbody .tabs button{white-space:nowrap}.frack>.row{flex:none}
+@media(max-width:1120px){.rscroll :is(td,th){padding:8px 5px}.rscroll .fcell{width:48px}.conn>div{max-width:140px}}
+@media(max-width:880px){.frack{gap:10px}.frack .row{gap:6px}.frack .row button{font-size:12px;padding:6px}.frack h1{font-size:16px}.rswitch{width:100%;justify-content:space-between}.rswitch button{font-size:11px;padding:5px}#rackQ{width:100%}.frack .row>small{display:none}.rbox{padding:0 6px}.rscroll :is(table,tbody){display:block}.rscroll thead{display:none}.rgroup,.rgroup td{display:block}.rscroll .entry{display:grid;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;border-bottom:1px solid var(--line)}.rscroll .entry td{padding:4px;border:none;font-size:12px}.entry td:nth-child(1),.entry td:nth-child(2){grid-column:1/3}.entry td:nth-child(3){grid-column:3;grid-row:1/3}.entry td:last-child{grid-column:1/-1}.rtools{gap:9px}.entry [data-label]:before{content:attr(data-label);font-size:11px;color:var(--muted);margin-right:5px}.rscroll .fcell{width:45px}.rscroll .rname{max-width:65%;overflow:hidden;text-overflow:ellipsis}.frack footer{font-size:11px;gap:4px;padding:6px}.frack footer button,.frack footer select{padding:4px 6px}.rgroup small{font-size:10px}.rgroup button{padding:7px 4px}#rightTable table,#rightTable tbody{display:block;min-width:0}#rightTable thead{display:none}#rightTable tr{display:grid;grid-template-columns:1fr 1fr;padding:8px;border-bottom:1px solid var(--line)}#rightTable td{border:none;padding:5px;font-size:12px}#rightTable td:last-child{grid-column:1/-1;text-align:right}.drawer:has(.machine-anchor){width:100vw}}`;root.append(skin);
+go(location.hash==='#visibility'?'config':'servers');
+if(location.hash==='#docker')openHost(hosts[0],'Docker');
+
+if(!pick('.content').childElementCount&&ui.page!=='login')go('dashboard');
+/*CHECK*/
+})();
+</script></body></html>
