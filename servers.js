@@ -22,23 +22,34 @@
   const management=(kind,label)=>canEdit(kind)?control(kind,label):'';
   const metricsAllowed=()=>canAccess('nodeboard')||canAccess('nodemon');
 
-  function metrics(n){
+  function sample(n){
     const entry=samples.get(n.key);
     const local=nodeBoard.user===user?nodeBoard.samples.get(n.key):null;
-    const row=local?.stats&&(!entry?.stats||local.ts>entry.ts)?local:entry;
+    return local?.stats&&(!entry?.stats||local.ts>entry.ts)?local:entry;
+  }
+  function timing(n){
+    const stats=samples.has(n.key)?samples.get(n.key)?.stats:sample(n)?.stats;
+    const ms=stats?.ssh_channel_ms, stamp=stats?.ssh_channel_at*1000;
+    const age=Date.now()-stamp;
+    const fresh=Number.isFinite(ms)&&ms>=0&&age>=-30000&&age<120000&&
+      n.kind==='machine'&&opsUsesMachinePool(n.source);
+    const hint=fresh?'SSH 响应 · '+new Date(stamp).toLocaleString()+' · 机器池打开 SSH 通道至收到确认的耗时，含网络与远端处理':'暂无最近 2 分钟内的 SSH 通道采样';
+    return '<span title="'+escH(hint)+'">SSH 响应 '+(fresh?(ms<1?'&lt;1':Math.round(ms))+' ms':'—')+'</span>';
+  }
+  function metrics(n){
+    const row=sample(n);
     const values=monitorAlertsMachinePercent(row?.stats||{});
     const hint=row?.ts?'采样 '+new Date(row.ts).toLocaleString():row?.fallbackReason||'暂无采样';
     return [['CPU',values.cpu],['内存',values.memory],['磁盘',values.disk]].map(([label,value])=>{
       const v=Math.min(100,Math.max(0,parseFloat(value)||0));
-      return '<td class="srv-meter" data-label="'+label+'" title="'+escH(hint)+'">'+escH(value)+
-        (value==='—'?'':'<div><i style="width:'+v+'%;background:var(--'+(v>=90?'err':v>=75?'warn':'acc')+')"></i></div>')+'</td>';
+      return '<div class="srv-meter" title="'+escH(hint)+'"><span>'+label+'<b>'+escH(value)+'</b></span>'+
+        '<div><i style="width:'+v+'%;background:var(--'+(v>=90?'err':v>=75?'warn':'meter')+')"></i></div></div>';
     }).join('');
   }
   function connection(n,status){
     const sess=!direct(n)&&getMchBastionSess(n.source);
     const pct=sess?basSessionLifePercent(sess):0;
-    return '<span class="srv-conn-label">'+(direct(n)?'SSH 直连':'堡垒机')+'</span>'+
-      '<small class="srv-session '+status.tone+'">'+escH(status.tone==='ready'&&status.left?status.left:labels[status.tone])+'</small>'+
+    return '<small class="srv-session '+status.tone+'">'+escH(status.tone==='ready'&&status.left?status.left:labels[status.tone])+'</small>'+
       (sess?'<div class="srv-life" role="meter" aria-label="会话剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%;background:var(--'+(pct<=20?'warn':'acc')+')"></i></div>':'');
   }
   function row(n,status){
@@ -51,11 +62,17 @@
       canAccess('monitor')&&iconButton('monitor','SSH 终端 · '+name,workspaceIcon('terminal')),
       canEdit(...editArgs(n))&&iconButton('edit','管理机器 · '+name,workspaceIcon('settings'))
     ].filter(Boolean).join('');
-    return '<tr class="srv-entry" data-key="'+escH(n.key)+'"><td><div class="srv-id"><i class="srv-light '+status.tone+'" title="'+escH(labels[status.tone])+'"></i>'+
-      '<span class="srv-name" title="'+escH(name)+'">'+escH(name)+'</span>'+
-      (mark?'<span class="srv-role role-'+escH(mark)+'" title="'+escH(roleName)+'" aria-label="'+escH(roleName)+'">'+escH(mark)+'</span>':'')+'</div></td>'+
-      '<td class="srv-ip"><code>'+escH(n.host)+'</code></td><td class="srv-connection">'+connection(n,status)+'</td>'+
-      (metricsAllowed()?metrics(n):'')+'<td class="srv-action-cell"><div class="srv-actions">'+(actions||'—')+'</div></td></tr>';
+    const title=canAccess('nodemon')?'<button type="button" class="srv-name" data-act="nodemon" title="'+escH(name)+'">'+escH(name)+'</button>':'<strong class="srv-name">'+escH(name)+'</strong>';
+    return '<article class="srv-entry" data-key="'+escH(n.key)+'"><div class="srv-id">'+
+      '<div class="srv-device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3M7 21h10"/></svg>'+
+      '<i class="srv-light '+status.tone+'" title="'+escH(labels[status.tone])+'"></i></div>'+
+      '<div class="srv-identity"><div class="srv-title">'+title+
+      (mark?'<span class="srv-role role-'+escH(mark)+'" title="'+escH(roleName)+'" aria-label="'+escH(roleName)+'">'+escH(mark)+'</span>':'')+
+      '</div><div class="srv-sub"><span>'+escH(n.host)+'</span><span>'+(direct(n)?'SSH 直连':'堡垒机')+'</span>'+
+      (metricsAllowed()?'<span class="srv-time">'+timing(n)+'</span>':'')+'</div></div>'+
+      '<div class="srv-connection">'+connection(n,status)+'</div></div>'+
+      '<div class="srv-line">'+(metricsAllowed()?'<div class="srv-metrics">'+metrics(n)+'</div>':'')+
+      '<div class="srv-actions">'+actions+'</div></div></article>';
   }
   function candidates(){
     const query=filter.query.trim().toLowerCase();
@@ -86,19 +103,21 @@
       if(!groups.has(k))groups.set(k,{name:areaName(n),kind:n.kind,rows:[]});
       groups.get(k).rows.push(pair);
     }
-    const cols=metricsAllowed()?7:4;
+    for(const [n,s] of matches){
+      const group=groups.get(areaKey(n));
+      if(!group)continue;
+      group.total=(group.total||0)+1;
+      if(s.tone==='ready')group.ready=(group.ready||0)+1;
+    }
     const body=[...groups].map(([key,g])=>{
-      const closed=filter.collapsed.has(key), all=matches.filter(([n])=>areaKey(n)===key);
-      const ready=all.filter(([,s])=>s.tone==='ready').length;
-      return '<tbody class="srv-group-body"><tr class="srv-group"><td colspan="'+cols+'"><button type="button" data-group="'+escH(key)+'" aria-expanded="'+String(!closed)+'">'+
-        '<span class="srv-chevron">'+(closed?'▸':'▾')+'</span><strong>'+escH(g.name)+'</strong><small>'+escH(g.kind==='host'?'终端文件夹':'大区')+'</small>'+
-        '<span class="srv-group-count">'+all.length+' 台 · '+ready+' 台可连接</span></button></td></tr>'+
-        (closed?'':g.rows.map(([n,s])=>row(n,s)).join(''))+'</tbody>';
+      const closed=filter.collapsed.has(key);
+      return '<section class="srv-group"><button type="button" data-group="'+escH(key)+'" aria-expanded="'+String(!closed)+'">'+
+        '<span class="srv-chevron">'+(closed?'▸':'▾')+'</span><strong>'+(g.kind==='host'?'终端文件夹 · ':'')+escH(g.name)+'</strong>'+
+        '<small>'+g.total+' 台 · '+(g.ready||0)+' 台可连接</small></button>'+
+        (closed?'':'<div class="srv-grid">'+g.rows.map(([n,s])=>row(n,s)).join('')+'</div>')+'</section>';
     }).join('');
     const list=root.querySelector('.srv-scroll'),top=reset?0:list.scrollTop;
-    list.querySelector('table').innerHTML='<thead><tr><th>机器</th><th>目标 IP</th><th>连接 / 会话</th>'+
-      (metricsAllowed()?'<th>CPU</th><th>内存</th><th>磁盘</th>':'')+'<th>操作</th></tr></thead>'+
-      (body||'<tbody><tr><td colspan="'+cols+'" class="srv-empty">暂无匹配机器</td></tr></tbody>');
+    list.innerHTML=body||'<div class="srv-empty">暂无匹配机器</div>';
     list.scrollTop=top;
     root.querySelector('.srv-total').textContent='共 '+matches.length+' 台';
     root.querySelector('.srv-index').textContent=filter.page+' / '+max;
@@ -113,11 +132,11 @@
       if(token!==generation||user!==opsUser()||!metricsAllowed()||!root.classList.contains('active'))return;
       for(const [key,item] of readings)samples.set(key,item);
       const catalog=new Map(page.map(([n])=>[n.key,n]));
-      root.querySelectorAll('tr.srv-entry').forEach(tr=>{
+      root.querySelectorAll('.srv-entry').forEach(tr=>{
         const n=catalog.get(tr.dataset.key);
         if(!n||!readings.has(n.key))return;
-        tr.querySelectorAll('.srv-meter').forEach(td=>td.remove());
-        tr.querySelector('.srv-connection').insertAdjacentHTML('afterend',metrics(n));
+        tr.querySelector('.srv-metrics').innerHTML=metrics(n);
+        tr.querySelector('.srv-time').innerHTML=timing(n);
       });
     },120);
   }
@@ -135,17 +154,19 @@
       '<optgroup label="大区">'+groupOptions('machine')+'</optgroup><optgroup label="终端文件夹">'+groupOptions('host')+'</optgroup></select>';
     const add=management('addBastion','堡垒机大区')+management('addMachine','大区机器')+
       management('addSSH','SSH 直连')+management('addFolder','终端文件夹');
-    root.innerHTML='<header class="srv-heading"><h2>服务器管理</h2><div class="srv-controls">'+management('regions','大区管理')+
-      management('folders','终端文件夹')+(add?'<details><summary class="srv-btn primary">＋ 添加 ▾</summary><div>'+add+'</div></details>':'')+'</div></header>'+
+    const manageButton=(kind,label,icon)=>canEdit(kind)?'<button type="button" class="srv-btn" data-act="'+kind+'" aria-label="'+label+'" title="'+label+'">'+workspaceIcon(icon)+'<span>'+label+'</span></button>':'';
+    root.innerHTML='<header class="srv-heading"><h2>服务器管理</h2>'+
+      '<label class="srv-search">'+workspaceIcon('search')+'<input type="search" aria-label="搜索服务器" placeholder="搜索机器、IP 或角色" value="'+escH(filter.query)+'"></label>'+
+      '<div class="srv-controls">'+manageButton('regions','大区管理','globe')+manageButton('folders','终端文件夹','folder')+
+      (add?'<details><summary class="srv-btn primary">＋ 添加</summary><div>'+add+'</div></details>':'')+'</div></header>'+
       '<div class="srv-tools"><div class="srv-stats" role="group" aria-label="连接状态筛选">'+
       [['','全部机器'],...Object.entries(labels)].map(([k,l])=>'<button type="button" data-filter="'+k+'" aria-pressed="false" class="'+k+'">'+escH(l)+' <b>0</b></button>').join('')+'</div>'+
-      '<input class="fi" type="search" aria-label="搜索服务器" placeholder="搜索机器、IP 或角色" value="'+escH(filter.query)+'"></div>'+
-      '<section class="srv-card"><div class="srv-filters">'+groupSelect+
+      '<div class="srv-filters">'+groupSelect+
       '<select class="fs" data-access aria-label="连接方式"><option value="">全部连接方式</option><option value="direct" '+(filter.access==='direct'?'selected':'')+'>SSH 直连</option><option value="bastion" '+(filter.access==='bastion'?'selected':'')+'>堡垒机</option></select>'+
-      '<span class="srv-filter-spacer"></span>'+control('refresh','刷新')+'</div>'+
-      '<div class="srv-scroll"><table></table></div><footer class="srv-foot"><span class="srv-total"></span>'+
+      '<button type="button" class="srv-btn" data-act="refresh" title="刷新" aria-label="刷新">'+workspaceIcon('refresh')+'</button></div></div>'+
+      '<div class="srv-scroll"></div><footer class="srv-foot"><span class="srv-total"></span>'+
       '<select class="fs" data-size aria-label="每页条数">'+[10,20,50,100].map(v=>'<option value="'+v+'" '+(v===filter.size?'selected':'')+'>'+v+' / 页</option>').join('')+'</select>'+
-      control('prev','上一页')+'<span class="srv-index"></span>'+control('next','下一页')+'</footer></section>';
+      control('prev','上一页')+'<span class="srv-index"></span>'+control('next','下一页')+'</footer>';
     paint(true);clock=setTimeout(tick,10000);
   }
   // The status clock only reads the current local session state.
@@ -156,12 +177,14 @@
       if(current!==lastStatus){paint();clock=setTimeout(tick,10000);return}
       const catalog=new Map(nodeBoardCatalog().map(n=>[n.key,n]));
       let changed=false;
-      root.querySelectorAll('tr.srv-entry').forEach(tr=>{
+      root.querySelectorAll('.srv-entry').forEach(tr=>{
         const n=catalog.get(tr.dataset.key);
         if(!n){changed=true;return}
         const s=nmInstanceStatus(n);
         if(!tr.querySelector('.srv-light').classList.contains(s.tone)){changed=true;return}
         tr.querySelector('.srv-connection').innerHTML=connection(n,s);
+        const time=tr.querySelector('.srv-time');
+        if(time&&metricsAllowed())time.innerHTML=timing(n);
       });
       if(changed)paint();
     }
@@ -191,7 +214,7 @@
     const act=b.dataset.act;if(!act)return;
     if(act==='prev'||act==='next'){filter.page+=act==='prev'?-1:1;paint(true);return}
     if(act==='refresh'){render();return}
-    const key=b.closest('tr.srv-entry')?.dataset.key;
+    const key=b.closest('.srv-entry')?.dataset.key;
     if(!key){
       if(!canEdit(act))return;
       const folder=act==='addSSH'&&filter.area.startsWith('host:')&&nodeBoardCatalog().find(n=>areaKey(n)===filter.area)?.source.folder;

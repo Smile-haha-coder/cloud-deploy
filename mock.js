@@ -265,7 +265,7 @@ window.cdpBackend=new Proxy({}, {get:(_,name)=>async (...args)=>{
        {...snapshot,ok:false,active:false,error:'过期的 Swarm 状态'}:snapshot;
      return {...target,state:stale?'stale':'ok',source:'redis',reason:stale?'实时采样已过期':'',sampled_at:sampled_at-(stale?45:0),
        ...(args[3]==='docker'?{resources:{docker:previewDocker(target.role,target.region)},resources_at:sampled_at}:{}),
-       stats:{cpu:20+ix,mem_total:16*1048576,mem_used:(6+ix)*1048576,disk_total:128*1048576,disk_used:64*1048576,cores:8,hostname:target.role},
+       stats:{ssh_channel_ms:({AP:43,EU:167,NA:198}[target.region]||9)+ix*3,ssh_channel_at:sampled_at,cpu:20+ix,mem_total:16*1048576,mem_used:(6+ix)*1048576,disk_total:128*1048576,disk_used:64*1048576,cores:8,hostname:target.role},
        swarm:{collected_at:sampled_at,snapshot:args[1]&&ix===0?redisSnapshot:undefined,usage:{node_id:'pool-'+target.role,
          tasks:ix>0?[{task_id:'pool-t'+ix,service:'cloud_api',memory_bytes:ix*1048576}]:[]}}};
    })};
