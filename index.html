@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="app-booting">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=ac2f6100e1e9"></script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><script src="mock.js?v=7029480f07df"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
@@ -5046,7 +5046,8 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
 <link rel="stylesheet" href="grid_layout.css?v=c55c2f9f23d1">
 <link rel="stylesheet" href="grid_ops.css?v=a12aa2d7de72">
 <link rel="stylesheet" href="grid_delivery.css?v=e1c12207ed14">
-<link rel="stylesheet" href="servers.css?v=0e8e2f621ca6">
+<link rel="stylesheet" href="servers.css?v=9379d2da8568">
+<link rel="stylesheet" href="script_manager.css?v=fa69cbd0aba9">
 <link rel="stylesheet" href="server_edit.css?v=c79edd092069">
 <link rel="stylesheet" href="swarm_fleet.css?v=2ec67b469c6d">
 </head>
@@ -5194,7 +5195,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
         <div class="ws-menu-heading">交付与自动化<span data-ws-icon="clock"></span></div>
         <button class="ni" type="button" data-nav="deploy" onclick="workspaceGo('deploy')"><span class="ni-ic" data-ws-icon="rocket"></span><span class="ni-copy"><span class="ni-lb">应用部署</span><span class="ni-desc">发布与回滚</span></span></button>
         <button class="ni" type="button" data-nav="upload" onclick="workspaceGo('upload')"><span class="ni-ic" data-ws-icon="folder"></span><span class="ni-copy"><span class="ni-lb">文件与存储</span><span class="ni-desc">文件与对象存储</span></span></button>
-        <button class="ni" type="button" data-nav="scripts" onclick="workspaceGo('scripts')"><span class="ni-ic" data-ws-icon="fileCode"></span><span class="ni-copy"><span class="ni-lb">脚本与 cron</span><span class="ni-desc">脚本与远端任务</span></span></button>
+        <button class="ni" type="button" data-nav="scripts" onclick="workspaceGo('scripts')"><span class="ni-ic" data-ws-icon="fileCode"></span><span class="ni-copy"><span class="ni-lb">脚本管理</span><span class="ni-desc">脚本与远端任务</span></span></button>
         <button class="ni" type="button" data-nav="scheduler" onclick="workspaceGo('scheduler')"><span class="ni-ic" data-ws-icon="calendar"></span><span class="ni-copy"><span class="ni-lb">定时任务</span><span class="ni-desc">后端计划与执行记录</span></span></button>
       </section>
       <section class="ws-menu-section" data-category="system" aria-label="系统管理" hidden>
@@ -6313,78 +6314,7 @@ button.ms-release-pill{cursor:pointer;font-family:inherit}button.ms-release-pill
 
     <!-- ====== LOGS ====== -->
     <div class="page" id="page-scripts">
-      <div class="opsmon-seg" role="group" aria-label="脚本类型">
-        <button type="button" class="opsmon-seg-btn on" data-db-cron-tab="shell" aria-pressed="true">服务器脚本</button>
-        <button type="button" class="opsmon-seg-btn" data-db-cron-tab="database" aria-pressed="false">数据库定时脚本</button>
-      </div>
-      <div class="card ws-script-head" data-db-cron-shell>
-        <div class="ws-script-head-main">
-          <div class="ws-page-kicker">AUTOMATION WORKSPACE</div>
-          <div class="card-tt">脚本与 cron</div>
-          
-        </div>
-        <div class="ws-script-head-actions">
-          <div class="ws-script-scope">
-            <label><span>大区</span><select class="fs sm" id="ms-rgn" onchange="msFillMachines()"></select></label>
-            <label><span>机器</span><select class="fs sm" id="ms-mch" onchange="scriptRefresh()"></select></label>
-          </div>
-          <div class="fc g8">
-            <button type="button" class="btn btn-p btn-sm" onclick="msSyncAll()">同步 cron 脚本</button>
-            <button type="button" class="btn btn-g btn-sm" onclick="msNewScript()">新建脚本</button>
-          </div>
-        </div>
-        <div class="ws-script-hint"><span class="ws-icon" data-ws-icon="info"></span><span>管理目录：<span class="mono">/cloud/deploy/monitor/script/脚本名/</span> · 同步只复制源文件，不改 cron；确认后可将 cron 重链到管理目录。</span></div>
-      </div>
-      <div class="ws-script-kpis" id="ms-kpis" aria-live="polite" data-db-cron-shell></div>
-      <div class="ws-script-workspace" data-db-cron-shell>
-        <aside class="card ws-script-library">
-          <div class="card-hd"><div><div class="card-tt">脚本目录</div><div class="ws-script-card-sub" id="ms-library-note">选择机器后加载</div></div><button type="button" class="btn btn-g btn-xs" onclick="msNewScript()">+ 新建</button></div>
-          <div class="ws-script-search"><span class="ws-icon" data-ws-icon="search"></span><input class="fi sm" id="ms-search" oninput="msScriptsFilter(this.value)" placeholder="搜索脚本或来源路径"></div>
-          <div class="ws-script-list-wrap">
-            <table class="ul-hist-tbl ws-script-table">
-              <thead><tr><th>脚本</th><th>状态</th><th>操作</th></tr></thead>
-              <tbody id="ms-tb"><tr><td colspan="3" class="tc3 sm" style="padding:18px">选择机器后刷新</td></tr></tbody>
-            </table>
-          </div>
-        </aside>
-        <section class="card ws-script-detail">
-          <div class="ws-script-detail-head">
-            <div><div class="ws-script-card-sub">当前对象</div><div class="card-tt" id="ms-edit-tt">未选择脚本</div></div>
-            <div class="ws-script-tabs" role="tablist" aria-label="脚本详情视图">
-              <button type="button" class="ws-script-tab on" data-ms-view="edit" onclick="msSetView('edit')">编辑</button>
-              <button type="button" class="ws-script-tab" data-ms-view="cron" onclick="msSetView('cron')">cron</button>
-              <button type="button" class="ws-script-tab" data-ms-view="history" onclick="msSetView('history')">执行记录</button>
-            </div>
-          </div>
-          <div class="ws-script-pane on" id="ms-editor-pane">
-            <div class="ws-script-pane-head"><div><strong>脚本内容</strong><span>保存到管理目录后可执行、写回源文件或重链 cron</span></div><div class="fc g6 ws-script-actions"><button type="button" class="btn btn-s btn-xs" onclick="msSave()">保存</button><button type="button" class="btn btn-g btn-xs" onclick="msPush()">写回源文件</button><button type="button" class="btn btn-g btn-xs" onclick="msRelink()">重链 cron</button><button type="button" class="btn btn-g btn-xs c-err" onclick="msDelete()">删除</button></div></div>
-            <textarea id="ms-edit" class="fi ws-script-editor" placeholder="选择脚本或新建脚本"></textarea>
-          </div>
-          <div class="ws-script-pane" id="ms-cron-pane" hidden>
-            <div class="ws-script-pane-head"><div><strong>系统 cron</strong><span>来自当前机器的 crontab；只读查看，重链操作在“编辑”页完成</span></div><span class="ws-script-readonly">只读</span></div>
-            <pre id="ms-cron" class="mono ws-script-code">—</pre>
-          </div>
-          <div class="ws-script-pane" id="ms-history-pane" hidden>
-            <div class="ws-script-pane-head"><div><strong>执行记录</strong><span>脚本日志与结果按名称归档，点击记录回看原文</span></div></div>
-            <div id="ms-side" class="ws-script-history"></div>
-          </div>
-        </section>
-      </div>
-      <section class="card db-cron-panel" id="db-cron-panel" hidden>
-        <div class="card-hd">
-          <div><div class="card-tt">数据库定时脚本</div><div class="ws-script-card-sub" id="db-cron-summary">MySQL / MariaDB</div></div>
-          <div class="fc g8">
-            <button class="btn btn-g btn-sm" type="button" id="db-cron-refresh">刷新列表</button>
-            <button class="btn btn-p btn-sm" type="button" id="db-cron-create" hidden>新建任务</button>
-          </div>
-        </div>
-        <div class="db-cron-table-wrap">
-          <table class="tbl db-cron-table">
-            <thead><tr><th>任务 / 数据库</th><th>目标机器</th><th>每天执行</th><th>调度状态</th><th>最近执行</th><th>最近同步</th><th>操作</th></tr></thead>
-            <tbody id="db-cron-rows"></tbody>
-          </table>
-        </div>
-      </section>
+      <div id="script-manager" class="sm-root"></div>
     </div>
 
     <div class="page" id="page-logs">
@@ -14030,7 +13960,7 @@ async function moUploadPaths(paths,target=moState){
 // ================================================================
 // NAVIGATION
 // ================================================================
-const PAGES={nodeboard:['节点大看板','自选节点 · 实时资源 · 异常定位'],monitoralerts:['监控告警','分组规则 · 持续条件 · 告警记录'],scheduler:['定时任务','后端调度 · 运行记录 · 任务配置'],dashboard:['工作台','资源、交付与运维概览'],bastion:['堡垒机会话','申请、复用与管理各大区的 OCI 会话'],upload:['文件与存储','文件上传 · 对象存储 · 传输记录'],minio:['文件管理','存储浏览'],deploy:['应用部署','发布记录 · 一键部署 · 版本回滚'],milestones:['版本里程碑','版本历史 · 附加更新 · 回滚检查'],scripts:['脚本与 cron','/cloud/deploy/monitor/script · cron · 日志与结果'],logs:['日志中心','操作审计 · Loki 应用日志查询'],xfer:['传输记录','终端上传 / 下载记录 · 来源与目的'],monitor:['SSH 终端','多窗口 SSH 终端 · 堡垒机与直连'],nodemon:['节点监控','实例资源 · CPU / 内存 · 磁盘 / 进程'],dkops:['Docker 运维','容器 · 镜像 · 网络 · 数据卷'],swarm:['Swarm 集群','集群 · 工作负载 · 服务与网络'],opsmon:['预警中心','费用余额预警 · SSL 到期监控'],notify:['通知设置','发送账号 · 通知模板 · 重要任务通知'],users:['用户与权限','账号 · 角色 · OCI 绑定'],'api-test':['接口测试','Swagger 文档 · 环境变量 · 请求调试'],'external-api':['接口管理','外部应用接入 · 接口授权 · 调用链路日志'],config:['系统设置','']};
+const PAGES={nodeboard:['节点大看板','自选节点 · 实时资源 · 异常定位'],monitoralerts:['监控告警','分组规则 · 持续条件 · 告警记录'],scheduler:['定时任务','后端调度 · 运行记录 · 任务配置'],dashboard:['工作台','资源、交付与运维概览'],bastion:['堡垒机会话','申请、复用与管理各大区的 OCI 会话'],upload:['文件与存储','文件上传 · 对象存储 · 传输记录'],minio:['文件管理','存储浏览'],deploy:['应用部署','发布记录 · 一键部署 · 版本回滚'],milestones:['版本里程碑','版本历史 · 附加更新 · 回滚检查'],scripts:['脚本管理','/cloud/deploy/monitor/script · cron · 日志与结果'],logs:['日志中心','操作审计 · Loki 应用日志查询'],xfer:['传输记录','终端上传 / 下载记录 · 来源与目的'],monitor:['SSH 终端','多窗口 SSH 终端 · 堡垒机与直连'],nodemon:['节点监控','实例资源 · CPU / 内存 · 磁盘 / 进程'],dkops:['Docker 运维','容器 · 镜像 · 网络 · 数据卷'],swarm:['Swarm 集群','集群 · 工作负载 · 服务与网络'],opsmon:['预警中心','费用余额预警 · SSL 到期监控'],notify:['通知设置','发送账号 · 通知模板 · 重要任务通知'],users:['用户与权限','账号 · 角色 · OCI 绑定'],'api-test':['接口测试','Swagger 文档 · 环境变量 · 请求调试'],'external-api':['接口管理','外部应用接入 · 接口授权 · 调用链路日志'],config:['系统设置','']};
 let monRtState={
   open:false,pageActive:false,view:'modal',
   tabId:null,nmTabId:null,dkTabId:null,
@@ -14237,7 +14167,7 @@ const APP_FS_NAV=[
   {id:'nodemon',ic:'chart',label:'节点监控'},
   {id:'dkops',ic:'box',label:'Docker 运维'},
   {id:'swarm',ic:'network',label:'Swarm 集群'},
-  {id:'scripts',ic:'fileCode',label:'脚本与 cron'},
+  {id:'scripts',ic:'fileCode',label:'脚本管理'},
   {id:'opsmon',ic:'bell',label:'预警中心'},
   {id:'scheduler',ic:'calendar',label:'定时任务'},
   {id:'logs',ic:'list',label:'操作日志'},
@@ -14432,201 +14362,8 @@ function initAppFsDock(){
 /* 兼容旧调用名 */
 function appFsCloseGear(){appFsCloseDock()}
 function initAppFsGear(){initAppFsDock()}
-let msState={files:[],logs:[],results:[],cron:'',name:'',kind:'script',source:'',filter:'',view:'edit',loading:false};
-function rScripts(){msFillRegions(false);msSetView(msState.view||'edit');scriptRender();window.DatabaseCron?.renderPage()}
-function msFillRegions(refresh=true){
-  const el=document.getElementById('ms-rgn');
-  if(!el)return;
-  const rs=(typeof getRegions==='function'?getRegions():Object.keys(CFG.regions||{}));
-  const cur=el.value||rs[0]||'';
-  el.innerHTML=rs.map(r=>`<option value="${escH(r)}">${escH(r)}</option>`).join('')||'<option value="">无大区</option>';
-  if(cur)el.value=cur;
-  return msFillMachines(refresh);
-}
-function msFillMachines(refresh=true){
-  const rgn=document.getElementById('ms-rgn')?.value||'';
-  const el=document.getElementById('ms-mch');
-  if(!el)return;
-  const ms=(typeof getAllMachines==='function'?getAllMachines():[]).filter(m=>m.region===rgn);
-  const cur=el.value;
-  el.innerHTML=ms.map(m=>`<option value="${escH(m.role)}">${escH(m.role)} · ${escH(m.ip||'')}</option>`).join('')||'<option value="">无机器</option>';
-  if(cur&&ms.some(m=>m.role===cur))el.value=cur;
-  if(el.value&&refresh)return scriptRefresh();
-}
-function msMachine(){
-  const rgn=document.getElementById('ms-rgn')?.value||'';
-  const role=document.getElementById('ms-mch')?.value||'';
-  const ms=(typeof getAllMachines==='function'?getAllMachines():[]).filter(m=>m.region===rgn&&m.role===role);
-  return {rgn, role, ms};
-}
-async function msCall(action, name, content, kind){
-  const {rgn, role, ms}=msMachine();
-  if(!rgn||!role){toast('warn','请选择机器','');return {ok:false}}
-  if(typeof depAssertBastionSessions==='function'&&!depAssertBastionSessions(ms))return {ok:false};
-  const authR=typeof depCollectMachineAuth==='function'?depCollectMachineAuth(rgn, ms):{ok:true,auth:{}};
-  if(authR&&authR.ok===false){toast('err','机器认证未就绪',authR.error||'');return {ok:false}}
-  return cdpApiCall(
-    'monitor_script_ops', rgn, role, action, name||'', content||'', kind||'script',
-    JSON.stringify(typeof depBuildMachineSessions==='function'?depBuildMachineSessions(ms):{}),
-    JSON.stringify(authR?.auth||{}),
-    (typeof getActiveUserId==='function'?getActiveUserId():'')||'',
-  ).catch(e=>({ok:false,error:String(e.message||e)}));
-}
-function msFmtTime(ts){
-  const n=Number(ts)||0;
-  if(!n)return '-';
-  const d=new Date(n*1000);
-  if(Number.isNaN(d.getTime()))return '-';
-  const p=x=>String(x).padStart(2,'0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-function msJs(s){return JSON.stringify(String(s||'')).replace(/</g,'\\u003c')}
-function msStatusChip(f){
-  if(f.status==='running')return'<span class="chip" style="color:var(--ok)">运行中</span>';
-  if(f.status==='synced')return'<span class="chip">已同步</span>';
-  return'<span class="chip" style="color:var(--warn)">系统 cron</span>';
-}
-function msScriptsFilter(value){msState.filter=String(value||'').trim().toLowerCase();scriptRender()}
-function msSetView(view){
-  const next=['edit','cron','history'].includes(view)?view:'edit';msState.view=next;
-  document.querySelectorAll('#page-scripts .ws-script-tab').forEach(btn=>btn.classList.toggle('on',btn.dataset.msView===next));
-  [['edit','ms-editor-pane'],['cron','ms-cron-pane'],['history','ms-history-pane']].forEach(([key,id])=>{
-    const pane=document.getElementById(id);if(!pane)return;const on=key===next;pane.hidden=!on;pane.classList.toggle('on',on);
-  });
-}
-function msRenderKpis(){
-  const host=document.getElementById('ms-kpis');if(!host)return;
-  const files=msState.files||[],cron=files.filter(f=>f.status==='cron').length,synced=files.filter(f=>f.status==='synced').length,running=files.filter(f=>f.status==='running').length;
-  host.innerHTML=[['脚本总数',files.length,'目录与系统 cron 合并'],['已同步',synced,'已进入管理目录'],['系统 cron',cron,'尚未同步到管理目录'],['执行中',running,'当前机器实时状态']].map(([label,value,note],i)=>`<div class="ws-script-kpi"><span class="ws-script-kpi-label">${label}</span><strong class="${i===3&&value?'c-ok':''}">${value}</strong><small>${note}</small></div>`).join('');
-}
-function scriptRender(){
-  msRenderKpis();
-  const query=msState.filter||'';
-  const visible=(msState.files||[]).filter(f=>!query||`${f.name||''} ${f.source||''}`.toLowerCase().includes(query));
-  const note=document.getElementById('ms-library-note');if(note)note.textContent=msState.loading?'正在读取机器脚本…':`${msState.files.length} 个对象 · ${msState.source||'未选择脚本'}`;
-  const tb=document.getElementById('ms-tb');
-  if(tb){
-    replaceListHtml(tb,visible.length?visible.map(f=>{
-      const nm=escH(f.name);
-      const src=escH(f.source||'');
-      const ops=f.status==='cron'
-        ?`<button type="button" class="btn btn-p btn-xs" onclick='msSync(${msJs(f.source)})'>同步</button>`
-        :`<button type="button" class="btn btn-g btn-xs" onclick='msRun(${msJs(f.name)})'>执行一次</button>
-           <button type="button" class="btn btn-g btn-xs" onclick='msOpen(${msJs(f.name)},"log")'>日志</button>
-           <button type="button" class="btn btn-g btn-xs" onclick='msOpen(${msJs(f.name)},"script")'>编辑</button>`;
-      return `<tr>
-        <td><div class="mono">${nm}</div><div class="xs tc3" title="${src}">${src||'管理目录'}</div></td>
-        <td>${msStatusChip(f)}</td>
-        <td><div class="fc g8" style="flex-wrap:wrap">${ops}</div></td>
-      </tr>`;
-    }).join(''):query?'<tr><td colspan="3" class="tc3 sm" style="padding:18px">没有匹配的脚本</td></tr>':'<tr><td colspan="3" class="tc3 sm" style="padding:18px">没有 cron 脚本，也没有已同步脚本</td></tr>');
-  }
-  const cron=document.getElementById('ms-cron');
-  if(cron)cron.textContent=msState.cron||'（无 crontab）';
-  const side=document.getElementById('ms-side');
-  if(side){
-    const logs=(msState.logs||[]).map(f=>`<button type="button" class="ws-script-history-row" onclick="msOpen('${escH(f.name)}','log')"><span class="ws-script-history-dot log"></span><span><b>日志 · ${escH(f.name)}</b><small>点击查看最近日志内容</small></span><i>查看</i></button>`).join('');
-    const res=(msState.results||[]).map(f=>`<button type="button" class="ws-script-history-row" onclick="msOpen('${escH(f.name)}','result')"><span class="ws-script-history-dot result"></span><span><b>结果 · ${escH(f.name)}</b><small>点击查看最近执行结果</small></span><i>查看</i></button>`).join('');
-    replaceListHtml(side,(logs||'<div class="tc3 ws-script-empty-note">暂无日志记录</div>')+(res?`<div class="ws-script-history-label">执行结果</div>${res}`:'<div class="ws-script-history-label">执行结果</div><div class="tc3 ws-script-empty-note">暂无结果记录</div>'));
-  }
-}
-async function scriptRefresh(){
-  if(msState.loading)return;
-  msState.loading=true;
-  const r=await msCall('list');
-  msState.loading=false;
-  if(!r?.ok){scriptRender();if(r?.error)toast('err','读取失败',r.error);return}
-  msState.files=r.files||[];
-  msState.logs=r.logs||[];
-  msState.results=r.results||[];
-  msState.cron=r.cron||'';
-  scriptRender();
-}
-async function msOpen(name, kind){
-  msState.name=name; msState.kind=kind||'script';
-  const row=(msState.files||[]).find(f=>f.name===name);
-  msState.source=row?.source||'';
-  const tt=document.getElementById('ms-edit-tt');
-  if(tt)tt.textContent=`${kind==='log'?'日志':kind==='result'?'结果':'脚本'} · ${name}`;
-  msSetView('edit');
-  const r=await msCall('read', name, '', kind||'script');
-  if(!r?.ok){toast('err','打开失败',r?.error||'');return}
-  const ta=document.getElementById('ms-edit');
-  if(ta){ta.value=r.content||'';ta.readOnly=kind!=='script';}
-}
-async function msSync(src){
-  const r=await msCall('sync', '', src||'', 'script');
-  if(!r?.ok){toast('err','同步失败',r?.error||'');return}
-  toast('ok','已同步到管理目录',r.message||src||'');
-  scriptRefresh();
-}
-async function msSyncAll(){
-  if(!await cdpConfirm('把当前机器 crontab 里的 .sh/.bash/.py 复制到 /cloud/deploy/monitor/script/<脚本名>/ ？\n不会改 cron，源文件保留。',{title:'一键同步'}))return;
-  const r=await msCall('sync_all');
-  if(!r?.ok){toast('err','同步失败',r?.error||'');return}
-  toast('ok','同步完成',(r.logs||[]).slice(-1)[0]||r.message||'');
-  scriptRefresh();
-}
-async function msRun(name){
-  const args=await cdpPrompt(`执行 ${name} 一次。参数可留空，多个参数用空格分隔。`,{title:'执行一次',defaultValue:''});
-  if(args==null)return;
-  const r=await msCall('run', name, args, 'script');
-  if(!r?.ok){toast('err','执行失败',r?.error||'');return}
-  toast('ok','已执行',r.message||name);
-  msOpen(name,'log');
-}
-async function msPush(){
-  if(!msState.name){toast('warn','请先选择已同步脚本','');return}
-  if(!await cdpConfirm(`把管理目录里的 ${msState.name}/job.sh 覆盖写回源文件？`,{title:'写回源文件',danger:true}))return;
-  const saved=await msCall('save', msState.name, document.getElementById('ms-edit')?.value||'', 'script');
-  if(!saved?.ok){toast('err','保存失败',saved?.error||'');return}
-  const r=await msCall('push', msState.name, '', 'script');
-  if(!r?.ok){toast('err','写回失败',r?.error||'');return}
-  toast('ok','已写回源文件',r.message||'');
-}
-async function msRelink(){
-  if(!msState.name){toast('warn','请先选择已同步脚本','');return}
-  if(!await cdpConfirm(`把 crontab 里该脚本的源路径改成 /cloud/deploy/monitor/script/${msState.name}/job.sh ？`,{title:'修改 cron'}))return;
-  const r=await msCall('relink', msState.name, '', 'script');
-  if(!r?.ok){toast('err','修改 cron 失败',r?.error||'');return}
-  toast('ok','cron 已指向管理目录',r.message||'');
-  scriptRefresh();
-}
-function msNewScript(){
-  msState.name=''; msState.kind='script';
-  msSetView('edit');
-  const tt=document.getElementById('ms-edit-tt');
-  if(tt)tt.textContent='新建脚本';
-  const ta=document.getElementById('ms-edit');
-  if(ta){ta.value='#!/bin/bash\nset -euo pipefail\n';ta.readOnly=false;}
-  cdpPrompt('脚本文件名（保存在 /cloud/deploy/monitor/script）',{title:'新建脚本',defaultValue:'job.sh'}).then(async name=>{
-    if(!name)return;
-    msState.name=name.trim();
-    if(tt)tt.textContent=`脚本 · ${msState.name}`;
-    await msSave();
-  });
-}
-async function msSave(){
-  if(msState.kind&&msState.kind!=='script'){toast('warn','日志和结果只读','');return}
-  const name=msState.name;
-  if(!name){toast('warn','请先新建或选择脚本','');return}
-  const content=document.getElementById('ms-edit')?.value||'';
-  const r=await msCall('save', name, content, 'script');
-  if(!r?.ok){toast('err','保存失败',r?.error||'');return}
-  toast('ok','已保存',name);
-  scriptRefresh();
-}
-async function msDelete(){
-  if(!msState.name||msState.kind!=='script'){toast('warn','请选择要删除的脚本','');return}
-  if(!await cdpConfirm(`删除 ${msState.name}？`,{title:'删除脚本',danger:true}))return;
-  const r=await msCall('delete', msState.name, '', 'script');
-  if(!r?.ok){toast('err','删除失败',r?.error||'');return}
-  msState.name='';
-  const ta=document.getElementById('ms-edit');
-  if(ta){ta.value='';ta.readOnly=false;}
-  toast('ok','已删除','');
-  scriptRefresh();
-}
+function rScripts(){return window.ScriptManager?.renderPage()}
+
 function navGroupToggle(group, ev){
   ev?.preventDefault?.();
   ev?.stopPropagation?.();
@@ -16123,7 +15860,7 @@ const MENU_PERMS=[
   {id:'nodemon',label:'节点监控',group:'监控与运维'},
   {id:'dkops',label:'Docker 运维',group:'监控与运维',operations:{create:'传输镜像',update:'管理容器与 Stack 文件',delete:'删除资源'}},
   {id:'swarm',label:'Swarm 集群',group:'监控与运维',operations:{create:'添加节点与创建网络',update:'修改服务与节点',delete:'删除服务与网络'}},
-  {id:'scripts',label:'脚本与 cron',group:'监控与运维',operations:{create:'下发新脚本与备份任务',update:'更新脚本与任务',delete:'删除脚本与任务'}},
+  {id:'scripts',label:'脚本管理',group:'监控与运维',operations:{create:'下发新脚本与备份任务',update:'更新脚本与任务',delete:'删除脚本与任务'}},
   {id:'opsmon',label:'预警中心',group:'预警与自动化',operations:{create:'上传与申请证书',update:'更换证书与修改预警',delete:'清理证书文件'}},
   {id:'notify',label:'通知设置',group:'预警与自动化',operations:{create:'添加账号与模板',update:'修改账号与模板',delete:'删除账号与模板'}},
   {id:'scheduler',label:'定时任务',group:'预警与自动化',operations:{create:'新建任务',update:'编辑与运行任务',delete:'删除任务'}},
@@ -44883,7 +44620,14 @@ async function confirmMachineReferences(target, title){
   if(!result?.ok){toast('err','读取关联配置失败',result?.error||'');return false}
   const items=result.items||[];
   if(!items.length)return cdpConfirm(title,{title:'删除配置',danger:true});
-  const clean=await cdpConfirm(title+'。以下配置正在使用该机器。清理数据库脚本会同时删除远端 cron 和脚本文件。',{
+  const linkedScripts=items.filter(item=>item.type==='database');
+  if(linkedScripts.length){
+    if(await cdpConfirm('请先在脚本管理中移除关联脚本，核验服务器清理结果后再删除机器。',{
+      title:'存在关联脚本',items:linkedScripts.map(item=>item.label),okText:'打开脚本管理',cancelText:'取消'
+    })&&uid===getActiveUserId()&&canAccess('scripts'))nav('scripts');
+    return false;
+  }
+  const clean=await cdpConfirm(title+'。以下配置正在使用该机器。',{
     title:'机器关联配置',items:items.map(item=>item.label+(item.editable?'':'（需管理员处理）')),
     danger:true,okText:'清理并继续',cancelText:'仅删除机器'
   });
@@ -53395,7 +53139,7 @@ function initSessTimer(){
   });
 })();
 </script>
-<script src="workspace_ui.js?v=ee23ada69f9b"></script>
+<script src="workspace_ui.js?v=8dd7763d713a"></script>
 <script src="workspace_layout.js?v=3c34133b4b84"></script>
 <script src="ops_ui.js?v=255d807ee0c3"></script>
 <script src="alert_center.js?v=3e4723f45cc4"></script>
@@ -53405,15 +53149,16 @@ function initSessTimer(){
 <script src="assistant.js?v=6973f298cab1"></script>
 <script src="tasks.js?v=3bc8c88bc6a0"></script>
 <script src="feedback.js?v=98a36a88e1b9"></script>
-<script src="list_refresh.js?v=278f121efadd"></script>
+<script src="list_refresh.js?v=9281df7297fb"></script>
 <script src="csv_preview.js?v=978f5e41e0ef"></script>
 <script src="business_logs.js?v=8fc6c70c9c7e"></script>
 <script src="terminal_audit.js?v=329a70ffe26a"></script>
-<script src="database_scripts.js?v=ef42b11609e4"></script>
+<script src="database_scripts.js?v=2a86dcbf2247"></script>
+<script src="script_manager.js?v=33fedc343b6f"></script>
 <script src="api_test_engine.js?v=345de962fc08"></script>
 <script src="api_test_ui.js?v=c0df07fb116a"></script>
 <script src="external_api_ui.js?v=54742657ec27"></script>
-<script src="servers.js?v=661e005dbaa1"></script>
+<script src="servers.js?v=f2991c492ae0"></script>
 <script src="server_edit.js?v=3e8edc774148"></script>
 <script src="swarm_fleet.js?v=a4932f3d99c4"></script>
 </body>

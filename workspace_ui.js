@@ -1158,7 +1158,7 @@ const WORKSPACE_PAGES={
  upload:{icon:'folder',title:'文件与存储',description:'管理文件上传、对象存储与传输记录。'},
   deploy:{icon:'rocket',title:'应用部署',description:'从发布准备到上线回滚，集中管理每一次应用交付。'},
   milestones:{icon:'layers',title:'版本里程碑',description:'按服务查看发布历史、附加更新项和回滚前变更记录。'},
- scripts:{icon:'fileCode',title:'脚本与 cron',description:'编辑运维脚本，查看远端定时任务、执行日志与结果。'},
+ scripts:{icon:'fileCode',title:'脚本管理',description:'编辑运维脚本，查看远端定时任务、执行日志与结果。'},
  logs:{icon:'list',title:'操作日志',description:'追踪操作过程，按条件检索历史记录。'},
  xfer:{icon:'transfer',title:'传输记录',description:'查看上传与下载进度，追踪文件来源和目的位置。'},
  monitor:{icon:'terminal',title:'SSH 终端'},
@@ -1280,7 +1280,7 @@ function workspaceEnhancePage(pageId){
   workspaceRenderRelatedNav(pageId);
   const page=document.getElementById('page-'+pageId),meta=WORKSPACE_PAGES[pageId];if(!page||!meta)return;
   document.querySelector('.content')?.setAttribute('data-workspace-page',pageId);
-  const compact=['servers','monitor','nodeboard','monitoralerts','nodemon','dkops','swarm','config'].includes(pageId);
+  const compact=['servers','scripts','monitor','nodeboard','monitoralerts','nodemon','dkops','swarm','config'].includes(pageId);
   if(!compact&&!page.querySelector(':scope > .ws-page-intro,:scope > .sh,.ds-hero,.ws-bastion > .ws-page-intro,.ws-script-head')){
     const header=document.createElement('div');header.className='ws-page-intro';
     header.innerHTML=`<div class="ws-page-copy"><div class="ws-eyebrow">${workspaceIcon(meta.icon)}<span>${escH(Object.values(WORKSPACE_CATEGORIES).find(category=>category.pages.includes(pageId))?.label||'工作空间')}</span></div><h2>${escH(meta.title)}</h2></div>`;

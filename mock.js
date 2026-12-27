@@ -148,7 +148,78 @@ function previewConfig(){
 let previewSaved=null;
 let previewMachinePoolSettings={mode:'all',machine_ids:[],revision:0,collection_interval_seconds:60,refresh_interval_seconds:15,
   archive_interval_seconds:30,archive_batch_size:1000};
+// Script management examples are isolated to this browser tab.
+const demoScriptEpoch=Math.floor(Date.now()/1000);
+const demoDbJobs=[
+ {name:'订单库每日备份',database:'orders',kind:'backup',role:'worker1',clock:'02:00',status:'healthy'},
+ {name:'报表库清理',database:'reports',kind:'sql',role:'worker2',clock:'03:00',status:'failed'}
+].map((j,i)=>({...j,id:String(i+1).repeat(32),region:'AP',target_label:'亚太新加坡 / '+j.role,
+  clocks:[j.clock],timeout:30,enabled:true,install_attempted:true,retain_count:7,defaults:'/etc/mysql/client.cnf',
+  sql:j.kind==='sql'?'SELECT CURRENT_DATE;':'',backup_directory_ready:!i,backup_destination:'/srv/backups/orders',
+  state:{status:j.status,exit_code:i,finished_at:demoScriptEpoch-1800*(i+1),checked_at:demoScriptEpoch-60}}));
+const demoMachines=[['AP','manager','archive','0 3 * * *','success'],['AP','worker1','billing.py','','success'],
+ ['NA','manager','inspect','*/10 * * * *','running'],['EU','worker2','cache-clean','','idle']].map(([region,role,name,cron,status],i)=>({
+ region,role,checked_at:demoScriptEpoch-20,files:[{name,source:'/opt/jobs/'+name+(i===1?'':'.sh'),managed:i===3?'':'/cloud/deploy/monitor/script/'+name+'/job.sh',mtime:demoScriptEpoch-700,auto:!!cron,cron:cron?[cron+' /cloud/deploy/monitor/script/'+name+'/run.sh']:[],last_run:i>1?'':String(demoScriptEpoch-3600),last_exit:i>1?null:0,running:status==='running',
+ status,finished_at:i>1?0:demoScriptEpoch-3600,exit_code:i>1?null:0,content:i===1?'print("billing: 7 days")':'#!/bin/sh\necho "task finished"',different:i===1}],logs:[],results:[]}));
+function previewScriptCall(name,args){
+ const db=name==='database_cron_ops';
+ const [region,role]=args;
+ const action=db?args[0]:args[2],data=db?args[1]||{}:{},key=db?data.id:args[3],content=args[4]||'';
+ const ok={ok:true},fail=error=>({ok:false,error});
+ if(action==='inventory')return {...ok,items:demoMachines};
+ if(db&&action==='list')return {...ok,items:demoDbJobs,permissions:['read','create','update','delete'],daily_check_hour:3};
+ if(db&&['test_connection','test'].includes(action))return {...ok,source:'local'};
+ let target=demoMachines.find(t=>t.region===region&&t.role===role);
+ if(!db&&!target){target={region,role,files:[],logs:[],results:[],checked_at:demoScriptEpoch};demoMachines.push(target)}
+ if(action==='list')return {...ok,...target};
+ if(action==='sync_all')return {...ok,items:target.files};
+ const items=db?demoDbJobs:target.files;
+ let item=items.find(v=>db?v.id===key:v.name===key);
+ if(action==='save'||action==='create'){
+   if(action==='create'&&item)return fail('已存在同名脚本');
+   if(!item){item=db?{id:String(Date.now()).padStart(32,'0'),state:{status:'draft'}}:{name:key};items.push(item)}
+   Object.assign(item,db?data:{managed:'/cloud/deploy/monitor/script/'+key+'/job.sh',content,mtime:Math.floor(Date.now()/1000)});
+   return {...ok,item};
+ }
+ if(!item)return fail('未找到模拟脚本');
+ const state=db?item.state:item;
+ const title=item.name;
+ const entry={name:db?'orders.sql.gz':'report.csv',path:db?'/srv/backups/orders/orders.sql.gz':'/cloud/deploy/monitor/result/'+title+'/report.csv',size:32768,mtime:demoScriptEpoch-45,modified_at:demoScriptEpoch-45};
+ const text=state.exit_code?'[ERROR] 磁盘空间不足，退出码 1':'[INFO] '+title+'\n[INFO] 处理 862 条记录\n[INFO] 完成';
+ switch(action){
+   case 'directory':return {...ok,path:item.backup_destination,directory:item.backup_destination};
+   case 'get':case 'check':return {...ok,item,state,status:state.status};
+   case 'status':return {...ok,status:{running:item.status==='running',scheduled:item.auto,cron:item.cron.join('\n'),last_exit:item.last_exit,last_run:item.last_run}};
+   case 'logs':return {...ok,text,entries:[{name:'1798329600-ABC123.log',size:181,modified_at:demoScriptEpoch-45}],name:'1798329600-ABC123.log',state};
+   case 'artifacts':return {...ok,items:[entry],data:[],results:[entry],logs:[{name:'job.log',size:181,mtime:demoScriptEpoch-45}]};
+   case 'read':{const value=args[5]==='log'?text:args[5]==='result'?'date,count\n2026-12-27,862':item.content;return {...ok,content:value,text:value}}
+   case 'compare':{
+     const managed=item.content||item.sql||'orders',source=item.different?'print("billing: 30 days")':managed;
+     return {...ok,item,comparison:{status:'in_sync',details:[],checked_at:demoScriptEpoch},same:!item.different,equal:!item.different,managed,source:item.source,managed_content:managed,source_content:source};
+   }
+   case 'run':
+     state.status='running';state.running=true;state.started_at=Math.floor(Date.now()/1000);
+     setTimeout(()=>Object.assign(state,{status:db?'healthy':'success',running:false,last_run:String(Math.floor(Date.now()/1000)),last_exit:0,finished_at:Math.floor(Date.now()/1000),exit_code:0}),4200);
+     return {...ok,item,state,status:state.status};
+   case 'schedule':item.cron=[JSON.parse(content).cron];item.auto=true;return ok;
+   case 'unschedule':item.cron=[];item.auto=false;return ok;
+   case 'pause':item.enabled=false;state.status='disabled';return {...ok,item};
+   case 'apply':case 'sync':case 'push':case 'pull':case 'relink':
+     if(db){item.enabled=item.install_attempted=true;state.status='waiting'}
+     else{item.managed='/cloud/deploy/monitor/script/'+item.name+'/job.sh';if(action==='pull'&&item.different)item.content='print("billing: 30 days")';item.different=false}
+     return {...ok,item};
+   case 'delete_prepare':case 'remove_remote':
+     if(state.status==='running')return fail('请等待执行结束');
+     item.demoReceipt='demo-'+key;item.cleanup_pending=true;item.enabled=false;item.auto=false;item.cron=[];
+     return {...ok,remote_verified:true,verified:true,delete_token:item.demoReceipt,receipt:item.demoReceipt};
+   case 'delete':
+     if(!item.demoReceipt||(db?data.delete_token!==item.demoReceipt:!content.includes(item.demoReceipt)))return fail('请先核验远端清理结果');
+     items.splice(items.indexOf(item),1);return ok;
+   default:return fail('此操作未提供模拟数据');
+ }
+}
 window.cdpBackend=new Proxy({}, {get:(_,name)=>async (...args)=>{
+ if(name==='monitor_script_ops'||name==='database_cron_ops')return previewScriptCall(name,args);
  const data=window.staticMock(name,args);if(data!==undefined)return data;
  if(name==='get_machine_pool_settings'){
    const settings=previewMachinePoolSettings;
@@ -409,7 +480,7 @@ if(location.hash==='#alert-usage'){
 }
 
 // Inventory preview
-if(['#servers','#swarm'].includes(location.hash)){
+if(['#servers','#swarm','#scripts'].includes(location.hash)){
  const dest=location.hash.slice(1);
  window.addEventListener('load',()=>{
    let n=0;

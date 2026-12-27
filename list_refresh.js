@@ -56,7 +56,7 @@
       if (depActiveView === 'queue') return rDepJobs(true);
     },
     milestones: () => msRefresh(false),
-    scripts: () => window.DatabaseCron?.refreshActive(),
+    scripts: () => window.ScriptManager?.refreshActive(),
     logs: () => rLogs(),
     upload: async reason => {
       if (ulMainTabId === 'browse') return moRefresh();
@@ -95,7 +95,7 @@
     'savUsr','delUsr','savRole','delRole','savGroup','delGroup','saveMyOciProfile','saveUserPasswordChange',
     'savRgn','delRgn','savMch','delMch','savCfg','savUlCfg','savSshHostQuick','savSshFolderQuick',
     'basBatchApplyOrRenew','delSess','delSessFromDetail','basDeleteRequestRecords','refreshSessions',
-    'msSaveChange','msDeleteChange','msOpenDetail','msSave','msDelete','msRun','msSync','msSyncAll','msPush','msRelink',
+    'msSaveChange','msDeleteChange','msOpenDetail',
     'opsmonCheckSsl','opsmonCheckSslOne',
     'deleteDepHist','depHistBatchDel','cancelDepHist','depHistCheckRollout',
     'ulHistDelFile','ulHistDelBatch','ulHistBatchDel','fuHistBatchDel','moUploadBrowserFiles','moRefresh',
@@ -103,7 +103,7 @@
     'monDeleteSshFolderQuick','monDeleteSshHostQuick','monDeleteBastionMachine','monFsDeleteSel','monFsMkdir',
     'monitorAlertsSaveGroup','monitorAlertsDeleteGroup','monitorAlertsSaveRule','monitorAlertsDeleteRule',
     'monitorAlertsEditRecordNote','monitorAlertsDeleteRecord','opsmonClearNotifyLogs','deleteLocalLogEntry',
-    'scriptRefresh','msRefresh','rLogs','searchLogFiles','xferPollOnce','workspaceRefreshRuntime',
+    'msRefresh','rLogs','searchLogFiles','xferPollOnce','workspaceRefreshRuntime',
     'monConnectMach','monConnectDirect','basToggleAutoSync','basToggleAutoConfirm','basSetAutoSyncMode','basSetAutoSyncInterval',
   ]);
 

@@ -1,33 +1,11 @@
+// Database editor shared by the unified script list, including SSH folder targets.
 window.DatabaseCron = (() => {
-  const page = document.getElementById('page-scripts');
-  const rows = document.getElementById('db-cron-rows');
-  const panel = document.getElementById('db-cron-panel');
-  const refresh = document.getElementById('db-cron-refresh');
-  const create = document.getElementById('db-cron-create');
   const modalId = 'db-cron-editor';
-  const schedule = {
-    draft: ['待下发', 'idle'], disabled: ['已停用', 'idle'], waiting: ['已下发', 'good'],
-    unconfirmed: ['下发待确认', 'idle'],
-    healthy: ['调度正常', 'good'], running: ['执行中', 'good'], failed: ['调度正常', 'good'],
-    overdue: ['执行超期', 'bad'], missing: ['cron 已丢失', 'bad'], changed: ['cron 配置不一致', 'bad'],
-    daemon: ['cron 服务已停止', 'bad'], files: ['脚本或连接配置不可用', 'bad'],
-    backup_dir: ['备份目录不可写', 'bad'], source_unavailable: ['备份数据库无法访问', 'bad'],
-    unknown: ['无法核验', 'idle'],
-  };
-  let view = 'shell';
-  let jobs = [];
   let permissions = new Set();
-  let loading = false;
-  let loadedUid = '';
-  const busy = new Set();
 
   function request(action, payload = {}) {
     return cdpApiCall('database_cron_ops', action, payload, getActiveUserId())
       .catch(error => ({ok: false, error: error.message || String(error)}));
-  }
-
-  function time(seconds) {
-    return seconds ? escH(fmtCn(new Date(seconds * 1000))) : '—';
   }
 
   function targetLabel(job) {
@@ -42,95 +20,6 @@ window.DatabaseCron = (() => {
     return source === 'local' ? '本机 MySQL' : source?.startsWith('docker:') ? 'Docker / ' + source.slice(7) : '';
   }
 
-  function button(action, label, disabled) {
-    return '<button class="btn btn-g btn-xs' + (action === 'delete' ? ' c-err' : '') +
-      '" type="button" data-job-action="' + action + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>';
-  }
-
-  function render() {
-    create.hidden = !permissions.has('create');
-    rows.innerHTML = jobs.map(job => {
-      const state = job.state || {};
-      const status = state.status || 'draft';
-      const [label, tone] = schedule[status] || schedule.unknown;
-      const disabled = busy.has(job.id);
-      const buttons = [button('edit', permissions.has('update') ? '编辑' : '查看', disabled)];
-      if (permissions.has('update')) {
-        if ((!job.enabled || job.draft) || ['missing', 'changed', 'files', 'backup_dir', 'source_unavailable'].includes(status)) {
-          buttons.push(button('apply', job.enabled ? '重新下发' : '下发', disabled));
-        }
-        if (job.enabled) buttons.push(button('pause', '停用', disabled));
-      }
-      if (job.enabled) buttons.push(button('check', disabled ? '处理中…' : '同步状态', disabled));
-      if (job.backup_directory_ready) buttons.push(button('directory', '打开备份目录', disabled));
-      if (permissions.has('delete') && job.install_attempted) buttons.push(button('manual_cleanup', '手动清理命令', disabled));
-      if (permissions.has('delete')) buttons.push(button('delete', '删除', disabled));
-      const runTime = state.finished_at ? time(state.finished_at) : '';
-      const result = runTime ? (state.exit_code === 0 ? '<span class="c-ok">成功</span>' :
-        '<span class="c-err">' + (state.exit_code === 124 ? '超时' : '失败') +
-        ' · 退出码 ' + escH(state.exit_code) + '</span>') : '暂无记录';
-      const backup = job.kind === 'backup';
-      const mode = backup ? '全量备份' + (job.exclude_count ? ' · 排除 ' + escH(job.exclude_count) + ' 张表' : '') : 'SQL 脚本';
-      return '<tr data-job-id="' + escH(job.id) + '"><td><strong>' + escH(job.name) + '</strong><small>' +
-        escH(job.database) + ' · ' + mode + (job.retain_count ? ' · 保留 ' + escH(job.retain_count) + ' 份' : '') +
-        (job.draft ? ' · 有待下发修改' : '') + '</small>' +
-        (backup ? '<small class="db-cron-destination" title="' + escH(job.backup_destination) + '">' + escH(job.backup_destination) + '</small>' : '') +
-        '</td><td>' + escH(targetLabel(job)) + (job.backup_source ? '<small>' + escH(sourceLabel(job.backup_source)) + '</small>' : '') +
-        '</td><td class="mono db-cron-times">' + times(job).map(clock => '<span>' + escH(clock) + '</span>').join('') +
-        '</td><td><span class="db-cron-status ' + tone + '">' + label + '</span>' +
-        (state.detail ? '<small class="db-cron-reason">' + escH(state.detail) + '</small>' : '') +
-        '</td><td>' + result + (runTime ? '<small>' + runTime + '</small>' : '') +
-        '</td><td>' + time(state.checked_at) + '</td><td><div class="db-cron-actions">' + buttons.join('') + '</div></td></tr>';
-    }).join('') || '<tr><td colspan="7" class="db-cron-empty">暂无数据库定时脚本</td></tr>';
-  }
-
-  async function load() {
-    const uid = getActiveUserId();
-    if (loading) return;
-    if (loadedUid !== uid) {
-      jobs = [];
-      permissions = new Set();
-      loadedUid = uid;
-      render();
-    }
-    loading = true;
-    refresh.disabled = true;
-    if (!jobs.length) rows.innerHTML = '<tr><td colspan="7" class="db-cron-empty">正在读取任务…</td></tr>';
-    try {
-      const response = await request('list');
-      if (uid !== getActiveUserId()) return;
-      if (!response.ok) {
-        if (!jobs.length) rows.innerHTML = '<tr><td colspan="7" class="db-cron-empty">' +
-          escH(response.error || '读取任务失败') + '</td></tr>';
-        else toast('err', '读取任务失败', response.error || '');
-        return;
-      }
-      jobs = response.items || [];
-      permissions = new Set(response.permissions || []);
-      const hour = String(response.daily_check_hour).padStart(2, '0');
-      document.getElementById('db-cron-summary').textContent =
-        'MySQL / MariaDB · 执行使用服务器时间 · 每天 ' + hour + ':00（应用时区）同步 · 异常发站内信';
-      render();
-    } finally {
-      loading = false;
-      refresh.disabled = false;
-      if (uid !== getActiveUserId() && view === 'database') load();
-    }
-  }
-
-  function show(tab) {
-    view = tab;
-    const database = view === 'database';
-    panel.hidden = !database;
-    page.querySelectorAll('[data-db-cron-shell]').forEach(section => { section.hidden = database; });
-    page.querySelectorAll('[data-db-cron-tab]').forEach(el => {
-      const active = el.dataset.dbCronTab === view;
-      el.classList.toggle('on', active);
-      el.setAttribute('aria-pressed', String(active));
-    });
-    if (database) load();
-  }
-
   function timeInput(clock, editable) {
     return '<div class="db-cron-time"><input class="fi" type="time" name="clocks" aria-label="执行时间" value="' +
       escH(clock) + '" required>' + (editable ?
@@ -142,9 +31,9 @@ window.DatabaseCron = (() => {
     const account = getActiveUserId();
     const editable = permissions.has(job ? 'update' : 'create');
     const locked = editable ? '' : ' disabled';
-    const canChooseTarget = editable;
+    const canChooseTarget = editable && (!job || !job.install_attempted || permissions.has('delete'));
     const targets = [];
-    const selected = job || {region: msMachine().rgn, role: msMachine().role};
+    const selected = job || {};
     const group = (label, entries) => entries.length ? '<optgroup label="' + escH(label) + '">' +
       entries.map(({label, value, selected}) => {
         const index = targets.push(value) - 1;
@@ -164,10 +53,10 @@ window.DatabaseCron = (() => {
       ? '<select class="fs" name="target" required><option value="">请选择机器</option>' + regionOptions + terminalOptions + '</select>'
       : '<input class="fi" value="' + escH(targetLabel(job)) + '" readonly>';
     const kind = draft.kind || 'sql';
-    const modal = opsModal(modalId, job ? (editable ? '编辑数据库定时脚本' : '查看数据库定时脚本') : '新建数据库定时脚本',
+    const modal = opsModal(modalId, job ? (editable ? '编辑数据库脚本' : '查看数据库脚本') : '新建数据库脚本',
       '<form id="db-cron-form"><fieldset class="db-cron-form-fields"' + locked + '>' +
       '<label class="fg">任务名称<input class="fi" name="name" maxlength="80" value="' + escH(draft.name || '') + '" required></label>' +
-      '<label class="fg">目标机器' + machineInput + '</label>' +
+      '<label class="fg">目标机器' + machineInput + (job?.install_attempted ? '<span class="ops-muted">'+(canChooseTarget ? '更换目标前将清理并核验原机器任务，保存后需要重新下发。' : '已下发任务更换目标需要删除权限。')+'</span>' : '') + '</label>' +
       '<label class="fg">任务类型<select class="fs" name="kind"><option value="backup"' + (kind === 'backup' ? ' selected' : '') +
       '>全量备份</option><option value="sql"' + (kind === 'sql' ? ' selected' : '') + '>执行 SQL</option></select></label>' +
       '<label class="fg">数据库名<input class="fi" name="database" maxlength="64" value="' + escH(draft.database || '') + '" required></label>' +
@@ -197,6 +86,7 @@ window.DatabaseCron = (() => {
       '<p class="c-err" id="db-cron-form-error" role="alert" hidden></p></form>',
       '<button class="btn btn-g" type="button" onclick="closeMo(\'' + modalId + '\')">' + (editable ? '取消' : '关闭') + '</button>' +
       (editable ? '<button class="btn btn-p" type="submit" form="db-cron-form">保存草稿</button>' : ''));
+    modal.classList.add('sm-db-drawer');
     const form = modal.querySelector('form');
     const setMode = () => {
       form.querySelectorAll('[data-cron-fields]').forEach(field => {
@@ -282,6 +172,7 @@ window.DatabaseCron = (() => {
         testButton.textContent = '测试连接';
       }
     });
+    let deleteToken = '';
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (account !== getActiveUserId()) return;
@@ -294,9 +185,23 @@ window.DatabaseCron = (() => {
         Object.assign(payload, {ssh_host_id:'',region:'',role:''}, target);
         const changed = job && ['ssh_host_id','region','role'].some(key => (payload[key] || '') !== (job[key] || ''));
         if (changed && job.install_attempted) {
-          if (!await cdpConfirm('修改目标机器将清理原机器上的 cron 和脚本，保存后需重新下发。继续？',
-              {title:'修改目标机器',danger:true})) return;
+          if (!permissions.has('delete')) return;
+          if (!deleteToken) {
+            if (!await cdpConfirm('修改目标机器将清理原机器上的 cron 和脚本，保存后需重新下发。继续？',
+                {title:'修改目标机器',danger:true})) return;
+            submit.disabled = true;
+            error.hidden = true;
+            const prepared = await request('delete_prepare', {id: job.id});
+            submit.disabled = false;
+            if (!prepared.ok || !prepared.remote_verified || !prepared.delete_token) {
+              error.textContent = prepared.error || '原机器任务清理核验失败';
+              error.hidden = false;
+              return;
+            }
+            deleteToken = prepared.delete_token;
+          }
           payload.retarget = true;
+          payload.delete_token = deleteToken;
         }
       }
       delete payload.target;
@@ -305,17 +210,17 @@ window.DatabaseCron = (() => {
       const response = await request('save', payload);
       submit.disabled = false;
       if (!response.ok) {
+        if (deleteToken && /令牌|过期|核验/.test(response.error || '')) deleteToken = '';
         error.textContent = response.error || '保存失败';
         error.hidden = false;
         return;
       }
       if (form.isConnected) closeMo(modalId);
-      toast('ok', '草稿已保存', '');
-      load();
+      document.dispatchEvent(new CustomEvent('script-manager-changed'));
     });
   }
 
-  function chooseSource(job, candidates) {
+  function chooseSource(job, candidates, action) {
     const id = 'db-cron-source-picker';
     const account = getActiveUserId();
     const options = candidates.map(source => '<option value="' + escH(source) + '">' +
@@ -327,108 +232,31 @@ window.DatabaseCron = (() => {
       '<button class="btn btn-g" type="button" onclick="closeMo(\'' + id + '\')">取消</button>' +
       '<button class="btn btn-p" form="db-cron-source-form" type="submit">下发</button>');
     const form = modal.querySelector('form');
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       const source = form.elements.source.value;
-      if (account !== getActiveUserId() || !candidates.includes(source) || busy.has(job.id)) return;
-      closeMo(id);
-      perform('apply', job, source);
-    });
-  }
-
-  async function operate(action, job) {
-    if (action === 'manual_cleanup') {
-      const account = getActiveUserId();
-      const response = await request(action, {id: job.id});
+      if (account !== getActiveUserId() || !candidates.includes(source) || form.dataset.submitting) return;
+      form.dataset.submitting = '1';
+      const result = await request(action, {id: job.id, source_hint: source});
+      delete form.dataset.submitting;
       if (account !== getActiveUserId()) return;
-      if (!response.ok) return toast('err','无法生成命令',response.error || '');
-      const copy = await cdpConfirm('请核实原机器 ' + targetLabel(job) + '。该命令会删除此任务的 cron 和脚本目录，运行中会拒绝清理。平台不会自动执行。\n' + response.manual_command,
-        {title:'手动清理命令',okText:'复制命令'});
-      if (copy && account === getActiveUserId()) await clipWrite(response.manual_command);
-      return;
-    }
-    if (action === 'directory') {
-      if (!canAccess('monitor')) return toast('warn', '无法打开备份目录', '当前角色没有 SSH 终端访问权限');
-      const account = getActiveUserId();
-      const result = await request('directory', {id: job.id});
-      if (getActiveUserId() !== account) return;
-      if (!result.ok) return toast('warn', '无法打开备份目录', result.error || '');
-      const machine = job.ssh_host_id ? null : getAllMachines().find(m => m.region === job.region && m.role === job.role);
-      if (!job.ssh_host_id && !machine) return toast('warn', '无法打开备份目录', '未找到对应机器');
-      nav('monitor');
-      try {
-        const tab = job.ssh_host_id ? await monConnectDirect(job.ssh_host_id) : await monConnectMach(machine.id);
-        if (!tab || getActiveUserId() !== account) return;
-        if (!monTabs[tab]?.connected) return toast('warn', '无法打开备份目录', 'SSH 连接未就绪');
-        monSetActiveTab(tab);
-        await monFsOpenDir(result.path);
-      } catch (error) {
-        toast('warn', '无法打开备份目录', cdpShortErr(error));
-      }
-      return;
-    }
-    if (action === 'edit') {
-      const uid = getActiveUserId();
-      const response = await request('get', {id: job.id});
-      if (uid !== getActiveUserId()) return;
-      if (response.ok) open(response.item);
-      else toast('err', '读取任务失败', response.error || '');
-      return;
-    }
-    const account = getActiveUserId();
-    const draft = job.draft || job;
-    const confirmation = {
-      apply: '将「' + draft.name + '」下发到 ' + targetLabel(job) + '，每天 ' + times(draft).join('、') + '（服务器时间）执行？',
-      pause: '停用「' + job.name + '」的远端 cron？',
-      delete: '删除「' + job.name + '」及其远端脚本与计划？',
-    }[action];
-    if (confirmation && !await cdpConfirm(confirmation, {title: action === 'apply' ? '下发' : action === 'pause' ? '停用' : '删除',
-      danger: action === 'delete'})) return;
-    if (account === getActiveUserId()) return perform(action, job);
-  }
-
-  async function perform(action, job, source) {
-    if (busy.has(job.id)) return;
-    busy.add(job.id);
-    render();
-    const uid = getActiveUserId();
-    const response = await request(action, {id: job.id, ...(source ? {source_hint: source} : {})});
-    busy.delete(job.id);
-    if (uid !== getActiveUserId()) return;
-    if (response.item) jobs = jobs.map(item => item.id === job.id ? response.item : item);
-    if (action === 'delete' && response.ok) jobs = jobs.filter(item => item.id !== job.id);
-    render();
-    if (action === 'apply' && !response.ok && response.source_candidates?.length > 1) {
-      chooseSource(response.item || job, response.source_candidates);
-      return;
-    }
-    const label = {apply: '下发', pause: '停用', delete: '删除', check: '同步状态'}[action];
-    if (!response.ok && response.manual_command) {
-      const copy = await cdpConfirm('目标机器不可用。请在原机器执行以下命令清理 cron 和脚本。\n' + response.manual_command,
-        {title:'手动清理命令',okText:'复制命令'});
-      if (copy) await clipWrite(response.manual_command);
-      if (action === 'delete' && await cdpConfirm('已完成远端清理，或确认无需清理？删除本地任务记录后无法恢复。',
-          {title:'删除本地记录',danger:true})) {
-        const forgotten = await request('forget',{id:job.id,confirmed:true});
-        if (forgotten.ok) { jobs = jobs.filter(item => item.id !== job.id); render(); }
-        else toast('err','删除失败',forgotten.error || '');
-      }
-      return;
-    }
-    if (!response.ok) toast('err', label + '失败', response.error || '');
-    else if (action !== 'check') toast('ok', label + '成功', '');
-  }
-
-  if (page) {
-    page.querySelectorAll('[data-db-cron-tab]').forEach(el => el.addEventListener('click', () => show(el.dataset.dbCronTab)));
-    refresh.addEventListener('click', load);
-    create.addEventListener('click', () => open());
-    rows.addEventListener('click', event => {
-      const button = event.target.closest('[data-job-action]');
-      const job = button && jobs.find(item => item.id === button.closest('tr').dataset.jobId);
-      if (job) operate(button.dataset.jobAction, job);
+      if (!result.ok) return toast('err', '下发失败', result.error || '');
+      closeMo(id);
+      document.dispatchEvent(new CustomEvent('script-manager-changed'));
     });
   }
-  return {renderPage: () => { if (view === 'database') return load(); },
-          refreshActive: () => view === 'database' ? load() : document.getElementById('ms-mch')?.value ? scriptRefresh() : undefined};
+
+  async function openJob(id, allowed = []) {
+    permissions = new Set(allowed);
+    const uid = getActiveUserId();
+    const response = await request('get', {id});
+    if (uid !== getActiveUserId()) return;
+    if (!response.ok) return toast('err', '读取任务失败', response.error || '');
+    open(response.item);
+  }
+  function openNew(allowed = []) {
+    permissions = new Set(allowed);
+    if (permissions.has('create')) open();
+  }
+  return {openJob, openNew, chooseSource};
 })();

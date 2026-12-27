@@ -35,6 +35,34 @@
     }).join('');
   }
 
+  function iconAction(action, title, icon) {
+    return `<button type="button" class="srv-icon" data-act="${action}" aria-label="${title}" title="${title}">${workspaceIcon(icon)}</button>`;
+  }
+  function connection(n, status) {
+    const sess = n.kind==='machine' && !isMchDirect(n.source) && getMchBastionSess(n.source);
+    const text = status.left && status.tone==='ready' ? status.left : labels[status.tone];
+    const pct = sess ? basSessionLifePercent(sess) : 0;
+    const bar = sess ? `<div class="srv-life" role="meter" aria-label="会话剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%;background:var(--${pct<=20?'warn':'acc'})"></i></div>` : '';
+    return `<small class="${status.tone}">${escH(text)}</small>${bar}`;
+  }
+
+  // Use the local session clock. Never poll a host to update a countdown.
+  let clock;
+  function tick() {
+    if(!root.classList.contains('active') || user!==opsUser())return;
+    if(!document.hidden){
+      const catalog=new Map(nodeBoardCatalog().map(n=>[n.key,n]));
+      for(const tr of root.querySelectorAll('tr[data-key]')){
+        const n=catalog.get(tr.dataset.key);
+        if(!n){render();return;}
+        const status=nmInstanceStatus(n);
+        if(!tr.querySelector('.srv-light').classList.contains(status.tone)){paint();break;}
+        if(n.kind==='machine' && !isMchDirect(n.source))tr.querySelector('.srv-session').innerHTML=connection(n,status);
+      }
+    }
+    clock=setTimeout(tick,10000);
+  }
+
   function row(n, status) {
     const host = n.kind === 'host', edit = canEdit('canEditRow');
     const type = host || isMchDirect(n.source) ? 'SSH 直连' : '堡垒机';
@@ -42,16 +70,16 @@
     const label = host ? n.label : n.source.role || n.label;
     const name = canAccess('nodemon') ? button('detail',label,'srv-name') : escH(label);
     const actions = [
-      canAccess('nodemon') && button('detail','详情','srv-detail'),
-      canAccess('dkops') && button('docker','Docker'),
+      canAccess('nodemon') && iconAction('detail','节点详情','activity'),
+      canAccess('dkops') && iconAction('docker','Docker 运维','box'),
+      !host && canAccess('swarm') && swOpsMachineRole(n.source)==='manager' && iconAction('cluster','Swarm 集群','network'),
       canAccess('monitor') && button('terminal','SSH'),
-      !host && canAccess('swarm') && swOpsMachineRole(n.source)==='manager' && button('cluster','Swarm'),
       edit && button('edit','管理')
     ].filter(Boolean).join('');
     return `<tr data-key="${escH(n.key)}">
       <td><div class="srv-id"><i class="srv-light ${status.tone}"></i><div>${name}<small>${escH(n.host)}</small></div></div></td>
       <td>${escH(areaName(n))}<small>${host?'终端文件夹':escH(n.region)}</small></td>
-      <td>${type}<small class="${status.tone}">${escH(status.left && status.tone==='ready' ? status.left : labels[status.tone])}</small></td>
+      <td>${type}<div class="srv-session">${connection(n,status)}</div></td>
       <td class="srv-role">${escH(role)}</td>${metricsAllowed()?metrics(n):''}
       <td class="srv-scope">${edit ? button('edit',scope(n)) : escH(scope(n))}</td>
       <td><div class="srv-actions">${actions||'—'}</div></td></tr>`;
@@ -99,6 +127,8 @@
   function render() {
     if(user!==opsUser()) { user=opsUser(); filter=blank(); }
     samples.clear();
+    clearTimeout(clock);
+    clock=setTimeout(tick,10000);
     const groups = new Map();
     for(const n of nodeBoardCatalog()){
       const key=areaKey(n);

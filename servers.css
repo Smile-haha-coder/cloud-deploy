@@ -56,7 +56,7 @@
  #page-servers .srv-foot{padding:8px;gap:4px;white-space:nowrap}
  #page-servers .srv-foot .btn{padding:5px}
  #page-servers :is(table,tbody){display:block}
- #page-servers thead,#page-servers button.srv-detail{display:none}
+ #page-servers thead{display:none}
  #page-servers tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;padding:8px;border-bottom:1px solid var(--bd2)}
  #page-servers td{border:0;padding:4px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
  #page-servers td:last-child{grid-column:1/-1}
@@ -65,3 +65,10 @@
  #page-servers :is(.srv-name,small){max-width:100%;overflow:hidden;text-overflow:ellipsis}
  #page-servers .srv-id{gap:4px}
 }
+
+#page-servers .srv-life{height:4px;width:min(80px,100%);background:var(--bd2);border-radius:4px;margin-top:4px}
+#page-servers .srv-life i{display:block;height:100%;border-radius:inherit;transition:width .3s}
+#page-servers .srv-actions{gap:5px}
+#page-servers .srv-actions .srv-icon{display:inline-grid;place-items:center;border:1px solid var(--bd2);color:var(--t2);height:30px;width:30px;padding:0}
+#page-servers .srv-actions .srv-icon:hover{color:var(--acc);border-color:var(--acc)}
+#page-servers .srv-icon svg{width:17px;height:17px}
